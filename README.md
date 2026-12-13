@@ -1,8 +1,9 @@
 # Révi5 — Révisions 6e, 5e, 4e, 3e et Mode Daron
 
-Application web de révision **100 % statique** (HTML/CSS/JS vanilla, zéro dépendance), utilisable sur téléphone, déployée sur GitHub Pages :
+Application web de révision (front HTML/CSS/JS vanilla + backend Node/Express sécurisé), utilisable sur téléphone.
 
-**https://locationscime-stack.github.io/revi5-secu-v4x926/**
+- **Adresse principale** : https://revi5-secu-backend.onrender.com/ (front servi par le backend : cookies first-party, session persistante sur tous les navigateurs)
+- Copie statique : https://locationscime-stack.github.io/revi5-secu-v4x926/ (l'authentification n'y tient que si le navigateur accepte les cookies tiers ; utiliser l'adresse principale)
 
 ## Niveaux
 
@@ -40,11 +41,11 @@ Maths financières (intérêts simples/composés, règle de 72, emprunts, TAEG, 
 - **Questions figées** : une seule tentative par question — réussie ou ratée, elle se verrouille (réponse correcte affichée en vert, explication révélée) ; les points ne sont pas récupérables en réessayant. S'applique aux QCM, champs à trous, traductions et à la question du jour.
 - **Variantes acceptées** : champs à trous tolérants (« 0.01 » = « 0,01 », « esta » = « está », articles anglais optionnels : « turkey » accepté pour « a turkey »).
 - **Auto-refresh** : à chaque ouverture, l'app vérifie en arrière-plan si une nouvelle version est déployée et se recharge automatiquement (un contrôle par session, garde-fou anti-boucle).
-- **Confidentialité (RGPD)** : page « Confidentialité » (lien discret en pied de page), aucune donnée collectée (tout en localStorage de l'appareil), bouton « Tout effacer », code parental haché (empreinte, jamais en clair).
+- **Confidentialité (RGPD)** : page « Confidentialité » (lien discret en pied de page), données locales en localStorage ; avec un compte, email + données de progression sur le serveur (mot de passe bcrypt, suppression du compte = effacement complet), bouton « Tout effacer », code parental haché (empreinte, jamais en clair).
 - **Barre de navigation basse** : Profil — Révi Créatif 📸 — Certificat 🎓 — Accueil ; sélecteur de niveaux (6e/5e/4e/3e) sous le logo.
 - **Utiliser mon temps** : depuis le Certificat d'Études, conversion des Révi points en minutes de jeu — première utilisation : 20 min, ensuite par tranches de 10 min ; chaque validation demande le code parent (R5-6667). Les Révi points restent acquis pour le niveau, seules les minutes utilisées disparaissent.
 - **Certificat d'Études** : diplôme de l'Académie Révi5 affichant le nom du profil, la date, les Révi points, le rang et niveau atteints, le temps de jeu gagné et le nombre d'Easter Eggs trouvés.
-- **Révi Créatif (📸)** : photographie une page de cours, l'API vision Mistral génère une fiche de révision + 5 QCM + 5 champs à trous dans la matière « Mes Révis » ; si l'IA renvoie le cours sans exercices, une seconde passe les génère automatiquement à partir de la fiche. Clé API saisie une fois par un parent (vérifiée en direct), stockée uniquement sur l'appareil ; visible uniquement avec un profil connecté ; révis cloisonnées par profil ; suppression d'un profil purge ses données (RGPD).
+- **Révi Créatif (📸)** : photographie une page de cours, l'API vision Mistral génère une fiche de révision + 5 QCM + 5 champs à trous dans la matière « Mes Révis » ; si l'IA renvoie le cours sans exercices, une seconde passe les génère automatiquement à partir de la fiche. Analyse via le proxy serveur sécurisé (aucune clé API dans le navigateur, comptes requis). **1 à 5 photos par analyse** (pages d'un même cours, compression avant envoi) ; révis cloisonnées par profil ; suppression d'un profil purge ses données (RGPD).
 - **Easter Egg** : question bonus maths en plein écran (même style que le passage de niveau), points comptés double (+2 Révi points). Déclenchement aléatoire après 60 questions validées, puis de plus en plus rare (50 % à 60 actions, plancher 2 %). Pool limité à 2 questions, une seule tentative chacune.
 - **Easter Egg** (mise à jour) : question bonus maths surprise, une seule tentative par question puis elle disparaît ; bandeau 🐣 masqué une fois toutes les questions jouées. (La série spéciale française 7h00–19h30 a été supprimée en v3.18.) Signalé sur l’accueil par un badge 🐣 au style Saison 2 (dégradé magenta/violet, texte jaune, liseré vert, halo animé) avec un lien d’accès direct (chaque question ne rapporte des points qu’une fois). À partir de 7h00, un badge 🎁 au même style signale la fenêtre du calendrier de l’Avent avec un lien d’accès.
 - **Suivi par module** : chaque module affiche une pastille « x/y » sur la page matière — grise (rien fait), violette (entamé), verte « tout est fait ! » (complet).
@@ -58,25 +59,25 @@ Maths financières (intérêts simples/composés, règle de 72, emprunts, TAEG, 
 ## Utilisation
 
 ### En ligne
-Ouvrir https://locationscime-stack.github.io/revi5-secu-v4x926/ sur un téléphone ou un ordinateur.
+Ouvrir https://revi5-secu-backend.onrender.com/ sur un téléphone ou un ordinateur (adresse principale). Copie statique : https://locationscime-stack.github.io/revi5-secu-v4x926/.
 
-### En local (wifi)
-Mini serveur Node **sans aucune dépendance** :
+### En local (développement)
+Le backend Express sert aussi le front :
 
 ```bash
+cd backend
 npm install
-npm start
+cp .env.example .env   # renseigner les clés
+npm run dev
 ```
 
-Le serveur affiche dans le terminal toutes les adresses accessibles :
-- local : http://localhost:8080
-- wifi : http://IP_DE_L_ORDINATEUR:8080
-
-Sur le téléphone connecté au même réseau wifi, ouvrir l'adresse wifi affichée.
+- front + API : http://localhost:3000
+- sinon front seul sur :8080, l'app bascule automatiquement vers l'API sur :3000
 
 ## Structure
 
-- `server.js` + `package.json` : serveur statique Node (npm start)
+- `backend/` : API Express (auth JWT, sync, paiements Stripe, proxy IA, OCR) — sert aussi le front en production
+- `backend/routes/` : auth, creatif, sync, payment, lecture
 - `index.html` : page d'accueil et navigation (sélecteur 5e/4e/Daron)
 - `css/style.css` : style mobile-first + skin battle pass + fond d'écran
 - `js/data.js` : contenus niveau 5e
@@ -226,6 +227,19 @@ Sur le téléphone connecté au même réseau wifi, ouvrir l'adresse wifi affich
 **Tests locaux (scripts non commités)** : `test-paiement-local.sh` (paiement bout en bout : compte → abonnement → achat points → paiement réel carte test → webhook signé `[200]` → crédit portefeuille) et `test-securite-local.sh` (10/10 PASS : 401 sans auth, 403 code parental faux, 429 force brute à la 5e requête, 429 à la 4e analyse gratuite, en-têtes Helmet/CSP sans `unsafe-inline`, webhook rejeté sans signature).
 
 **Reste à faire avant mise en ligne** : committer les correctifs `payment.js` (dont URL de succès/annulation à découpler de `FRONT_ORIGIN`, qui est une liste CORS) ; tester la prompt injection IA avec une vraie clé Mistral en environnement réel ; items RGPD (consentement photo, page Confidentialité à jour, droit à l'effacement) ; déploiement front statique + backend hébergé HTTPS.
+
+### v4.1 — Mise en ligne staging (13/12/2026)
+
+**Déploiement** : le backend Express sert le front (un seul domaine `https://revi5-secu-backend.onrender.com/`), ce qui supprime le problème des cookies tiers bloqués par Safari/Chrome (session cassée sur deux domaines). GitHub Pages reste une copie statique.
+
+**Correctifs de mise en ligne** :
+- CSP `connect-src` autorise le backend ; puis CSP unique (header Helmet uniquement, meta CSP retirée) avec `script-src 'unsafe-inline'` (handlers inline du front) et `worker-src blob:` (OCR)
+- CORS : l'origine autorisée est dérivée de `FRONT_ORIGIN` **sans le chemin** (le navigateur n'envoie jamais de chemin dans l'en-tête `Origin`) ; `FRONT_ORIGIN` garde son chemin pour les redirections Stripe
+- Session : le front stocke le `refreshToken` et renouvelle le cookie `access` toutes les 10 min (durée 15 min) ; déconnexion = purge du token
+
+**Photos multiples** : Révi Créatif et Lecture adaptée acceptent **1 à 5 photos par analyse** (sélection multiple, compression 1100-1400 px JPEG 0.8 côté navigateur, envoi groupé `photos` en multipart, multi-images Mistral avec consigne d'ordre des pages et d'anti-duplication).
+
+**Lecture adaptée (dyslexie)** : OCR serveur → mode Lecture (syllabes, TTS) ; fiche LLM débloquée après 80 % de lecture.
 
 ## Ajouter un module
 
