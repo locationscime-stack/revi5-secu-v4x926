@@ -4,8 +4,8 @@
 
 Révi5 est une application de révisions pour enfant (CM2 à 3e), jouable sur téléphone, qui transforme le travail scolaire en temps de jeu : chaque bonne réponse rapporte des Révi points, et 1 Révi point = 1 minute de jeu. L'objectif est de motiver la révision régulière par la gamification, avec un compte parent optionnel pour la sauvegarde cloud et les achats.
 
-- **Adresse principale** : https://revi5-secu-backend.onrender.com/ (front servi par le backend)
-- Copie statique : https://locationscime-stack.github.io/revi5-secu-v4x926/
+- **Adresse officielle** : https://locationscime-stack.github.io/revi5-secu-v4x926/
+- Adresse alternative : https://revi5-secu-backend.onrender.com/
 - Dépôt : `locationscime-stack/revi5-secu-v4x926` (branche main) ; les modifications passent directement par GitHub (jamais par le dossier local)
 
 ## 2. Utilisateurs
