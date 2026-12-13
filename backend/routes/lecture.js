@@ -38,21 +38,20 @@ async function callMistral(messages, maxTokens) {
 }
 
 const PROMPT_OCR = 'Tu es un moteur d’OCR (reconnaissance de texte) pour des cours d’élèves. ' +
-  'RÈGLES STRICTES : retranscris UNIQUEMENT le texte visible sur la photo, caractère pour caractère, sans jamais corriger, ' +
+  'RÈGLES STRICTES : retranscris UNIQUEMENT le texte visible sur la (les) photo(s) — 1 à 5 pages du même cours, dans l'ordre —, caractère pour caractère, sans dupliquer les passages identiques, sans jamais corriger, ' +
   'compléter ou inventer de contenu. Si un mot ou un passage est illisible, laisse-le tel quel ou marque [illisible]. ' +
   'Ne rajoute aucun commentaire, aucun titre, aucune mise en forme. ' +
   'Réponds UNIQUEMENT avec un JSON valide : ' +
   '{"texte":"...","avertissements":["passage peu lisible ici — vérifie ton cours"]} ';
 
 // POST /api/lecture/ocr — photo (multipart) → texte extrait via Mistral Vision
-router.post('/ocr', requireAuth, upload.single('photo'), requireProfile, ocrLimit, async (req, res) => {
+router.post('/ocr', requireAuth, upload.fields([{ name: 'photos', maxCount: 5 }, { name: 'photo', maxCount: 1 }]), requireProfile, ocrLimit, async (req, res) => {
   try {
-    if (!req.file) return res.status(400).json({ error: 'Photo manquante' });
-    const imgB64 = 'data:' + req.file.mimetype + ';base64,' + req.file.buffer.toString('base64');
-    const j = await callMistral([{ role: 'user', content: [
-      { type: 'text', text: PROMPT_OCR },
-      { type: 'image_url', image_url: imgB64 }
-    ]}], 4000);
+    const files = (req.files && req.files.photos && req.files.photos.length ? req.files.photos : (req.files && req.files.photo && req.files.photo.length ? req.files.photo : [])).slice(0, 5);
+    if (!files.length) return res.status(400).json({ error: 'Photo manquante' });
+    const parts = [{ type: 'text', text: PROMPT_OCR }];
+    files.forEach(f => parts.push({ type: 'image_url', image_url: 'data:' + f.mimetype + ';base64,' + f.buffer.toString('base64') }));
+    const j = await callMistral([{ role: 'user', content: parts }], 4000);
     const txt = j.choices[0].message.content;
     let data = JSON.parse(txt.slice(txt.indexOf('{'), txt.lastIndexOf('}') + 1));
     data = {
