@@ -2,7 +2,7 @@
 
 Application web de révision **100 % statique** (HTML/CSS/JS vanilla, zéro dépendance), utilisable sur téléphone, déployée sur GitHub Pages :
 
-**https://locationscime-stack.github.io/CharlesEtduc/**
+**https://locationscime-stack.github.io/revi5-secu-v4x926/**
 
 ## Niveaux
 
@@ -58,7 +58,7 @@ Maths financières (intérêts simples/composés, règle de 72, emprunts, TAEG, 
 ## Utilisation
 
 ### En ligne
-Ouvrir https://locationscime-stack.github.io/CharlesEtduc/ sur un téléphone ou un ordinateur.
+Ouvrir https://locationscime-stack.github.io/revi5-secu-v4x926/ sur un téléphone ou un ordinateur.
 
 ### En local (wifi)
 Mini serveur Node **sans aucune dépendance** :
