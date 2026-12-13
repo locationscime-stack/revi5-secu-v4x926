@@ -1,0 +1,664 @@
+window.DATA = {
+subjects: [
+  {id:'maths', name:'Mathématiques', color:'#f59e0b', ready:true},
+  {id:'francais', name:'Français', color:'#6366f1', ready:true},
+  {id:'anglais', name:'Anglais', color:'#10b981', ready:true},
+  {id:'espagnol', name:'Espagnol', color:'#ef4444', ready:true},
+  {id:'svt', name:'SVT', color:'#84cc16', ready:true},
+  {id:'histgeo', name:'Histoire-Géographie', color:'#0ea5e9', ready:false}
+],
+modules: {
+  maths: [
+    {id:'triangles', title:'Les triangles', desc:'Somme des angles, types de triangles, inégalité triangulaire', ic:'T', color:'#f59e0b'},
+    {id:'unites', title:'Unités et conversions', desc:'Longueurs, masses, capacités, aires, durées', ic:'U', color:'#f59e0b'},
+    {id:'angles', title:'Les angles', desc:'Aigus, obtus, complémentaires, supplémentaires, bissectrice', ic:'A', color:'#f59e0b'},
+    {id:'geometrie', title:'Géométrie : droites, angles, triangles', desc:'Notations, constructions, inégalité triangulaire, calculs d’angles', ic:'G', color:'#f59e0b'}
+  ],
+  espagnol: [
+    {id:'colores', title:'Los colores', desc:'Vocabulaire des couleurs et accord avec le nom', ic:'C', color:'#ef4444'},
+    {id:'presente', title:'Le présent de l’indicatif', desc:'Verbes en -ar, -er, -ir et irréguliers fréquents', ic:'P', color:'#ef4444'}
+  ],
+  anglais: [
+    {id:'thanksgiving', title:'Thanksgiving et les verbes', desc:'La fête, le vocabulaire du repas et les verbes essentiels', ic:'T', color:'#10b981'}
+  ],
+  svt: [
+    {id:'volcanes', title:'Volcans, séismes et tectonique', desc:'Éruptions, séismes, plaques et dérive des continents', ic:'V', color:'#84cc16'},
+    {id:'geopheno', title:'Phénomènes géologiques', desc:'Tremblements de terre, échelles Richter et MSK, deux types d’éruptions, répartition mondiale', ic:'G', color:'#84cc16'}
+  ],
+  francais: [
+    {id:'discours', title:'Discours direct et indirect', desc:'Cours complet + transformations de phrases dans les deux sens', ic:'D', color:'#6366f1'},
+    {id:'conjugaison', title:'Passé simple / imparfait', desc:'Quand utiliser quel temps, conjugaison, 3 séries d’exercices', ic:'T', color:'#8b5cf6'}
+  ]
+},
+fiches: {
+  discours: [
+    '<h2>Fiche — discours direct / indirect</h2>',
+    '<p><b>Direct</b> : paroles exactes entre guillemets « », après deux points. <b>Indirect</b> : sans guillemets, avec <b>que</b> ou <b>si</b>.</p>',
+    '<p>Verbe introducteur au passé : présent devient imparfait, passé composé devient plus-que-parfait, futur devient conditionnel. Et : hier devient la veille, demain devient le lendemain, aujourd’hui devient ce jour-là, ici devient là.</p>'
+  ],
+  conjugaison: [
+    '<h2>Fiche — passé simple / imparfait</h2>',
+    '<p><b>Imparfait</b> = décor, habitude, action qui dure : -ais, -ais, -ait, -ions, -iez, -aient.</p>',
+    '<p><b>Passé simple</b> = action ponctuelle ou datée : il fut, il eut, il fit, il prit, il vint, il vit.</p>'
+  ],
+  triangles: [
+    '<h2>Fiche — les triangles</h2>',
+    '<p>Somme des angles = <b>180°</b>. Équilatéral : 3 côtés égaux, angles de 60°. Isocèle : 2 côtés égaux, 2 angles égaux. Rectangle : 1 angle droit.</p>',
+    '<p>Chaque côté est plus petit que la somme des deux autres, sinon le triangle n’existe pas.</p>'
+  ],
+  unites: [
+    '<h2>Fiche — unités</h2>',
+    '<p>kilo × 1 000 · hecto × 100 · déca × 10 · déci ÷ 10 · centi ÷ 100 · milli ÷ 1 000.</p>',
+    '<p>1 h = 60 min = 3 600 s · 1 m² = 100 dm² · 1 kg = 1 000 g · 1 L = 1 000 mL.</p>'
+  ],
+  angles: [
+    '<h2>Fiche — les angles</h2>',
+    '<p>Aigu : moins de 90° · droit : 90° · obtus : entre 90° et 180° · plat : 180°.</p>',
+    '<p>Complémentaires : somme 90° · supplémentaires : somme 180° · bissectrice : coupe l’angle en deux parties égales.</p>'
+  ],
+  geometrie: [
+    '<h2>Fiche — géométrie 5e</h2>',
+    '<p><b>Notations</b> : droite (AB) · segment [AB] · demi-droite [Ax) · longueur AB. Milieu M de [AB] : MA = MB et AB = 2 × MA.</p>',
+    '<p><b>Droites</b> : sécantes (un point commun), perpendiculaires ⊥ (angle droit), parallèles ∥ (jamais sécantes). Parallèle par un point : perpendiculaire à la perpendiculaire.</p>',
+    '<p><b>Angles</b> : aigu < 90° · droit 90° · obtus 90-180° · plat 180°. Complémentaires = 90° · supplémentaires = 180° · opposés par le sommet = égaux · bissectrice = partage en deux angles égaux.</p>',
+    '<p><b>Triangles</b> : somme des angles = <b>180°</b>. Inégalité triangulaire : chaque côté < somme des deux autres (sinon impossible). Équilatéral 3×60° · isocèle : 2 angles de base égaux · rectangle : 2 aigus complémentaires · rectangle-isocèle : 45° chacun.</p>'
+  ],
+  colores: [
+    '<h2>Fiche — los colores</h2>',
+    '<p>rojo (rouge) · azul (bleu) · verde (vert) · amarillo (jaune) · negro (noir) · blanco (blanc) · naranja (orange) · morado (violet) · rosa (rose) · gris · marrón.</p>',
+    '<p>La couleur se place <b>après le nom</b> et s’accorde : un gato negro, una casa blanca.</p>'
+  ],
+  presente: [
+    '<h2>Fiche — presente de indicativo</h2>',
+    '<p>-ar : o, as, a, amos, áis, an · -er : o, es, e, emos, éis, en · -ir : o, es, e, imos, ís, en.</p>',
+    '<p>Irréguliers : soy (ser) · voy (ir) · tengo (tener) · estoy (estar).</p>'
+  ],
+  geopheno: [
+    '<h2>Fiche — phénomènes géologiques</h2>',
+    '<p><b>Séisme</b> : phénomène violent, bref et localisé ; secousses du sol, dégâts et parfois pertes humaines. <b>Richter</b> mesure la puissance (énergie libérée) ; <b>MSK</b> évalue les dégâts et le ressenti (courbes isoséistes).</p>',
+    '<p><b>Volcans</b> : éruption <b>effusive</b> = lave fluide en coulées (Piton de la Fournaise) ; éruption <b>explosive</b> = gaz, cendres, nuées ardentes, dôme de lave visqueuse (Lewotobi Laki-Laki).</p>',
+    '<p><b>Répartition</b> : séismes et volcans alignés aux mêmes endroits (milieu des océans, pourtour du Pacifique, montagnes) ; des zones stables sont limitées par des zones très actives.</p>'
+  ],
+  volcanes: [
+    '<h2>Fiche — volcans, séismes, tectonique</h2>',
+    '<p><b>Volcans</b> : magma sous terre, lave à la surface. Effusif = lave fluide, calme ; explosif = cendres et projectiles.</p>',
+    '<p><b>Séismes</b> : le <b>foyer</b> est en profondeur, l<b>épicentre</b> à la surface au-dessus. On mesure la magnitude avec l<b>échelle de Richter</b> ; le sismographe enregistre les ondes.</p>',
+    '<p><b>Tectonique</b> : la <b>lithosphère</b> est découpée en <b>plaques</b> qui bougent de quelques cm par an. Dorsale = plaques qui s’écartent ; fosse / subduction = une plaque plonge sous l’autre. Volcans et séismes se concentrent le long des frontières de plaques.</p>'
+  ],
+  thanksgiving: [
+    '<h2>Fiche — Thanksgiving</h2>',
+    '<p>4e jeudi de novembre. Repas : turkey, pumpkin pie, cranberries, corn. Histoire : Pilgrims, Plymouth, 1621.</p>',
+    '<p>Verbes : to gather, to be thankful, to celebrate, to cook, to share. Le lendemain : Black Friday.</p>'
+  ]
+},
+lessons: {
+  triangles: [
+    '<h2>1. La somme des angles</h2>',
+    '<p>Dans tout triangle, la somme des trois angles vaut <b>180°</b>. Exemple : si deux angles mesurent 50° et 60°, le troisième mesure 180 − 110 = <b>70°</b>.</p>',
+    '<h2>2. Les types de triangles</h2>',
+    '<p><b>Équilatéral</b> : trois côtés égaux, trois angles de 60°. <b>Isocèle</b> : deux côtés égaux, et les deux angles opposés à ces côtés sont égaux. <b>Rectangle</b> : un angle droit ; le côté opposé à l’angle droit s’appelle l’<b>hypoténuse</b>.</p>',
+    '<h2>3. L’inégalité triangulaire</h2>',
+    '<p>Un triangle n’existe que si <b>chaque côté est plus petit que la somme des deux autres</b>. Exemple : 3 cm, 4 cm et 8 cm : 3 + 4 = 7, donc plus petit que 8 : impossible.</p>',
+    '<h2>4. La droite des milieux</h2>',
+    '<p>Dans un triangle, le segment qui joint les milieux de deux côtés mesure la <b>moitié</b> du troisième côté et lui est <b>parallèle</b>. Exemple : triangle équilatéral de 6 cm, segment des milieux = 3 cm.</p>',
+    '<div class="tip"><b>Astuce</b> : pour trouver un angle manquant, fais 180° moins la somme des deux autres.</div>'
+  ],
+  unites: [
+    '<h2>1. Les préfixes</h2>',
+    '<p>kilo (× 1 000), hecto (× 100), déca (× 10), déci (÷ 10), centi (÷ 100), milli (÷ 1 000). On convertit en déplaçant la virgule ou avec le tableau de conversion.</p>',
+    '<h2>2. Exemples commentés</h2>',
+    '<ul>',
+    '<li>3 m = 300 cm (× 100) ; 5 km = 5 000 m (× 1 000) ; 700 mm = 70 cm (÷ 10).</li>',
+    '<li>2,5 kg = 2 500 g ; 2 t = 2 000 kg.</li>',
+    '<li>1,5 L = 1 500 mL.</li>',
+    '<li>Durées : 1 h 30 min = 90 min ; 45 min = 2 700 s (45 × 60).</li>',
+    '</ul>',
+    '<h2>3. Les unités d’aire</h2>',
+    '<p>1 m² = 100 dm² et 1 dm² = 100 cm². Attention : on passe de m² à cm² en multipliant par 10 000 (100 × 100).</p>',
+    '<div class="warn"><b>Attention</b> : les durées ne vont pas de 10 en 10. 1 h = 60 min, 1 min = 60 s.</div>'
+  ],
+  angles: [
+    '<h2>1. Nature d’un angle</h2>',
+    '<p><b>Aigu</b> : moins de 90°. <b>Droit</b> : 90°. <b>Obtus</b> : entre 90° et 180°. <b>Plat</b> : 180°.</p>',
+    '<h2>2. Angles particuliers</h2>',
+    '<p><b>Complémentaires</b> : leur somme vaut 90° (exemple : 35° et 55°). <b>Supplémentaires</b> : leur somme vaut 180° (exemple : 75° et 105°). <b>Opposés par le sommet</b> : deux angles qui ont le même sommet et des côtés dans le prolongement l’un de l’autre : ils sont <b>égaux</b>.</p>',
+    '<h2>3. La bissectrice</h2>',
+    '<p>La <b>bissectrice</b> d’un angle est la demi-droite qui le partage en deux angles de même mesure. Exemple : la bissectrice d’un angle de 80° forme deux angles de 40°.</p>',
+    '<div class="tip"><b>Astuce</b> : complémentaires = 90° (un angle droit) ; supplémentaires = 180° (un angle plat).</div>'
+  ],
+  geometrie: [
+    '<h2>1. Figures de base : droites, segments, points</h2>',
+    '<p><b>Point</b> : noté par une lettre majuscule (A, B, C...), sans dimension. <b>Droite</b> : ligne illimitée des deux côtés, notée (AB) ou (d). <b>Demi-droite</b> : limitée d’un seul côté, notée [Ax) (origine A). <b>Segment</b> : limité par deux extrémités, noté [AB] ; sa longueur se note AB sans crochet ni parenthèse.</p>',
+    '<p><b>Milieu</b> d’un segment : point à égale distance des extrémités. Si M est le milieu de [AB], alors MA = MB et AB = 2 × MA.</p>',
+    '<h2>2. Positions de deux droites et constructions</h2>',
+    '<ul>',
+    '<li><b>Sécantes</b> : elles se coupent en un point (point d’intersection).</li>',
+    '<li><b>Perpendiculaires</b> (⊥) : sécantes sous un angle droit (90°).</li>',
+    '<li><b>Parallèles</b> (∥) : elles ne se coupent jamais.</li>',
+    '</ul>',
+    '<p><b>Constructions</b> : perpendiculaire à une droite passant par un point (équerre glissée sur la droite). Parallèle à une droite passant par un point : tracer la perpendiculaire à la droite par le point, puis la perpendiculaire à cette perpendiculaire. Reporter une longueur au compas : pointe sur A, crayon sur B, on garde l’écartement.</p>',
+    '<h2>3. Angles : définition, mesure, types</h2>',
+    '<p>Un angle est formé de <b>deux demi-droites de même origine</b> (le sommet). L’angle de sommet O formé par [Ox) et [Oy) se note xÔy. Il se mesure en <b>degrés (°)</b> au <b>rapporteur</b> : centre sur le sommet, graduation 0 alignée sur un côté, on lit sur la bonne graduation.</p>',
+    '<table><tr><th>Type</th><th>Mesure</th></tr>',
+    '<tr><td>Nul</td><td>0°</td></tr>',
+    '<tr><td>Aigu</td><td>entre 0° et 90°</td></tr>',
+    '<tr><td>Droit</td><td>90°</td></tr>',
+    '<tr><td>Obtus</td><td>entre 90° et 180°</td></tr>',
+    '<tr><td>Plat</td><td>180°</td></tr></table>',
+    '<p><b>Propriétés</b> : angles <b>complémentaires</b> = somme 90° ; <b>supplémentaires</b> = somme 180° ; deux angles <b>opposés par le sommet</b> (même sommet, côtés dans le prolongement l’un de l’autre) sont <b>égaux</b> ; la <b>bissectrice</b> partage un angle en deux angles égaux (construction au compas : arcs qui se croisent).</p>',
+    '<h2>4. Triangles : définition, inégalité triangulaire</h2>',
+    '<p>Un triangle est un polygone à trois côtés. La <b>somme des angles d’un triangle vaut toujours 180°</b>.</p>',
+    '<p><b>Inégalité triangulaire</b> : dans un triangle, chaque côté est <b>inférieur</b> à la somme des deux autres. On ne peut construire un triangle que si la somme des deux plus petites longueurs est <b>strictement supérieure</b> à la plus grande. Exemple : US = 4,7 ; SB = 9,5 ; UB = 3,6 : or 4,7 + 3,6 = 8,3 < 9,5, le triangle USB n’existe pas. Si les points sont alignés, on a l’égalité AB = AC + CB.</p>',
+    '<h2>5. Constructions de triangles</h2>',
+    '<ul>',
+    '<li><b>Trois longueurs</b> (règle + compas) : tracer le plus grand côté [JR] (5 cm), arc de cercle de centre R écarté à 6 cm, arc de centre J écarté à 7,5 cm ; les arcs se coupent en A.</li>',
+    '<li><b>Deux longueurs et un angle</b> (PIS : PI = 4,5 cm, PS = 6 cm, IPS = 50°) : tracer [PI], l’angle au rapporteur, marquer S à 6 cm sur la demi-droite.</li>',
+    '<li><b>Un côté et deux angles</b> (SUV : US = 5,5 cm, SUV = 45°, SVU = 65°) : tracer [US], les deux angles aux extrémités ; les demi-droites se coupent en V.</li>',
+    '</ul>',
+    '<h2>6. Triangles particuliers et calculs d’angles</h2>',
+    '<table><tr><th>Triangle</th><th>Caractéristique</th><th>Angles</th></tr>',
+    '<tr><td>Isocèle</td><td>2 côtés de même longueur</td><td>2 angles de la base égaux</td></tr>',
+    '<tr><td>Équilatéral</td><td>3 côtés de même longueur</td><td>60° chacun</td></tr>',
+    '<tr><td>Rectangle</td><td>1 angle droit</td><td>2 aigus complémentaires (somme 90°)</td></tr>',
+    '<tr><td>Rectangle et isocèle</td><td>1 angle droit + 2 côtés égaux</td><td>45° chacun</td></tr></table>',
+    '<p><b>Méthode</b> : angle manquant = 180° − (somme des deux autres). Exemple : BOC avec OBC = 37° et OCB = 55° : BOC = 180 − 92 = 88°. Exemple : MSN avec SNM = 35° et NSM = 55° : 35 + 55 = 90 donc SMN = 90°, rectangle en M. Exemple : ABC avec BAC = 32° et ABC = 73° : BCA = 75° ; si A, C, D alignés, BCD = 180 − 75 = 105° (supplémentaires).</p>',
+    '<div class="tip"><b>Astuce</b> : je cherche un angle d’un triangle → 180° ; deux angles supplémentaires (points alignés) → 180° ; deux complémentaires (angle droit) → 90° ; triangle isocèle → les deux angles de la base sont égaux.</div>'
+  ],
+  colores: [
+    '<h2>1. La position de l’adjectif</h2>',
+    '<p>En espagnol, l’adjectif de couleur se place <b>après le nom</b>, comme en anglais : un gato negro (un chat noir), una casa blanca.</p>',
+    '<h2>2. L’accord</h2>',
+    '<p>L’adjectif s’accorde en genre et en nombre avec le nom : rojo devient roja, amarillo devient amarilla, negro devient negras. Certaines couleurs sont <b>invariables</b> : azul, verde, gris, rosa, naranja.</p>',
+    '<h2>3. Exemples</h2>',
+    '<ul>',
+    '<li>un coche rojo : une voiture rouge.</li>',
+    '<li>unas flores amarillas : des fleurs jaunes.</li>',
+    '<li>el cielo azul : le ciel bleu.</li>',
+    '</ul>',
+    '<div class="tip"><b>Astuce</b> : nom d’abord, couleur ensuite.</div>'
+  ],
+  presente: [
+    '<h2>1. Les trois groupes</h2>',
+    '<p>Les verbes espagnols se classent en trois groupes selon leur infinitif : <b>-ar</b> (hablar), <b>-er</b> (comer), <b>-ir</b> (vivir). On prend le radical et on ajoute la terminaison.</p>',
+    '<table><tr><th>Pronom</th><th>-ar</th><th>-er</th><th>-ir</th></tr>',
+    '<tr><td>yo</td><td>-o</td><td>-o</td><td>-o</td></tr>',
+    '<tr><td>tú</td><td>-as</td><td>-es</td><td>-es</td></tr>',
+    '<tr><td>él / elle</td><td>-a</td><td>-e</td><td>-e</td></tr>',
+    '<tr><td>nosotros</td><td>-amos</td><td>-emos</td><td>-imos</td></tr>',
+    '<tr><td>vosotros</td><td>-áis</td><td>-éis</td><td>-ís</td></tr>',
+    '<tr><td>ellos / ellas</td><td>-an</td><td>-en</td><td>-en</td></tr></table>',
+    '<p>Remarque : -er et -ir ne diffèrent qu’aux personnes <b>nosotros</b> (-emos / -imos) et <b>vosotros</b> (-éis / -ís).</p>',
+    '<h2>2. Les irréguliers à connaître</h2>',
+    '<p><b>ser</b> : soy, eres, es, somos, sois, son. <b>ir</b> : voy, vas, va, vamos, vais, van. <b>tener</b> : tengo, tienes, tiene, tenemos, tenéis, tienen. <b>estar</b> : estoy, estás, está, estamos, estáis, están.</p>',
+    '<div class="tip"><b>Astuce</b> : récite les terminaisons en rythme : o, as, a, amos, áis, an.</div>'
+  ],
+  geopheno: [
+    '<h2>1. Les tremblements de terre : le séisme du Myanmar</h2>',
+    '<p>Le 28 mars 2025, un violent séisme de <b>magnitude 7,7</b> (échelle de Richter) a secoué le centre du <b>Myanmar</b> (Birmanie), à seulement <b>10 km de profondeur</b>. L’épicentre était situé à 16 km au nord-ouest de <b>Sagaing</b>, près de Mandalay. Une <b>réplique</b> de magnitude 6,4 a suivi. La secousse a été ressentie jusqu’à <b>Bangkok</b> (Thaïlande, plus de 800 km), où un immeuble s’est effondré. Bilan provisoire : au moins 5 000 morts et plus de 11 000 blessés ; le pays a déclaré l’état d’urgence.</p>',
+    '<p><b>Définition</b> : un séisme est un phénomène <b>violent, bref et localisé</b>. Il se caractérise par des <b>secousses du sol</b> ; il provoque des dégâts et parfois des pertes humaines.</p>',
+    '<h2>2. Les deux échelles de mesure d’un séisme</h2>',
+    '<ul>',
+    '<li><b>Échelle de Richter</b> : mesure la <b>puissance</b> du séisme, c’est-à-dire l’énergie libérée. Une magnitude de 7,7 correspond à l’énergie d’environ 1 000 bombes atomiques.</li>',
+    '<li><b>Échelle MSK</b> (échelle des intensités) : évalue les <b>dégâts et le ressenti</b> en différents lieux. Les scientifiques recueillent les ressentis des habitants, reportent les valeurs sur une carte et relient les points de même intensité : on obtient des <b>courbes isoséistes</b>.</li>',
+    '</ul>',
+    '<p>Degrés MSK : <b>I</b> = seuls les sismographes enregistrent ; <b>V</b> = ressenti en plein air ; <b>VIII</b> = les cheminées tombent ; <b>IX</b> = les maisons s’écroulent ; <b>X</b> = destruction des ponts et des digues.</p>',
+    '<h2>3. Les volcans : deux types d’éruptions</h2>',
+    '<table><tr><th></th><th>Lewotobi Laki-Laki (Indonésie, île de Flores)</th><th>Piton de la Fournaise (France, La Réunion)</th></tr>',
+    '<tr><td>Lave</td><td>visqueuse, rouge-jaune, 800 à 1 000 °C</td><td>fluide, 1 100 à 1 200 °C</td></tr>',
+    '<tr><td>Projections</td><td>gaz, cendres</td><td>lave, gaz, cendres, scories, bombes volcaniques</td></tr>',
+    '<tr><td>Éruption</td><td><b>explosive</b></td><td><b>effusive</b></td></tr>',
+    '<tr><td>Dégâts</td><td>importants et morts</td><td>matériels (routes)</td></tr></table>',
+    '<p><b>Éruption effusive</b> : petites projections (bombes, scories) et coulées de lave fluide. <b>Éruption explosive</b> : projection violente de grandes quantités de gaz et de cendres formant des <b>nuées ardentes</b> ; la lave très visqueuse forme un <b>dôme</b>.</p>',
+    '<h2>4. La répartition des séismes et des volcans</h2>',
+    '<p>Les séismes ne sont pas répartis au hasard : on les trouve <b>alignés au milieu des océans</b> (ex. océan Atlantique), <b>au bord des continents tout autour de l’océan Pacifique</b> et <b>au niveau des montagnes</b>. Les volcans se trouvent souvent aux mêmes endroits, notamment au niveau des îles alignées. En superposant les cartes, séismes et volcans se situent aux mêmes endroits.</p>',
+    '<p><b>Je retiens</b> : la répartition des séismes et des volcans fait apparaître des <b>zones stables</b> (sans séismes ni volcans) limitées par des <b>zones très actives</b> où séismes et volcans sont fréquents.</p>',
+    '<div class="tip"><b>Astuce</b> : Richter = puissance (une seule valeur par séisme) ; MSK = dégâts (une valeur par lieu, d’où les isoséistes). Effusif = la lave fluide coule ; explosif = gaz et cendres explosent.</div>'
+  ],
+  volcanes: [
+    '<h2>1. Qu’est-ce qu’un volcan ?</h2>',
+    '<p>Un volcan est une <b>ouverture de la croûte terrestre</b> par laquelle du magma remonte. Le <b>magma</b> est la roche en fusion située en profondeur, dans la <b>chambre magmatique</b> ; il monte par la <b>cheminée volcanique</b> et sort par le <b>cratère</b>. Hors du volcan, le magma s’appelle la <b>lave</b>.</p>',
+    '<h2>2. Deux types d’éruptions</h2>',
+    '<p><b>Éruption effusive</b> : lave très fluide qui s’écoule calmement. Exemple : le <b>Piton de la Fournaise</b> (La Réunion).</p>',
+    '<p><b>Éruption explosive</b> : lave visqueuse qui bouche la cheminée ; la pression provoque des explosions de cendres et de projectiles. Exemple : le <b>Mont Saint Helens</b> (États-Unis), le <b>Merapi</b> (Indonésie).</p>',
+    '<h2>3. Les roches volcaniques</h2>',
+    '<ul>',
+    '<li>le <b>basalte</b> : roche noire issue de lave fluide ;</li>',
+    '<li>la <b>pierre ponce</b> : légère, pleine de pores de gaz, elle <b>flotte</b> ;</li>',
+    '<li>l’<b>obsidienne</b> : verre volcanique noir ;</li>',
+    '<li>les <b>cendres</b> et les <b>projections</b> : fragments expulsés lors des éruptions explosives.</li>',
+    '</ul>',
+    '<h2>4. Un exemple historique</h2>',
+    '<p>En <b>79 après J.-C.</b>, l’éruption du <b>Vésuve</b> (Italie) a enseveli les villes de <b>Pompéi</b> et d’<b>Herculanum</b> sous les cendres.</p>',
+    '<h2>5. Les séismes</h2>',
+    '<p>Un <b>séisme</b> est une secousse brutale du sol causée par la rupture des roches en profondeur. Le point de départ de la rupture, en profondeur, est le <b>foyer</b> (ou hypocentre) ; le point de la surface situé à sa verticale est l<b>épicentre</b>. Les secousses se propagent sous forme d<b>ondes sismiques</b>, enregistrées par le <b>sismographe</b>.</p>',
+    '<p>La force d’un séisme se mesure par sa <b>magnitude</b> (échelle de <b>Richter</b>, ou magnitude de moment) : elle ne dépend pas du lieu d’observation. L<b>intensité</b>, elle, décrit les effets ressentis en un endroit donné.</p>',
+    '<p>Après un grand séisme, il y a souvent des <b>répliques</b>. Un séisme sous-marin violent peut déclencher un <b>tsunami</b>. Dans les zones à risque, on construit des bâtiments <b>parasismiques</b>.</p>',
+    '<h2>6. La tectonique des plaques</h2>',
+    '<p>La surface de la Terre n’est pas d’un seul bloc : la partie rigide externe, la <b>lithosphère</b>, est découpée en une quinzaine de grandes <b>plaques</b> qui se déplacent de quelques <b>centimètres par an</b>, portées par les mouvements du manteau (convection).</p>',
+    '<p>Aux <b>dorsales océaniques</b>, deux plaques s’écartent : de la croûte nouvelle s’y crée, avec un volcanisme effusif. Au niveau des <b>fosses</b>, une plaque plonge sous une autre : c’est la <b>subduction</b>, source de séismes profonds et de volcans explosifs.</p>',
+    '<p>Quand deux continents se percutent, ils se plissent : la <b>collision</b> crée les montagnes (l’<b>Himalaya</b> naît de la collision Inde / Eurasie).</p>',
+    '<h2>7. La dérive des continents</h2>',
+    '<p>Au début du XXe siècle, <b>Alfred Wegener</b> propose que les continents dérivent : ils formaient autrefois un supercontinent unique, la <b>Pangée</b>, qui s’est fragmenté. Des indices le prouvent : fossiles identiques sur des continents séparés par un océan, mêmes chaînes de montagnes de part et d’autre de l’Atlantique.</p>',
+    '<h2>8. Tout se joue aux frontières de plaques</h2>',
+    '<p>Les séismes et les volcans ne sont pas répartis au hasard : ils s’alignent le long des <b>frontières de plaques</b> (dorsales, fosses, failles). Le pourtour de l’océan Pacifique concentre la majorité des volcans actifs : c’est la <b>ceinture de feu</b>.</p>',
+    '<div class="tip"><b>Astuce</b> : magma sous terre, lave à la surface ; foyer en profondeur, épicentre au-dessus ; dorsale on s’écarte, fosse on plonge.</div>'
+  ],
+  thanksgiving: [
+    '<h2>1. L’histoire</h2>',
+    '<p>En <b>1620</b>, les <b>Pilgrims</b> (Pèlerins) débarquent du Mayflower en Amérique, à <b>Plymouth</b>. Après une première récolte difficile, ils célèbrent en <b>1621</b> un grand repas d’actions de grâce avec les Amérindiens <b>Wampanoag</b>, qui les avaient aidés à cultiver le maïs.</p>',
+    '<h2>2. Thanksgiving aujourd’hui</h2>',
+    '<p>Le <b>quatrième jeudi de novembre</b>, les familles américaines <b>gather</b> (se réunissent) autour d’une <b>turkey</b> (dinde) farcie, avec du <b>stuffing</b>, de la <b>cranberry sauce</b>, du <b>corn</b> et une <b>pumpkin pie</b>. On dit <b>to be thankful</b> : être reconnaissant pour l’année écoulée.</p>',
+    '<h2>3. Vocabulaire et verbes essentiels</h2>',
+    '<table><tr><th>Français</th><th>Anglais</th></tr>',
+    '<tr><td>une dinde</td><td>a turkey</td></tr>',
+    '<tr><td>une tarte à la citrouille</td><td>a pumpkin pie</td></tr>',
+    '<tr><td>des canneberges</td><td>cranberries</td></tr>',
+    '<tr><td>le maïs</td><td>corn</td></tr>',
+    '<tr><td>les Pèlerins</td><td>the Pilgrims</td></tr>',
+    '<tr><td>se réunir</td><td>to gather</td></tr>',
+    '<tr><td>être reconnaissant</td><td>to be thankful</td></tr>',
+    '<tr><td>célébrer</td><td>to celebrate</td></tr>',
+    '<tr><td>cuisiner</td><td>to cook</td></tr>',
+    '<tr><td>partager</td><td>to share</td></tr></table>',
+    '<div class="tip"><b>Black Friday</b> : le vendredi qui suit Thanksgiving, première grande journée de promotions de Noël.</div>'
+  ],
+  discours: [
+    '<h2>1. Quest-ce que le discours direct ?</h2>',
+    '<p>Au <b>discours direct</b>, on rapporte les paroles <b>exactement</b> comme elles ont été dites. Les paroles sont encadrées par des guillemets français « » et introduites par un <b>verbe de parole</b> (dire, demander, répondre, crier, murmurer, annoncer...) suivi de <b>deux points</b>.</p>',
+    '<p>Exemple : <i>Paul affirma : « Je suis fatigué. »</i></p>',
+    '<div class="tip"><b>À retenir :</b> verbe de parole + <b>deux points</b> + <b>guillemets « »</b> + paroles exactes. Si la phrase continue après les guillemets, on n’oublie pas la ponctuation finale avant de les fermer.</div>',
+    '<h2>2. Quest-ce que le discours indirect ?</h2>',
+    '<p>Au <b>discours indirect</b>, on rapporte les paroles <b>après les avoir transformées</b>. Il n’y a plus de guillemets : la proposition est introduite par <b>que</b> (affirmation) ou <b>si</b> (question), et elle dépend du verbe de parole.</p>',
+    '<p>Exemple : <i>Paul affirma qu’il était fatigué.</i></p>',
+    '<h2>3. Les 4 transformations à connaître</h2>',
+    '<h3>a) Les mots de liaison</h3>',
+    '<table><tr><th>Phrase directe</th><th>Phrase indirecte</th></tr>',
+    '<tr><td>deux points « ... »</td><td><b>que</b> (affirmation) ou <b>si</b> (question)</td></tr>',
+    '<tr><td>« Es-tu prêt ? »</td><td>Il demanda <b>si</b> j’étais prêt.</td></tr></table>',
+    '<h3>b) Les pronoms personnels</h3>',
+    '<p>Les pronoms changent de point de vue : on ne parle plus à la 1re ou 2e personne, tout est ramené à la 3e personne.</p>',
+    '<table><tr><th>Direct</th><th>Indirect</th></tr>',
+    '<tr><td>je, tu, nous, vous</td><td>il / elle, ils / elles</td></tr>',
+    '<tr><td>me, te</td><td>lui</td></tr>',
+    '<tr><td>mon, ton, notre</td><td>son, leur</td></tr></table>',
+    '<h3>c) La concordance des temps</h3>',
+    '<p>Quand le verbe introducteur est au passé (il affirma, elle demanda...), les temps de la phrase directe reculent dun cran :</p>',
+    '<table><tr><th>Temps au direct</th><th>Temps à l’indirect</th></tr>',
+    '<tr><td>présent</td><td><b>imparfait</b></td></tr>',
+    '<tr><td>passé composé</td><td><b>plus-que-parfait</b></td></tr>',
+    '<tr><td>futur simple</td><td><b>conditionnel présent</b></td></tr></table>',
+    '<h3>d) Les indicateurs de temps et de lieu</h3>',
+    '<table><tr><th>Direct</th><th>Indirect</th></tr>',
+    '<tr><td>aujourd’hui</td><td>ce jour-là</td></tr>',
+    '<tr><td>hier</td><td>la veille</td></tr>',
+    '<tr><td>demain</td><td>le lendemain</td></tr>',
+    '<tr><td>maintenant</td><td>alors</td></tr>',
+    '<tr><td>ici</td><td>là</td></tr>',
+    '<tr><td>la semaine prochaine</td><td>la semaine suivante</td></tr>',
+    '<tr><td>le prochain match</td><td>le match suivant</td></tr></table>',
+    '<div class="warn"><b>Attention :</b> si le verbe introducteur est au présent (Elle dit que...), les temps ne changent généralement pas. C’est quand il est au passé quil faut tout reculer dun cran.</div>',
+    '<div class="tip"><b>Méthode en 5 étapes :</b> 1) supprimer guillemets et deux points, 2) ajouter que ou si, 3) changer les pronoms, 4) reculer les temps dun cran, 5) transformer les indicateurs de temps et de lieu. Et pour passer de l’indirect au direct : linverse, étape par étape !</div>'
+  ],
+  conjugaison: [
+    '<h2>1. Les deux temps du récit au passé</h2>',
+    '<p>Le <b>passé simple</b> et l<b>imparfait</b> sont les deux temps du récit écrit au passé (contes, romans, textes d’histoire).</p>',
+    '<h3>L’imparfait : le décor, larrière-plan</h3>',
+    '<ul>',
+    '<li>une <b>description</b> : <i>Le soleil brillait, les oiseaux chantaient.</i></li>',
+    '<li>une <b>action qui dure</b> ou se répète (habitude) : <i>Chaque été, nous allions à la plage.</i></li>',
+    '<li>une action <b>en cours</b> quand autre chose se produit : <i>Je dormais quand le téléphone sonna.</i></li>',
+    '</ul>',
+    '<h3>Le passé simple : les événements</h3>',
+    '<ul>',
+    '<li>une action <b>ponctuelle</b> (brève, achevée) : <i>Soudain, la porte s ouvrit.</i></li>',
+    '<li>des actions <b>successives</b> qui font avancer le récit : <i>Le voleur prit le sac et s enfuit.</i></li>',
+    '<li>un <b>événement daté</b> : <i>En 1515, les Français remportèrent la bataille de Marignan.</i></li>',
+    '</ul>',
+    '<div class="tip"><b>Astuce images :</b> imparfait = la pelouse, le décor, le ciel (tout ce qui dure) ; passé simple = les buts du match (les actions qui comptent). Si tu supprimes le verbe et que la phrase continue davancer, c’était du décor (imparfait).</div>',
+    '<h2>2. Former l’imparfait</h2>',
+    '<p>Radical de la 1re personne du pluriel au présent (nous) + terminaisons <b>-ais, -ais, -ait, -ions, -iez, -aient</b> (les mêmes pour tous les groupes).</p>',
+    '<table><tr><th>chanter (nous chant<b>ons</b>)</th><th>finir (nous fin<b>iss</b>ons)</th></tr>',
+    '<tr><td>je chant<b>ais</b></td><td>je fin<b>issais</b></td></tr>',
+    '<tr><td>tu chant<b>ais</b></td><td>tu fin<b>issais</b></td></tr>',
+    '<tr><td>il chant<b>ait</b></td><td>il fin<b>issait</b></td></tr>',
+    '<tr><td>nous chant<b>ions</b></td><td>nous fin<b>issions</b></td></tr>',
+    '<tr><td>vous chant<b>iez</b></td><td>vous fin<b>issiez</b></td></tr>',
+    '<tr><td>ils chant<b>aient</b></td><td>ils fin<b>issaient</b></td></tr></table>',
+    '<h2>3. Former le passé simple</h2>',
+    '<table><tr><th>Groupe</th><th>Terminaisons</th><th>Exemple</th></tr>',
+    '<tr><td>1er (-er)</td><td>-ai, -as, -a, -âmes, -âtes, -èrent</td><td>il chant<b>a</b>, ils chant<b>èrent</b></td></tr>',
+    '<tr><td>2e (-ir)</td><td>-is, -is, -it, -îmes, -îtes, -irent</td><td>il fin<b>it</b>, ils fin<b>irent</b></td></tr>',
+    '<tr><td>3e</td><td>-is / -us / -ins (selon le verbe)</td><td>il pr<b>it</b>, il v<b>int</b>, il p<b>ut</b></td></tr></table>',
+    '<h3>Les irréguliers à connaître par cœur</h3>',
+    '<table><tr><th>Verbe</th><th>Passé simple (il / ils)</th></tr>',
+    '<tr><td>être</td><td>il <b>fut</b> / ils <b>furent</b></td></tr>',
+    '<tr><td>avoir</td><td>il <b>eut</b> / ils <b>eurent</b></td></tr>',
+    '<tr><td>faire</td><td>il <b>fit</b> / ils <b>firent</b></td></tr>',
+    '<tr><td>prendre</td><td>il <b>prit</b> / ils <b>prirent</b></td></tr>',
+    '<tr><td>venir</td><td>il <b>vint</b> / ils <b>vinrent</b></td></tr>',
+    '<tr><td>pouvoir</td><td>il <b>put</b> / ils <b>purent</b></td></tr>',
+    '<tr><td>voir</td><td>il <b>vit</b> / ils <b>virent</b></td></tr>',
+    '<tr><td>dire</td><td>il <b>dit</b> / ils <b>dirent</b></td></tr></table>',
+    '<div class="warn"><b>Attention :</b> le passé simple est un temps exclusivement <b>écrit</b> (récits). À l’oral, on utilise le passé composé à sa place.</div>'
+  ]
+},
+exos: {
+  discours: {
+    ddi: [
+      {q:'Paul affirma : « Je suis fatigué. »', a:"Paul affirma qu’il était fatigué.", alts:["Paul affirma qu’il était fatigué."], hint:'présent à imparfait, je à il'},
+      {q:"Marie annonça : « J’ai perdu mes clés. »", a:"Marie annonça qu’elle avait perdu ses clés.", hint:'passé composé à plus-que-parfait'},
+      {q:'Le narrateur précisa : « Il pleuvra demain. »', a:'Le narrateur précisa qu’il pleuvrait le lendemain.', hint:'futur à conditionnel, demain à le lendemain'},
+      {q:"Le guide expliqua : « Nous avons visité ce château hier. »", a:'Le guide expliqua qu’ils avaient visité ce château la veille.', hint:'nous à ils, hier à la veille'},
+      {q:"Luc s’écria : « Je viendrai ici demain ! »", a:"Luc s’écria qu’il viendrait là le lendemain.", hint:'ici à là'},
+      {q:"La voisine murmura : « Je t’apporte le livre aujourd’hui. »", a:"La voisine murmura qu’elle lui apportait le livre ce jour-là.", hint:"t’à lui, aujourd’hui à ce jour-là"},
+      {q:'Le coach lança : « Vous jouerez mieux au prochain match. »', a:'Le coach lança qu’ils joueraient mieux au match suivant.', hint:'vous à ils, prochain à suivant'},
+      {q:'Anna confia : « Je fais mes devoirs maintenant. »', a:'Anna confia qu’elle faisait ses devoirs alors.', hint:'maintenant à alors'},
+      {q:"Le médecin répondit : « Ton frère va mieux. »", a:'Le médecin répondit que son frère allait mieux.', hint:'ton à son'},
+      {q:'Elle demanda : « Es-tu prêt’pour l’examen ? »', a:'Elle demanda si j’étais prêt’pour l’examen.', alts:["Elle demanda si tu étais prêt’pour l’examen."], hint:'question avec si, présent à imparfait'}
+    ],
+    type: [
+      {s:'Le maître dit : « Vous êtes en retard. »', a:'direct', alts:['discours direct','le discours direct','discours directe','le discours directe'], e:'Guillemets, deux points, paroles exactes : discours direct.'},
+      {s:'Paul affirma qu’il était fatigué.', a:'indirect', alts:['discours indirect','le discours indirect','discours indirecte','le discours indirecte'], e:'Introduit par que, sans guillemets, paroles transformées : discours indirect.'},
+      {s:'Anna confia : « Je fais mes devoirs maintenant. »', a:'direct', alts:['discours direct','le discours direct','discours directe','le discours directe'], e:'Guillemets et verbe introducteur suivi de deux points : discours direct.'},
+      {s:'Le guide expliqua qu’ils avaient visité ce château la veille.', a:'indirect', alts:['discours indirect','le discours indirect','discours indirecte','le discours indirecte'], e:'Paroles rapportées avec que et la veille : discours indirect.'},
+      {s:'Elle demanda : « Es-tu prêt pour l’examen ? »', a:'direct', alts:['discours direct','le discours direct','discours directe','le discours directe'], e:'Question exacte entre guillemets : discours direct.'},
+      {s:'Le médecin répondit que son frère allait mieux.', a:'indirect', alts:['discours indirect','le discours indirect','discours indirecte','le discours indirecte'], e:'que + paroles transformées, plus de guillemets : discours indirect.'}
+    ],
+    idd: [
+      {q:'Lucas affirma qu’il était malade.', a:'Lucas affirma : « Je suis malade. »', hint:'imparfait à présent, il à je'},
+      {q:'Julie annonça qu’elle avait gagné le concours.', a:'Julie annonça : « J’ai gagné le concours. »', hint:'plus-que-parfait à passé composé'},
+      {q:'Le pilote prévint que l’avion arriverait le lendemain.', a:'Le pilote prévint : « L’avion arrivera demain. »', hint:'conditionnel à futur, le lendemain à demain'},
+      {q:'Elle demanda si la bibliothèque fermait à dix-huit heures.', a:'Elle demanda : « Est-ce que la bibliothèque ferme à dix-huit heures ? »', alts:['Elle demanda : « La bibliothèque ferme-t-elle à dix-huit heures ? »'], hint:'imparfait à présent, si à deux points guillemets'},
+      {q:'Le père rappela qu’ils partaient ce jour-là.', a:'Le père rappela : « Nous partons aujourd’hui. »', hint:'ils à nous, ce jour-là à aujourd’hui'},
+      {q:'La voisine raconta que sa fille était née la veille.', a:'La voisine raconta : « Ma fille est née hier. »', hint:'plus-que-parfait à passé composé, la veille à hier'}
+    ]
+  },
+  conjugaison: {
+    choix: [
+      {s:'Le soleil se couchait doucement sur la mer.', t:'imparfait', e:'Description du décor : une action qui dure (le coucher de soleil).'},
+      {s:'Soudain, la porte s ouvrit.', t:'passé simple', e:'« Soudain » signale une action brève et ponctuelle qui fait avancer le récit.'},
+      {s:'Chaque été, nous allions chez notre grand-mère.', t:'imparfait', e:'« Chaque été » signale une habitude qui se répète.'},
+      {s:'Le voleur prit le sac et s enfuit.', t:'passé simple', e:'Deux actions ponctuelles successives qui font avancer l’histoire.'},
+      {s:'Elle portait une robe rouge et chantait gaiement.', t:'imparfait', e:'Description : elle explique comment était la personne pendant le récit.'},
+      {s:'En 1515, les Français remportèrent la bataille de Marignan.', t:'passé simple', e:'Événement historique daté et achevé.'}
+    ],
+    fill: [
+      {s:'Quand nous {être} petits, nous jouions tous les jours au parc.', a:['étions'], e:'Arrière-plan de l’enfance (quand... : description), imparfait.'},
+      {s:'L’artisan {terminer} son chef-d’œuvre en trois jours.', a:['termina'], e:'Action ponctuelle et achevée (en trois jours, c’est un événement).'},
+      {s:'Pendant que maman préparait le dîner, je {faire} mes devoirs.', a:['faisais'], e:'Action en cours pendant une autre action : imparfait.'},
+      {s:'Louis XIV {régner} longuement sur la France.', a:['régna'], e:'Événement daté, achevé, du récit historique : passé simple.'},
+      {s:'Tous les hivers, il {neiger} abondamment dans les Vosges.', a:['neigeait'], e:'« Tous les hivers » : habitude répétée, imparfait.'},
+      {s:'Le magicien agita sa baguette et les enfants {disparaître}.', a:['disparurent'], e:'Action ponctuelle, conséquence immédiate : passé simple.'},
+      {s:'Elle {vouloir} sortir, mais la porte {être} fermée.', a:['voulait','était'], e:'Arrière-plan : deux états qui durent (imparfait) quand le récit commence.'},
+      {s:'Nous {arriver} au sommet à midi précis.', a:['arrivâmes'], e:'Action ponctuelle datée : passé simple.'}
+    ],
+    verbs: {
+      imparfait: {
+        'être': ['étais','étais','était','étions','étiez','étaient'],
+        'avoir': ['avais','avais','avait','avions','aviez','avaient'],
+        'chanter': ['chantais','chantais','chantait','chantions','chantiez','chantaient'],
+        'finir': ['finissais','finissais','finissait','finissions','finissiez','finissaient'],
+        'aller': ['allais','allais','allait','allions','alliez','allaient'],
+        'faire': ['faisais','faisais','faisait','faisions','faisiez','faisaient'],
+        'prendre': ['prenais','prenais','prenait','prenions','preniez','prenaient'],
+        'venir': ['venais','venais','venait','venions','veniez','venaient'],
+        'pouvoir': ['pouvais','pouvais','pouvait','pouvions','pouviez','pouvaient'],
+        'voir': ['voyais','voyais','voyait','voyions','voyiez','voyaient'],
+        'dire': ['disais','disais','disait','disions','disiez','disaient']
+      },
+      'passe simple': {
+        'être': ['fus','fus','fut','fûmes','fûtes','furent'],
+        'avoir': ['eus','eus','eut','eûmes','eûtes','eurent'],
+        'chanter': ['chantai','chantas','chanta','chantâmes','chantâtes','chantèrent'],
+        'finir': ['finis','finis','finit','finîmes','finîtes','finirent'],
+        'aller': ['allai','allas','alla','allâmes','allâtes','allèrent'],
+        'faire': ['fis','fis','fit','fîmes','fîtes','firent'],
+        'prendre': ['pris','pris','prit','prîmes','prîtes','prirent'],
+        'venir': ['vins','vins','vint','vînmes','vîntes','vinrent'],
+        'pouvoir': ['pus','pus','put','pûmes','pûtes','purent'],
+        'voir': ['vis','vis','vit','vîmes','vîtes','virent'],
+        'dire': ['dis','dis','dit','dîmes','dîtes','dirent']
+      }
+    }
+  }
+}
+,
+eggs: [
+  {q:'Combien font 7 × 8 + 4 × 5 ?', opts:['76','56','96'], a:0, e:'7×8 = 56, 4×5 = 20, 56 + 20 = 76. Multiplications avant additions !'},
+  {q:'Quel est le périmètre d’un rectangle de 7 cm sur 4 cm ?', opts:['28 cm','22 cm','11 cm'], a:1, e:'2 × (7 + 4) = 22 cm.'},
+],
+daily: { bonus: 2, items: [
+    {q:'Que vaut la somme des angles d’un triangle ?', opts:['90°','180°','360°'], a:1, e:'Toujours 180°.', mod:'Maths'},
+    {q:'« Le maître dit : « Vous êtes en retard. » » est du discours :', opts:['direct','indirect'], a:0, e:'Guillemets et paroles exactes : discours direct.', mod:'Français'},
+    {q:'Comment dit-on « rouge » en espagnol ?', opts:['rosso','rojo','rossa'], a:1, e:'rojo (roja au féminin).', mod:'Espagnol'},
+    {q:'« Une dinde » en anglais :', opts:['a turkey','a chicken','a duck'], a:0, e:'a turkey, le plat de Thanksgiving.', mod:'Anglais'},
+    {q:'La roche en fusion sous la surface s’appelle :', opts:['la lave','le magma','la cendre'], a:1, e:'Sous terre : magma. À la surface : lave.', mod:'SVT'},
+    {q:'« Soudain, la porte s’ouvrit. » Le temps employé est :', opts:['imparfait','passé simple'], a:1, e:'Action brève : passé simple.', mod:'Français'},
+    {q:'5 km = ?', opts:['500 m','5 000 m','50 m'], a:1, e:'1 km = 1 000 m.', mod:'Maths'},
+    {q:'Yo hablar, au présent :', opts:['hablo','hablas','hablan'], a:0, e:'-ar avec yo : -o.', mod:'Espagnol'},
+    {q:'Le complémentaire d’un angle de 35° mesure :', opts:['55°','65°','45°'], a:0, e:'90 − 35 = 55°.', mod:'Maths'},
+    {q:'« to be thankful » signifie :', opts:['être fatigué','être reconnaissant','être en retard'], a:1, e:'Thanksgiving : être reconnaissant.', mod:'Anglais'}
+  ]},
+generic: {
+  triangles: { lists: [
+    {type:'choice', title:'Question de cours', items:[
+      {q:'Que vaut la somme des angles d’un triangle ?', opts:['90°','180°','360°'], a:1, e:'Dans tout triangle, la somme des trois angles vaut 180°.'},
+      {q:'Chaque angle d’un triangle équilatéral mesure :', opts:['30°','60°','90°'], a:1, e:'3 × 60° = 180°.'},
+      {q:'Un triangle isocèle possède :', opts:['trois côtés égaux','deux côtés de même longueur','un angle droit'], a:1, e:'Isocèle : deux côtés égaux, et deux angles égaux.'},
+      {q:'Un triangle peut-il avoir deux angles droits ?', opts:['Oui','Non','Seulement les triangles plats'], a:1, e:'Deux angles droits = 180°, il resterait 0° pour le troisième.'},
+      {q:'Dans un triangle ABC isocèle en A, les angles :', opts:['B et C sont égaux','A et B sont égaux','sont tous différents'], a:0, e:'Les angles opposés aux côtés égaux sont égaux.'},
+      {q:'Un triangle rectangle possède :', opts:['trois angles droits','deux angles aigus et un angle droit','un angle obtus'], a:1, e:'Un angle droit (90°) et deux angles aigus (somme 90°).'}
+    ]},
+    {type:'fill', title:'Calcule', items:[
+      {s:'Dans un triangle, deux angles mesurent 50° et 60°. Le troisième mesure {réponse en °}°.', a:['70'], e:'180 − (50 + 60) = 70°.'},
+      {s:'Un triangle équilatéral a des côtés de 6 cm. Le segment qui joint les milieux de deux côtés mesure {réponse en cm} cm.', a:['3'], e:'Droite des milieux : la moitié du troisième côté, 6 ÷ 2 = 3 cm.'},
+      {s:'Un triangle a pour côtés 3 cm, 4 cm et 8 cm. Ce triangle est-il possible ? Écris oui ou non : {oui / non}', a:['non'], e:'3 + 4 = 7, plus petit que 8 : l’inégalité triangulaire n’est pas respectée.'},
+      {s:'Un triangle possède un angle droit et un angle de 35°. Le troisième angle mesure {réponse en °}°.', a:['55'], e:'180 − (90 + 35) = 55°.'}
+    ]}
+  ]},
+  unites: { lists: [
+    {type:'fill', title:'Convertis', items:[
+      {s:'3 m = {en cm} cm', a:['300'], e:'1 m = 100 cm.'},
+      {s:'5 km = {en m} m', a:['5000'], e:'1 km = 1 000 m.'},
+      {s:'2,5 kg = {en g} g', a:['2500'], e:'1 kg = 1 000 g.'},
+      {s:'700 mm = {en cm} cm', a:['70'], e:'1 cm = 10 mm.'},
+      {s:'1,5 L = {en mL} mL', a:['1500'], e:'1 L = 1 000 mL.'},
+      {s:'45 min = {en s} s', a:['2700'], e:'45 × 60 = 2 700 s.'},
+      {s:'3 m² = {en dm²} dm²', a:['300'], e:'1 m² = 100 dm².'},
+      {s:'2 t = {en kg} kg', a:['2000'], e:'1 tonne = 1 000 kg.'}
+    ]},
+    {type:'choice', title:'Question de cours', items:[
+      {q:'1 hm correspond à :', opts:['10 m','100 m','1 000 m'], a:1, e:'hecto = × 100, donc 1 hm = 100 m.'},
+      {q:'L’unité de longueur du Système international est :', opts:['le kilomètre','le mètre','le centimètre'], a:1, e:'Toutes les autres unités en découlent.'},
+      {q:'1 h 30 min correspond à :', opts:['80 min','90 min','130 min'], a:1, e:'1 h = 60 min, donc 60 + 30 = 90 min.'}
+    ]}
+  ]},
+  angles: { lists: [
+    {type:'choice', title:'Question de cours', items:[
+      {q:'Un angle aigu mesure :', opts:['moins de 90°','plus de 90°','exactement 90°'], a:0, e:'Aigu : moins de 90°.'},
+      {q:'Deux angles complémentaires ont une somme de :', opts:['90°','180°','360°'], a:0, e:'Complémentaires = 90° (ils forment un angle droit).'},
+      {q:'Deux angles supplémentaires ont une somme de :', opts:['90°','180°','360°'], a:1, e:'Supplémentaires = 180° (un angle plat).'},
+      {q:'La bissectrice d’un angle :', opts:['le partage en deux angles égaux','double sa mesure','le prolonge'], a:0, e:'Deux angles de même mesure.'},
+      {q:'Deux angles opposés par le sommet sont :', opts:['complémentaires','égaux','supplémentaires'], a:1, e:'Ils sont toujours de même mesure.'},
+      {q:'Un angle obtus mesure :', opts:['moins de 90°','entre 90° et 180°','exactement 180°'], a:1, e:'Obtus : entre 90° et 180°. À 180°, c’est un angle plat.'}
+    ]},
+    {type:'fill', title:'Calcule', items:[
+      {s:'Le complémentaire d’un angle de 35° mesure {réponse en °}°.', a:['55'], e:'90 − 35 = 55°.'},
+      {s:'Le supplémentaire d’un angle de 75° mesure {réponse en °}°.', a:['105'], e:'180 − 75 = 105°.'}
+    ]}
+  ]},
+  geometrie: { lists: [
+    {type:'choice', title:'QCM — figures, angles et triangles', items:[
+      {q:'Une droite est :', opts:['illimitée des deux côtés','limitée par deux extrémités','limitée d’un seul côté'], a:0, e:'Une droite (AB) est infinie des deux côtés ; un segment [AB] est limité, une demi-droite [Ax) est limitée d’un seul côté.'},
+      {q:'La notation [AB] désigne :', opts:['un segment','une droite','une demi-droite'], a:0, e:'Les crochets délimitent les extrémités du segment.'},
+      {q:'La notation (AB) désigne :', opts:['la droite passant par A et B','le segment d’extrémités A et B','la demi-droite d’origine A'], a:0, e:'Les parenthèses désignent une droite, illimitée des deux côtés.'},
+      {q:'La notation [Ax) désigne :', opts:['une demi-droite d’origine A','un segment','une droite'], a:0, e:'Crochet côté origine A (limité), parenthèse de l’autre côté (illimité).'},
+      {q:'La longueur du segment [AB] se note :', opts:['AB, sans crochet ni parenthèse','[AB]','(AB)'], a:0, e:'La longueur AB est un nombre ; [AB] est le segment, (AB) la droite.'},
+      {q:'Si M est le milieu de [AB], alors :', opts:['MA = MB et AB = 2 × MA','MA = 2 × MB','M est hors du segment'], a:0, e:'Le milieu est à égale distance des extrémités : MA = MB = AB ÷ 2.'},
+      {q:'Deux droites parallèles :', opts:['ne se coupent jamais','se coupent en un angle droit','se coupent toujours'], a:0, e:'Parallèles = jamais sécantes, noté (AB) ∥ (CD).'},
+      {q:'Deux droites perpendiculaires forment :', opts:['un angle droit (90°)','un angle aigu','aucun angle'], a:0, e:'Perpendiculaires = sécantes sous un angle droit, noté (AB) ⊥ (CD).'},
+      {q:'Pour tracer la parallèle à une droite (d) passant par un point M, on trace :', opts:['une perpendiculaire à (d) par M, puis la perpendiculaire à cette perpendiculaire','directement avec le rapporteur','deux cercles'], a:0, e:'Deux droites perpendiculaires à une même droite sont parallèles.'},
+      {q:'Un angle est formé :', opts:['de deux demi-droites de même origine','de deux segments parallèles','d’une seule droite'], a:0, e:'L’origine commune est le sommet ; l’angle xÔy a pour sommet O.'},
+      {q:'Un angle aigu mesure :', opts:['entre 0° et 90°','entre 90° et 180°','exactement 180°'], a:0, e:'Aigu < 90° ; droit = 90° ; obtus entre 90° et 180° ; plat = 180°.'},
+      {q:'Un angle plat mesure :', opts:['180°','90°','0°'], a:0, e:'Angle plat : les deux demi-droites sont dans le prolongement l’une de l’autre.'},
+      {q:'Deux angles complémentaires ont une somme de :', opts:['90°','180°','360°'], a:0, e:'Complémentaires = 90° (ils forment un angle droit).'},
+      {q:'Deux angles supplémentaires ont une somme de :', opts:['180°','90°','45°'], a:0, e:'Supplémentaires = 180° (ils forment un angle plat).'},
+      {q:'Deux angles opposés par le sommet sont :', opts:['égaux','supplémentaires','toujours droits'], a:0, e:'Même sommet, côtés dans le prolongement l’un de l’autre : mêmes mesures.'},
+      {q:'La bissectrice d’un angle :', opts:['le partage en deux angles égaux','double sa mesure','le trace à 90°'], a:0, e:'Bissectrice de 110° : deux angles de 55° ; construction au compas par arcs qui se croisent.'},
+      {q:'La somme des angles d’un triangle vaut :', opts:['180°','90°','360°'], a:0, e:'Toujours 180° : c’est la base de tous les calculs d’angles.'},
+      {q:'L’inégalité triangulaire dit que chaque côté est :', opts:['inférieur à la somme des deux autres','supérieur à la somme des deux autres','égal aux deux autres'], a:0, e:'Sinon le triangle n’existe pas (ou les points sont alignés).'},
+      {q:'Peut-on construire un triangle de 4,7 cm ; 9,5 cm ; 3,6 cm ?', opts:['Non : 4,7 + 3,6 = 8,3 < 9,5','Oui, les trois longueurs suffisent','Non : 9,5 est trop grand pour la règle'], a:0, e:'La somme des deux plus petites (8,3) doit être strictement supérieure à la plus grande (9,5).'},
+      {q:'Peut-on construire un triangle de 8 cm ; 3 cm ; 5 cm ?', opts:['Non : 3 + 5 = 8, les points seraient alignés','Oui','On ne peut pas savoir'], a:0, e:'Il faut une somme strictement supérieure : ici égalité, donc triangle aplati.'},
+      {q:'Un triangle a deux côtés de 4 cm et 9 cm. Le troisième côté peut varier entre :', opts:['5 cm et 13 cm','1 cm et 13 cm','4 cm et 9 cm'], a:0, e:'x doit vérifier x < 4 + 9 = 13 et x > 9 − 4 = 5 (strictement).'},
+      {q:'Dans un triangle équilatéral, chaque angle mesure :', opts:['60°','90°','45°'], a:0, e:'180 ÷ 3 = 60°.'},
+      {q:'Dans un triangle isocèle :', opts:['les deux angles de la base sont égaux','les trois angles diffèrent','il y a un angle droit'], a:0, e:'Isocèle : 2 côtés égaux, donc 2 angles de la base égaux.'},
+      {q:'Dans un triangle rectangle, les deux angles aigus sont :', opts:['complémentaires (somme 90°)','supplémentaires (somme 180°)','égaux'], a:0, e:'180 − 90 = 90° pour les deux aigus restants.'},
+      {q:'Dans un triangle rectangle et isocèle, les deux angles aigus mesurent :', opts:['45° chacun','60° chacun','30° chacun'], a:0, e:'90° restants partagés en deux angles égaux : 45°.'},
+      {q:'Triangle isocèle de sommet principal A avec Â = 40° : les angles de la base mesurent :', opts:['70° chacun','40° chacun','100° chacun'], a:0, e:'(180 − 40) ÷ 2 = 70° : la base est isocèle, ses deux angles sont égaux.'},
+      {q:'Triangle ABC : Â = 32° et B̂ = 73°. Ĉ vaut :', opts:['75°','65°','105°'], a:0, e:'180 − (32 + 73) = 75°.'},
+      {q:'Si A, C, D sont alignés avec BCA = 75°, alors BCD vaut :', opts:['105°','75°','85°'], a:0, e:'BCA et BCD sont supplémentaires : 180 − 75 = 105°.'}
+    ]},
+    {type:'fill', title:'Calcule (rédige le raisonnement : 180°, 90°, isocèle...)', items:[
+      {s:'R, S, T alignés dans cet ordre, RS = 4 cm et ST = 6 cm. RT = {réponse en cm} cm.', a:['10'], e:'RT = RS + ST = 4 + 6 = 10 cm.'},
+      {s:'R, T, S alignés dans cet ordre, RS = 4 cm et ST = 6 cm. RT = {réponse en cm} cm.', a:['2'], e:'T est entre R et S : RT = RS − TS = 6 − 4 = 2 cm (ST = TS).'},
+      {s:'C est un point de [AB] avec AC = 5 cm et CB = 3 cm. AB = {réponse en cm} cm.', a:['8'], e:'AB = AC + CB = 5 + 3 = 8 cm. C n’est pas le milieu car AC ≠ CB.'},
+      {s:'AÔB = 47° et AÔC = 90° (angles adjacents). BÔC = {réponse en °}°.', a:['43'], e:'BÔC = 90 − 47 = 43°.'},
+      {s:'Deux angles supplémentaires : l’un mesure 74°. L’autre mesure {réponse en °}°.', a:['106'], e:'180 − 74 = 106°.'},
+      {s:'xÔy et yÔz sont opposés par le sommet avec xÔy = 63°. yÔz = {réponse en °}°.', a:['63'], e:'Des angles opposés par le sommet sont égaux.'},
+      {s:'Triangle BOC : OBC = 37° et OCB = 55°. BÔC = {réponse en °}°.', a:['88'], e:'180 − (37 + 55) = 180 − 92 = 88°.'},
+      {s:'Triangle rectangle en R : l’angle K mesure 28°. L’angle P mesure {réponse en °}°.', a:['62'], e:'Les deux aigus sont complémentaires : 90 − 28 = 62°.'},
+      {s:'Triangle MSN : SNM = 35° et NSM = 55°. SMN = {réponse en °}°.', a:['90'], e:'180 − (35 + 55) = 90° : le triangle est rectangle en M.'},
+      {s:'Triangle ABF avec AB = AF et BAF = 40°. ABF = {réponse en °}°.', a:['70'], e:'Isocèle en A : les deux angles de la base sont égaux : (180 − 40) ÷ 2 = 70°.'},
+      {s:'Triangle équilatéral : chaque angle mesure {réponse en °}°.', a:['60'], e:'180 ÷ 3 = 60°.'},
+      {s:'Triangle rectangle et isocèle : chaque angle aigu mesure {réponse en °}°.', a:['45'], e:'(180 − 90) ÷ 2 = 45°.'},
+      {s:'Triangle ABC : BAC = 32° et ABC = 73°. BCA = {réponse en °}°.', a:['75'], e:'180 − (32 + 73) = 75°.'},
+      {s:'D est sur la demi-droite [CA) (C entre A et D), avec BCA = 75°. BCD = {réponse en °}°.', a:['105'], e:'BCA et BCD sont supplémentaires : 180 − 75 = 105°.'},
+      {s:'La droite (BE) est perpendiculaire à (CD) avec BCD = 105°. CBE = {réponse en °}°.', a:['15'], e:'Dans le triangle BCE rectangle en E : CBE = 180 − 90 − 75 = 15°.'},
+      {s:'Un triangle a les angles Â et B̂ égaux et Ĉ = 56°. Â = {réponse en °}° (triangle isocèle en C).', a:['62'], e:'(180 − 56) ÷ 2 = 62° : deux angles égaux = triangle isocèle (en C).'},
+      {s:'Triangle RST isocèle en R avec RS = RT et SRT = 70°. RST = {réponse en °}°.', a:['55'], e:'(180 − 70) ÷ 2 = 55° ; RST = STR = 55°.'},
+      {s:'Triangle EFG : EF = 3 cm, FG = 4 cm, EG = 8 cm. 3 + 4 = 7 : ce triangle {existe-t-il ? oui / non}…', a:['non'], e:'7 < 8 : l’inégalité triangulaire n’est pas respectée, le triangle n’existe pas.'}
+    ]}
+  ]},
+  colores: { lists: [
+    {type:'transform', title:'Traduis en espagnol', items:[
+      {q:'rouge', a:'rojo', hint:'deux syllabes, ro-'},
+      {q:'bleu', a:'azul'},
+      {q:'vert', a:'verde'},
+      {q:'jaune', a:'amarillo', hint:'commence par ama-'},
+      {q:'noir', a:'negro'},
+      {q:'blanc', a:'blanco'},
+      {q:'orange', a:'naranja', hint:'comme le fruit'},
+      {q:'violet', a:'morado'},
+      {q:'rose', a:'rosa'},
+      {q:'gris', a:'gris'},
+      {q:'marron', a:'marrón'}
+    ]},
+    {type:'transform', title:'Traduis les groupes de mots', items:[
+      {q:'un chat noir', a:'un gato negro', hint:'l’adjectif se place après le nom'},
+      {q:'une maison blanche', a:'una casa blanca', hint:'la couleur s’accorde au féminin'},
+      {q:'une voiture rouge', a:'un coche rojo'},
+      {q:'des fleurs jaunes', a:'unas flores amarillas', hint:'attention au pluriel et au féminin'}
+    ]}
+  ]},
+  presente: { lists: [
+    {type:'fill', title:'Conjugue au présent de l’indicatif', items:[
+      {s:'Yo {hablar} español.', a:['hablo'], e:'-ar avec yo : -o.'},
+      {s:'Tú {comer} una manzana.', a:['comes'], e:'-er avec tú : -es.'},
+      {s:'Nosotros {vivir} en Madrid.', a:['vivimos'], e:'-ir avec nosotros : -imos.'},
+      {s:'Ellos {estudiar} mucho.', a:['estudian'], e:'-ar avec ellos : -an.'},
+      {s:'Yo {ser} alto.', a:['soy'], e:'ser est irrégulier : soy, eres, es...'},
+      {s:'Nosotros {ir} al cine.', a:['vamos'], e:'ir est irrégulier : voy, vas, va, vamos...'}
+    ]},
+    {type:'choice', title:'Les terminaisons', items:[
+      {q:'La terminaison de nosotros pour un verbe en -er :', opts:['-amos','-emos','-imos'], a:1, e:'comer : comemos.'},
+      {q:'Yo avec un verbe en -ir :', opts:['vivo','vive','viva'], a:0, e:'vivir : vivo.'},
+      {q:'Le présent de tener avec yo :', opts:['teno','tengo','ten'], a:1, e:'tener est irrégulier : tengo, tienes, tiene...'},
+      {q:'La terminaison de ellos pour un verbe en -ar :', opts:['-an','-en','-on'], a:0, e:'hablar : hablan.'}
+    ]}
+  ]},
+  volcanes: { lists: [
+    {type:'choice', title:'Question de cours', items:[
+      {q:'La roche en fusion située sous la surface s’appelle :', opts:['la lave','le magma','la cendre'], a:1, e:'Sous terre : magma. Sortie à la surface : lave.'},
+      {q:'Un volcan effusif émet :', opts:['une lave fluide, éruptions calmes','des explosions de cendres','uniquement des gaz'], a:0, e:'Exemple : le Piton de la Fournaise (La Réunion).'},
+      {q:'Un volcan explosif se caractérise par :', opts:['une lave très fluide','des cendres et des projectiles','des éruptions silencieuses'], a:1, e:'Lave visqueuse qui bouche la cheminée : explosions violentes (Mont Saint Helens).'},
+      {q:'La pierre ponce flotte parce que :', opts:['elle est pleine de pores de gaz','elle est très petite','elle contient du sel'], a:0, e:'Les gaz piégés au refroidissement créent des pores : la roche est très légère.'},
+      {q:'Le Vésuve est célèbre pour avoir détruit :', opts:['Pompéi en 79 après J.-C.','Paris en 1789','la Martinique en 1902'], a:0, e:'L’éruption de 79 a enseveli Pompéi et Herculanum.'},
+      {q:'La structure qui relie la chambre magmatique au cratère est :', opts:['la cheminée volcanique','le dôme','la fissure'], a:0, e:'Le magma monte par la cheminée volcanique.'}
+    ]},
+    {type:'fill', title:'Complète avec le mot juste', items:[
+      {s:'Le réservoir de magma situé en profondeur s’appelle la chambre {mot attendu}.', a:['magmatique'], e:'La chambre magmatique alimente la cheminée.'},
+      {s:'L’ouverture du volcan au sommet s’appelle le {mot attendu}.', a:['cratère'], e:'Le cratère est l’ouverture du volcan au sommet.'},
+      {s:'Le point de départ d’un séisme, en profondeur, s’appelle le {mot attendu}.', a:['foyer','hypocentre'], e:'Le foyer (ou hypocentre) est le point de rupture en profondeur.'},
+      {s:'Le point de la surface situé à la verticale du foyer s’appelle l’{mot attendu}.', a:['epicentre','épicentre'], e:'L’épicentre est à la surface, à la verticale du foyer.'},
+      {s:'L’appareil qui enregistre les ondes sismiques s’appelle le {mot attendu}.', a:['sismographe','sismometre','sismomètre','seismographe','séismographe'], e:'Le sismographe enregistre les ondes sismiques.'},
+      {s:'La lithosphère est découpée en {mot attendu}.', a:['plaques'], e:'Une quinzaine de grandes plaques lithosphériques.'},
+      {s:'Les continents dérivent selon la théorie d’Alfred {nom}.', a:['wegener'], e:'Alfred Wegener, et le supercontinent s’appelle la Pangée.'},
+      {s:'Les plaques se déplacent de quelques {mot attendu} par an.', a:['centimetres','centimètres','cm','cms'], e:'Quelques centimètres par an, portées par la convection du manteau.'}
+    ]},
+    {type:'choice', title:'Séismes et tectonique', items:[
+      {q:'Le point de départ d’un séisme, en profondeur, s’appelle :', opts:['l’épicentre','le foyer (hypocentre)','le cratère'], a:1, e:'Le foyer est en profondeur ; l’épicentre est à la surface au-dessus.'},
+      {q:'L’appareil qui enregistre les séismes :', opts:['le sismographe','le baromètre','le voltmètre'], a:0, e:'Le sismographe (ou sismomètre) trace les ondes sismiques.'},
+      {q:'La force d’un séisme se mesure en :', opts:['degrés Celsius','magnitude (échelle de Richter)','kilomètres'], a:1, e:'La magnitude mesure l’énergie libérée au foyer.'},
+      {q:'La lithosphère est découpée en :', opts:['une dizaine de plaques rigides','un seul bloc fixe','des continents flottants sur l’eau'], a:0, e:'Une quinzaine de plaques qui se déplacent de quelques cm par an.'},
+      {q:'À une dorsale océanique, les plaques :', opts:['se percutent','s’écartent, créant de la croûte nouvelle','restent immobiles'], a:1, e:'Écartement = création de croûte et volcanisme effusif.'},
+      {q:'La subduction, c’est quand :', opts:['une plaque plonge sous une autre','deux plaques s’écartent','une plaque dérive toute seule'], a:0, e:'Au niveau des fosses, une plaque passe sous l’autre : séismes profonds et volcans explosifs.'},
+      {q:'L’Himalaya s’est formé par :', opts:['éruption volcanique','collision entre la plaque indienne et l’eurasienne','érosion du désert'], a:1, e:'La collision des deux continents plisse et soulève les roches.'},
+      {q:'La ceinture de feu du Pacifique est une zone :', opts:['sans aucun volcan','qui concentre la majorité des volcans actifs','recouverte de glace'], a:1, e:'Le pourtour du Pacifique aligne volcans et séismes, car ce sont des frontières de plaques.'},
+      {q:'Un très grand séisme sous-marin peut déclencher :', opts:['un tsunami','un arc-en-ciel','une éclipse'], a:0, e:'Le déplacement brutal du fond marin crée une vague géante : un tsunami.'},
+      {q:'Le supercontinent unique d’autrefois s’appelait :', opts:['la Pangée','l’Atlantide','l’Amazonie'], a:0, e:'La Pangée s’est fragmentée : c’est la dérive des continents de Wegener.'}
+    ]}
+  ]},
+  geopheno: { lists: [
+    {type:'choice', title:'QCM — l’activité de la Terre (30 questions)', items:[
+      {q:'Un séisme est un phénomène :', opts:['violent, bref et localisé','durable et étendu','invisible et silencieux'], a:0, e:'Un séisme est violent, bref et localisé ; il se traduit par des secousses du sol.'},
+      {q:'Un séisme se manifeste par :', opts:['des secousses du sol','une montée des eaux','un refroidissement brutal'], a:0, e:'Il se caractérise par des secousses du sol, avec dégâts et parfois pertes humaines.'},
+      {q:'Le séisme du Myanmar (28 mars 2025) avait une magnitude de :', opts:['7,7','6,4','10'], a:0, e:'Magnitude 7,7 selon l’USGS, suivie d’une réplique de 6,4.'},
+      {q:'La réplique du séisme du Myanmar avait une magnitude de :', opts:['6,4','7,7','5,0'], a:0, e:'La secousse principale a été suivie d’une réplique de magnitude 6,4.'},
+      {q:'À quelle profondeur s’est produit le séisme du Myanmar ?', opts:['10 km','100 km','1 000 km'], a:0, e:'Une profondeur de seulement 10 km : séisme superficiel, donc très destructeur en surface.'},
+      {q:'L’épicentre du séisme du Myanmar était situé près de :', opts:['Sagaing, près de Mandalay','Bangkok','Pékin'], a:0, e:'À 16 km au nord-ouest de Sagaing, près de Mandalay, deuxième ville du pays.'},
+      {q:'Où un immeuble s’est-il totalement effondré lors du séisme du Myanmar ?', opts:['À Bangkok, en Thaïlande','À Paris','En Australie'], a:0, e:'La secousse a été ressentie jusqu’aux pays voisins : à Bangkok, un immeuble s’est effondré.'},
+      {q:'L’échelle de Richter mesure :', opts:['la puissance du séisme (énergie libérée)','les dégâts causés','la profondeur du foyer'], a:0, e:'Richter mesure la puissance, c’est-à-dire l’énergie libérée par le séisme.'},
+      {q:'L’échelle MSK évalue :', opts:['les dégâts et le ressenti en différents lieux','la puissance du séisme','la vitesse des ondes'], a:0, e:'L’échelle des intensités (MSK) décrit les dégâts et le ressenti en chaque lieu.'},
+      {q:'Les courbes qui relient les points de même intensité s’appellent :', opts:['des isoséistes','des isobares','des isothermes'], a:0, e:'On reporte les ressentis sur une carte et on relie les points de même intensité : les isoséistes.'},
+      {q:'Au degré I de l’échelle MSK :', opts:['seuls les sismographes enregistrent','les maisons s’écroulent','tout le monde ressent la secousse'], a:0, e:'Degré I : personne ne ressent rien, seuls les sismographes enregistrent.'},
+      {q:'Au degré V de l’échelle MSK, le séisme est :', opts:['ressenti en plein air','destructeur pour les ponts','invisible'], a:0, e:'Degré V : la secousse est ressentie même en plein air.'},
+      {q:'Au degré VIII de l’échelle MSK :', opts:['les cheminées tombent','les digues sont détruites','rien n’est ressenti'], a:0, e:'Degré VIII : les cheminées tombent. La destruction des ponts et des digues, c’est le degré X.'},
+      {q:'Au degré IX de l’échelle MSK :', opts:['les maisons s’écroulent','les sismographes enregistrent seuls','la secousse est ressentie en plein air'], a:0, e:'Degré IX : les maisons s’écroulent.'},
+      {q:'Au degré X de l’échelle MSK, on observe :', opts:['la destruction des ponts et des digues','la chute des cheminées','aucun dégât'], a:0, e:'Degré X : destruction des ponts et des digues.'},
+      {q:'Une éruption effusive se caractérise par :', opts:['des coulées de lave fluide et de petites projections','des nuées ardentes','un dôme de lave visqueuse'], a:0, e:'Effusive : lave fluide en coulées et petites projections (bombes, scories). Exemple : Piton de la Fournaise.'},
+      {q:'Une éruption explosive se caractérise par :', opts:['de grandes quantités de gaz et de cendres, des nuées ardentes','de longues coulées calmes','de la lave très fluide'], a:0, e:'Explosive : projection violente de gaz et de cendres ; la lave très visqueuse forme un dôme.'},
+      {q:'Le Piton de la Fournaise (La Réunion) est un volcan :', opts:['effusif, à lave fluide','explosif, à nuées ardentes','éteint'], a:0, e:'Lave fluide de 1 100 à 1 200 °C, éruption effusive, dégâts surtout matériels (routes).'},
+      {q:'Le Lewotobi Laki-Laki (Indonésie) est un volcan :', opts:['explosif, à lave visqueuse','effusif, à lave fluide','sous-marin'], a:0, e:'Lave visqueuse de 800 à 1 000 °C, éruption explosive : dégâts importants et morts.'},
+      {q:'La lave du Piton de la Fournaise a une température d’environ :', opts:['1 100 à 1 200 °C','800 à 1 000 °C','100 à 200 °C'], a:0, e:'Lave fluide très chaude : 1 100 à 1 200 °C.'},
+      {q:'Dans une éruption explosive, la lave très visqueuse forme :', opts:['un dôme','une longue coulée','un lac'], a:0, e:'La lave visqueuse s’accumule et forme un dôme, ce qui bouche la cheminée du volcan.'},
+      {q:'Une éruption volcanique correspond à :', opts:['l’émission de lave et de gaz à la surface de la Terre','la fonte des glaciers','un glissement de terrain'], a:0, e:'Éruption = émission de lave et de gaz à la surface de la Terre.'},
+      {q:'Où trouve-t-on des séismes alignés en pleine mer ?', opts:['au milieu des océans, comme l’Atlantique','uniquement au pôle Nord','nulle part'], a:0, e:'Ils s’alignent au milieu des océans, au bord des continents autour du Pacifique et au niveau des montagnes.'},
+      {q:'Les volcans se trouvent souvent :', opts:['aux mêmes endroits que les séismes, notamment les îles alignées','uniquement en Europe','au hasard'], a:0, e:'En superposant les cartes, séismes et volcans se situent aux mêmes endroits.'},
+      {q:'Les zones stables de la surface terrestre sont :', opts:['sans séismes ni volcans','les plus sismiques du globe','couvertes de volcans actifs'], a:0, e:'Zones stables = sans séismes ni volcans, limitées par des zones très actives.'},
+      {q:'Le séisme du Myanmar a été ressenti jusqu’à :', opts:['la Thaïlande, à plus de 800 km','l’Australie','l’Amérique du Sud'], a:0, e:'Ressenti dans tout le pays et jusqu’aux pays voisins, dont Bangkok en Thaïlande.'},
+      {q:'Quelle échelle utilise-t-on pour comparer la puissance de deux séismes ?', opts:['l’échelle de Richter','l’échelle MSK','le thermomètre'], a:0, e:'Richter mesure l’énergie libérée : elle permet de comparer la puissance de deux séismes.'},
+      {q:'Pour établir une carte d’intensités (MSK), les scientifiques recueillent :', opts:['les ressentis des habitants','des photos de volcans','la température de la lave'], a:0, e:'Ils interrogent les habitants, reportent les valeurs et tracent les isoséistes.'},
+      {q:'Un séisme de magnitude 7,7 libère une énergie comparable à :', opts:['environ 1 000 bombes atomiques','une bougie','un éclair'], a:0, e:'Le séisme du Myanmar correspondait à l’énergie d’environ 1 000 bombes atomiques.'},
+      {q:'Après la secousse principale du Myanmar, le pays a :', opts:['déclaré l’état d’urgence','organisé une fête','évacué toute l’Asie'], a:0, e:'État d’urgence déclaré ; bilan provisoire : au moins 5 000 morts et plus de 11 000 blessés.'}
+    ]}
+  ]},
+  thanksgiving: { lists: [
+    {type:'transform', title:'Traduis en anglais', items:[
+      {q:'une dinde', a:'a turkey', alts:['turkey']},
+      {q:'une tarte à la citrouille', a:'a pumpkin pie', alts:['pumpkin pie']},
+      {q:'des canneberges', a:'cranberries', alts:['des canneberges']},
+      {q:'le maïs', a:'corn', alts:['maïs']},
+      {q:'les Pèlerins', a:'the pilgrims', alts:['the Pilgrims','pilgrims','Pilgrims']},
+      {q:'être reconnaissant', a:'to be thankful', alts:['be thankful']},
+      {q:'se réunir', a:'to gather', alts:['to gather together']},
+      {q:'célébrer', a:'to celebrate', alts:['celebrate']}
+    ]},
+    {type:'choice', title:'Question de cours', items:[
+      {q:'Thanksgiving est célébré aux États-Unis :', opts:['le 4 juillet','le quatrième jeudi de novembre','le premier lundi de septembre'], a:1, e:'Toujours le quatrième jeudi de novembre.'},
+      {q:'En 1621, les Pèlerins fêtent la première récolte à :', opts:['Plymouth','New York','Boston'], a:0, e:'La colonie de Plymouth, avec les Amérindiens Wampanoag.'},
+      {q:'Le plat traditionnel principal est :', opts:['le poulet','la dinde','le poisson'], a:1, e:'The turkey, souvent farci avec du stuffing.'},
+      {q:'Le vendredi qui suit Thanksgiving s’appelle :', opts:['Black Friday','Cyber Monday','Boxing Day'], a:0, e:'C’est la première grande journée de promotions de Noël.'}
+    ]}
+  ]}
+}
+};

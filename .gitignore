@@ -1,0 +1,18 @@
+# Dépendances
+node_modules/
+
+# Secrets — JAMAIS commités
+.env
+
+# Base locale
+backend/revi5.db
+backend/revi5.db-shm
+backend/revi5.db-wal
+
+# Tests locaux
+test-paiement-local.sh
+test-securite-local.sh
+test-image.png
+
+# macOS
+.DS_Store

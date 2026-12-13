@@ -1,0 +1,5 @@
+# Secrets — ne JAMAIS committer
+.env
+revi5.db
+revi5.db-*
+node_modules/

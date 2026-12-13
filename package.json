@@ -1,0 +1,14 @@
+{
+  "name": "revi5",
+  "version": "1.0.0",
+  "description": "Révi5 — application de révision niveau 5e (maths, français, anglais, espagnol, SVT, histoire-géo)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "engines": {
+    "node": ">=16"
+  },
+  "license": "MIT"
+}

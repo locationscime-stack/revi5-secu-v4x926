@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Révi — Qui sommes-nous ?</title>
+<meta name="description" content="L'histoire de Révi, l'app de révisions qui transforme chaque bonne réponse en temps de jeu.">
+<style>
+  :root{
+    --ink:#0f172a; --muted:#475569; --bg:#f8fafc; --card:#ffffff;
+    --v1:#6366f1; --v2:#8b5cf6; --v3:#10b981; --v4:#f59e0b; --v5:#ec4899;
+    --grad:linear-gradient(120deg,#6366f1 0%,#8b5cf6 55%,#ec4899 100%);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65}
+  .wrap{max-width:880px;margin:0 auto;padding:0 20px}
+
+  header{background:var(--grad);color:#fff;padding:72px 0 64px;text-align:center;position:relative;overflow:hidden}
+  header::after{content:"";position:absolute;inset:0;background:radial-gradient(600px 220px at 70% -10%,rgba(255,255,255,.25),transparent)}
+  .logo{width:64px;height:64px;border-radius:18px;background:rgba(255,255,255,.18);display:inline-flex;align-items:center;justify-content:center;font-size:32px;margin-bottom:18px}
+  h1{font-size:clamp(1.8rem,5vw,2.6rem);letter-spacing:-.5px}
+  header p{max-width:560px;margin:14px auto 0;font-size:1.05rem;opacity:.92}
+  .tag{display:inline-block;margin-top:22px;padding:8px 18px;border-radius:999px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.45);font-size:.85rem;letter-spacing:.4px}
+  header .wrap{position:relative;z-index:1}
+
+  nav.top{position:sticky;top:0;background:rgba(255,255,255,.85);backdrop-filter:blur(10px);border-bottom:1px solid #e2e8f0;z-index:10}
+  nav.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:12px 20px}
+  nav.top b{font-size:1.05rem}
+  nav.top a.cta{background:var(--grad);color:#fff;text-decoration:none;padding:8px 18px;border-radius:999px;font-size:.9rem;font-weight:600}
+
+  section{padding:56px 0}
+  h2{font-size:1.5rem;margin-bottom:8px;letter-spacing:-.3px}
+  .lead{color:var(--muted);max-width:640px}
+  .kicker{display:block;text-transform:uppercase;letter-spacing:2px;font-size:.72rem;color:var(--v2);font-weight:700;margin-bottom:10px}
+
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:28px}
+  .card{background:var(--card);border:1px solid #eef2f7;border-radius:16px;padding:22px;box-shadow:0 2px 10px rgba(15,23,42,.05)}
+  .card .ic{width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;margin-bottom:12px;color:#fff}
+  .card h3{font-size:1.02rem;margin-bottom:6px}
+  .card p{font-size:.92rem;color:var(--muted)}
+
+  .steps{counter-reset:s;margin-top:28px;display:grid;gap:12px}
+  .step{background:var(--card);border:1px solid #eef2f7;border-radius:14px;padding:16px 18px 16px 58px;position:relative}
+  .step::before{counter-increment:s;content:counter(s);position:absolute;left:16px;top:50%;transform:translateY(-50%);width:28px;height:28px;border-radius:50%;background:var(--grad);color:#fff;font-weight:700;font-size:.85rem;display:flex;align-items:center;justify-content:center}
+  .step b{display:block;font-size:.98rem}
+  .step p{font-size:.9rem;color:var(--muted)}
+
+  .pillars{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-top:24px}
+  .pillar{text-align:center;background:var(--card);border-radius:14px;padding:18px 10px;border:1px solid #eef2f7}
+  .pillar .em{font-size:26px}
+  .pillar b{display:block;margin-top:6px;font-size:.95rem}
+  .pillar span{font-size:.8rem;color:var(--muted)}
+
+  .quote{background:#eef2ff;border-radius:20px;padding:34px 28px;margin-top:26px}
+  .quote p{font-size:1.08rem;font-style:italic;color:#3730a3}
+  .quote .who{margin-top:10px;font-style:normal;font-size:.85rem;color:var(--muted);font-weight:600}
+
+  .team{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:26px}
+  .member{background:var(--card);border:1px solid #eef2f7;border-radius:16px;padding:24px;text-align:center}
+  .member .av{width:64px;height:64px;border-radius:50%;margin:0 auto 12px;display:flex;align-items:center;justify-content:center;font-size:30px;background:var(--grad);color:#fff}
+  .member h3{font-size:1.05rem}
+  .member .role{font-size:.8rem;color:var(--v2);font-weight:700;text-transform:uppercase;letter-spacing:1.5px;margin:4px 0 8px}
+  .member p{font-size:.9rem;color:var(--muted)}
+
+  .cta-band{background:var(--ink);color:#fff;text-align:center;padding:56px 0}
+  .cta-band h2{color:#fff}
+  .cta-band p{opacity:.8;margin:10px auto 24px;max-width:520px}
+  .btn{display:inline-block;background:var(--grad);color:#fff;text-decoration:none;font-weight:700;padding:14px 34px;border-radius:999px;font-size:1rem;box-shadow:0 8px 24px rgba(99,102,241,.4)}
+  .btn.ghost{background:transparent;border:1px solid rgba(255,255,255,.4);box-shadow:none;margin-left:10px}
+  @media(max-width:520px){.btn.ghost{margin-left:0;margin-top:10px}}
+
+  footer{padding:28px 0;text-align:center;font-size:.85rem;color:var(--muted)}
+  footer a{color:var(--v1);text-decoration:none;font-weight:600}
+</style>
+</head>
+<body>
+
+<nav class="top">
+  <div class="wrap">
+    <b>Révi</b>
+    <a class="cta" href="index.html#/profil">Créer un compte</a>
+  </div>
+</nav>
+
+<header>
+  <div class="wrap">
+    <div class="logo">📚</div>
+    <h1>Qui sommes-nous ?</h1>
+    <p>Révi est née d'une conviction simple : les enfants apprennent mieux quand réviser ressemble à jouer, et non à une corvée.</p>
+    <span class="tag">Réviser malin · Réviser partout</span>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <span class="kicker">Le concept</span>
+    <h2>Une bonne réponse = une minute de jeu</h2>
+    <p class="lead">L'idée qui a tout lancé : transformer le travail scolaire en monnaie. Chaque exercice réussi rapporte des <b>Révi points</b>, et chaque point devient du temps de jeu réel. La motivation ne vient plus de la peur du contrôle, mais de l'envie d'avancer.</p>
+    <div class="cards">
+      <div class="card">
+        <div class="ic" style="background:var(--v1)">🎯</div>
+        <h3>Réviser sans y penser</h3>
+        <p>Des quiz courts, ciblés, dans toutes les matières : on ouvre l'appli cinq minutes, on gagne des points, on referme. Le cerveau préfère dix petites séances à une grosse révision paniquée.</p>
+      </div>
+      <div class="card">
+        <div class="ic" style="background:var(--v3)">🎮</div>
+        <h3>Le jeu comme carburant</h3>
+        <p>Chaque bonne réponse rapporte du temps de jeu. Le contrat est clair, honnête, et l'enfant tient lui-même les comptes : c'est lui le gestionnaire de sa récompense.</p>
+      </div>
+      <div class="card">
+        <div class="ic" style="background:var(--v4)">📈</div>
+        <h3>Progresser en voyant la progression</h3>
+        <p>Niveaux d'expérience façon jeu vidéo, badges, quête du jour, événements surprise : chaque réussite se voit, se fête, et donne envie de continuer.</p>
+      </div>
+      <div class="card">
+        <div class="ic" style="background:var(--v5)">🔒</div>
+        <h3>Zéro donnée, zéro pub</h3>
+        <p>Pas de compte en ligne, pas de serveur, pas de publicité. Tout reste sur l'appareil : les profils, les scores, la progression. Le Web peut être respectueux.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="background:#fff">
+  <div class="wrap">
+    <span class="kicker">Comment ça marche</span>
+    <h2>Quatre étapes, dix secondes de prise en main</h2>
+    <div class="steps">
+      <div class="step"><b>Choisis ta classe</b><p>Du CM2 à la 3e : le contenu s'adapte au programme de l'année, matière par matière.</p></div>
+      <div class="step"><b>Crée ton profil</b><p>Un avatar, un code, tes matières préférées et celles à renforcer. Un mode invité existe pour essayer sans rien enregistrer.</p></div>
+      <div class="step"><b>Réponds aux quiz</b><p>QCM, phrases à trous, traductions, quête quotidienne, questions bonus cachées. Chaque réussite fait monter la barre d'expérience.</p></div>
+      <div class="step"><b>Encaisse le temps de jeu</b><p>1 bonne réponse = 1 minute gagnée. Le tableau de progression fait le reste : niveau supérieur, badge, et la fanfare qui va avec.</p></div>
+    </div>
+  </div>
+</section>
+
+<section style="background:#fff">
+  <div class="wrap">
+    <span class="kicker">Révi Créatif</span>
+    <h2>Crée tes propres cours, fiches et exercices</h2>
+    <p class="lead">Révi n'est pas une bibliothèque figée : chaque profil peut fabriquer son propre contenu, qui vient s'ajouter aux quiz existants.</p>
+    <div class="cards">
+      <div class="card">
+        <div class="ic" style="background:var(--v1)">📝</div>
+        <h3>Cours à la demande</h3>
+        <p>Indique un sujet, l'outil génère une leçon claire et structurée, adaptée au niveau choisi. Idéal pour revoir une notion mal comprise avant un contrôle.</p>
+      </div>
+      <div class="card">
+        <div class="ic" style="background:var(--v3)">🗂️</div>
+        <h3>Fiches de révision</h3>
+        <p>L'essentiel d'un chapitre condensé en une fiche : définitions, règles, pièges classiques. Parfaites pour une relecture de cinq minutes le soir.</p>
+      </div>
+      <div class="card">
+        <div class="ic" style="background:var(--v4)">🧩</div>
+        <h3>Exercices personnalisés</h3>
+        <p>Génère des QCM et des questions à trous sur exactement ce que tu veux travailler, puis intègre-les dans tes révisions. On révise ce qu'on a créé.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <span class="kicker">Ce qu'on y trouve</span>
+    <h2>Un programme complet, du CM2 à la 3e</h2>
+    <div class="pillars">
+      <div class="pillar"><span class="em">🧮</span><b>CM2</b><span>8 modules</span></div>
+      <div class="pillar"><span class="em">✏️</span><b>6e</b><span>10 modules</span></div>
+      <div class="pillar"><span class="em">📖</span><b>5e</b><span>Français, maths, anglais, SVT, histoire-géo</span></div>
+      <div class="pillar"><span class="em">🔬</span><b>4e</b><span>Programme complet</span></div>
+      <div class="pillar"><span class="em">🎓</span><b>3e</b><span>10 modules, 88 quiz</span></div>
+    </div>
+    <div class="quote">
+      <p>« Papa, j'ai gagné mes vingt minutes. Je peux y aller ? »</p>
+      <div class="who">— La phrase qui a déclenché tout le projet</div>
+    </div>
+  </div>
+</section>
+
+<section style="background:#fff">
+  <div class="wrap">
+    <span class="kicker">L'équipe</span>
+    <h2>Un papa développeur, un fils testeur en chef</h2>
+    <p class="lead">Révi est une affaire de famille. Pas d'entreprise, pas d'investisseurs : un développeur qui écrit le code le soir, et son fils qui le casse le lendemain matin. Chaque fonctionnalité est née d'un vrai besoin observé à la maison.</p>
+    <div class="team">
+      <div class="member">
+        <div class="av">👨‍💻</div>
+        <h3>Frédéric</h3>
+        <div class="role">Développement &amp; concept</div>
+        <p>Conçoit et code l'appli, écrit les quiz, règle les sons, corrige les bugs… souvent le jour même où ils sont signalés.</p>
+      </div>
+      <div class="member">
+        <div class="av">🧑‍🎓</div>
+        <h3>Charles</h3>
+        <div class="role">Testeur en chef</div>
+        <p>Utilisateur numéro un, critique impitoyable des exercices trop faciles, découvreur officiel des bugs du niveau CM2.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="cta-band">
+  <div class="wrap">
+    <h2>Prêt à réviser malin ?</h2>
+    <p>L'appli est gratuite, sans pub, et fonctionne sur n'importe quel navigateur. Aucune inscription nécessaire.</p>
+    <a class="btn" href="index.html#/profil">Créer un compte</a>
+    <a class="btn ghost" href="index.html#/confidentialite">Notre approche du respect de la vie privée</a>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    Révi — réviser malin, réviser partout. &nbsp;·&nbsp; <a href="index.html">Appli</a> &nbsp;·&nbsp; <a href="index.html#/confidentialite">Confidentialité</a>
+  </div>
+</footer>
+
+</body>
+</html>

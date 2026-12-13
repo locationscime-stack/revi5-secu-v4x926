@@ -1,0 +1,151 @@
+// lecture.js — Page « 📖 Lecture adaptée » (dyslexie)
+// Pipeline : photo → OCR (Tesseract on-device) → Mode Lecture (syllabes, TTS, réglages)
+// → Mode Fiche (LLM via proxy backend, schéma strict) débloqué après 80 % de lecture.
+// Mode Zen : noir et blanc, sans son.
+'use strict';
+
+// Helpers locaux (app.js les définit dans une IIFE, ils ne sont pas globaux)
+function $(id){ return document.getElementById(id); }
+function app(){ return $('app'); }
+function esc(s){ return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+var LECT = { img: null, texte: '', niveau: 1, taille: 20, interligne: 1.8, lu: 0, ficheDebloquee: false, fiche: null, tts: null, motEnCours: -1 };
+
+window.renderLecture = function () {
+  var h = '<h1>📖 Lecture adaptée</h1>' +
+    '<div class="capsule"><p class="s">📷 Photographie une page de cours : le texte est lu adapté à ta lecture (syllabes, audio).</p></div>' +
+    '<div class="row">' +
+    '<label class="btn sec">📷 Prendre une photo<input type="file" accept="image/*" capture="environment" style="display:none" onchange="lecturePhoto(this)"></label>' +
+    '</div>' +
+    '<img id="lect-preview" class="crea-preview" style="display:none">' +
+    '<div class="fb" id="lect-status"></div>' +
+    '<div id="lect-zone"></div>';
+  app().innerHTML = h;
+  renderLectZone();
+};
+
+function isQuiet() { try { return localStorage.getItem('revi5-quiet-v1') === '1'; } catch (e) { return false; } }
+window.toggleQuiet = function () {
+  var on = !isQuiet();
+  try { localStorage.setItem('revi5-quiet-v1', on ? '1' : '0'); } catch (e) {}
+  document.body.classList.toggle('quiet', on);
+  if (on) { try { localStorage.setItem('revi5-sound-v1', '0'); } catch (e) {} window.muteAll && window.muteAll(); }
+  var b = $('bar-zen'); if (b) { b.classList.toggle('on', on); b.title = on ? 'Quitter le mode Zen' : 'Mode Zen'; }
+};
+
+window.lecturePhoto = function (input) {
+  var f = input.files && input.files[0]; if (!f) return;
+  var rd = new FileReader();
+  rd.onload = function () {
+    LECT.img = String(rd.result);
+    var pv = $('lect-preview'); pv.src = LECT.img; pv.style.display = 'block';
+    var st = $('lect-status'); st.className = 'fb info show'; st.innerHTML = '⏳ Reconnaissance du texte en cours (analyse IA)…';
+    var fd = new FormData();
+    fd.append('photo', f, f.name || 'photo.jpg');
+    var profId = ''; try { profId = JSON.parse(localStorage.getItem('revi5-active-v1') || '""') || ''; } catch (e) {}
+    fd.append('profileId', profId);
+    fetch((window.API_BASE || '') + '/api/lecture/ocr', { method: 'POST', credentials: 'include', body: fd })
+      .then(function (r) {
+        if (r.status === 401) throw new Error('Connecte-toi d’abord (compte requis).');
+        if (!r.ok) return r.json().catch(function () { return {}; }).then(function (j) { throw new Error(j.error || 'Erreur serveur'); });
+        return r.json();
+      })
+      .then(function (d) {
+        LECT.texte = String(d.texte || '').trim();
+        LECT.lu = 0; LECT.ficheDebloquee = false; LECT.fiche = null;
+        st.className = 'fb ok show';
+        st.innerHTML = '✅ Texte extrait (' + LECT.texte.length + ' car.)' +
+          (d.avertissements && d.avertissements.length ? ' — ⚠️ ' + esc(d.avertissements.join(' · ')) : '') +
+          ' — les zones douteuses sont signalées, jamais corrigées.';
+        renderLectZone();
+      })
+      .catch(function (e) {
+        st.className = 'fb bad show'; st.innerHTML = '❌ Reconnaissance échouée : ' + String(e.message || e);
+      });
+  };
+  rd.readAsDataURL(f);
+};
+
+function renderLectZone() {
+  var z = $('lect-zone'); if (!z) return;
+  if (!LECT.texte) { z.innerHTML = '<section class="exo"><p class="s">Aucune photo pour l’instant.</p></section>'; return; }
+  var pct = LECT.texte ? Math.min(100, Math.round(LECT.lu / LECT.texte.length * 100)) : 0;
+  var h = '<section class="exo"><h2>Mode Lecture</h2>' +
+    '<div class="row" style="flex-wrap:wrap;gap:.4rem">' +
+    '<label class="s">Espacement syllabique : <select id="dys-niv" onchange="LECT.niveau=+this.value;renderLectZone()">' +
+    '<option value="0"' + (LECT.niveau === 0 ? ' selected' : '') + '>Normal</option>' +
+    '<option value="1"' + (LECT.niveau === 1 ? ' selected' : '') + '>Inter-mots renforcé</option>' +
+    '<option value="2"' + (LECT.niveau === 2 ? ' selected' : '') + '>Syllabes (pho·to)</option></select></label>' +
+    '<label class="s">Taille : <input type="range" min="14" max="28" value="' + LECT.taille + '" oninput="LECT.taille=+this.value;renderLectZone()"></label>' +
+    '<label class="s">Interligne : <input type="range" min="15" max="25" value="' + Math.round(LECT.interligne * 10) + '" oninput="LECT.interligne=this.value/10;renderLectZone()"></label>' +
+    '<button class="btn sec" onclick="lectTts()">🔊 Lire</button><button class="btn sec" onclick="lectStop()">⏹</button>' +
+    '</div>' +
+    '<div class="pbar"><span style="width:' + pct + '%"></span></div><p class="s">Progression : ' + pct + ' %</p>' +
+    '<div id="dys-texte" class="dys-texte" style="font-size:' + LECT.taille + 'px;line-height:' + LECT.interligne + '">' + esc(window.dysText(LECT.texte, LECT.niveau)) + '</div>' +
+    '</section>';
+  if (pct >= 80 && !LECT.ficheDebloquee) LECT.ficheDebloquee = true;
+  h += '<section class="exo"><h2>Mode Fiche</h2>' +
+    (LECT.ficheDebloquee
+      ? '<button class="btn" onclick="lectFiche()">✨ Générer la fiche depuis ce texte</button><div id="lect-fiche">' + (LECT.fiche ? lectFicheHtml(LECT.fiche) : '') + '</div>'
+      : '<p class="s">🔒 Lis le texte jusqu’au bout pour débloquer la fiche.</p>') +
+    '</section>';
+  z.innerHTML = h;
+  // suivi de progression de lecture (scroll)
+  var dz = $('dys-texte');
+  if (dz) dz.addEventListener('scroll', function () {
+    var max = dz.scrollHeight - dz.clientHeight;
+    if (max > 0) LECT.lu = Math.max(LECT.lu, Math.round(max > 0 ? (dz.scrollTop / max) * LECT.texte.length : 0));
+    else LECT.lu = LECT.texte.length;
+  });
+}
+
+function lectFicheHtml(f) {
+  var h = '';
+  if (f.titre) h += '<h3>' + esc(f.titre) + '</h3>';
+  if (f.notions && f.notions.length) {
+    h += '<ul>'; f.notions.forEach(function (n) { h += '<li><b>' + esc(n.nom || '') + '</b> — ' + esc(n.def || '') + (n.ex ? ' <i>(ex. ' + esc(n.ex) + ')</i>' : '') + '</li>'; }); h += '</ul>';
+  }
+  if (f.vocabulaire && f.vocabulaire.length) h += '<p class="s"><b>Vocabulaire :</b> ' + f.vocabulaire.map(function (v) { return esc(v); }).join(', ') + '</p>';
+  if (f.avertissements && f.avertissements.length) h += '<p class="fb bad show">⚠️ ' + f.avertissements.map(esc).join(' · ') + '</p>';
+  return h;
+}
+
+window.lectTts = function () {
+  if (!LECT.texte) return;
+  window.speechSynthesis && speechSynthesis.cancel();
+  var mots = LECT.texte.split(/(\s+)/);
+  var pos = 0, idx = 0;
+  var speakNext = function () {
+    if (idx >= mots.length) return;
+    var u = new SpeechSynthesisUtterance(mots[idx]);
+    u.lang = 'fr-FR'; u.rate = 1;
+    LECT.motEnCours = idx; idx += 2; pos += mots[idx - 2] ? mots[idx - 2].length : 0;
+    LECT.lu = Math.max(LECT.lu, pos);
+    u.onend = speakNext;
+    speechSynthesis && speechSynthesis.speak(u);
+  };
+  speakNext();
+};
+window.lectStop = function () { window.speechSynthesis && speechSynthesis.cancel(); };
+
+window.lectFiche = function () {
+  var el = $('lect-fiche'); if (el) el.innerHTML = '⏳ Génération de la fiche…';
+  var profId = ''; try { profId = JSON.parse(localStorage.getItem('revi5-active-v1') || '""') || ''; } catch (e) {}
+  fetch((window.API_BASE || '') + '/api/lecture/fiche', {
+    method: 'POST', credentials: 'include', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ profileId: profId, texte: LECT.texte })
+  }).then(function (r) {
+    if (r.status === 401) throw new Error('Connecte-toi d’abord (compte requis).');
+    if (!r.ok) return r.json().catch(function () { return {}; }).then(function (j) { throw new Error(j.error || 'Erreur serveur'); });
+    return r.json();
+  }).then(function (f) { LECT.fiche = f; if (el) el.innerHTML = lectFicheHtml(f); })
+    .catch(function (e) { if (el) el.innerHTML = '❌ ' + String(e.message || e); });
+};
+
+// init Zen au chargement
+document.addEventListener('DOMContentLoaded', function () {
+  if (isQuiet()) {
+    document.body.classList.add('quiet');
+    var b = $('bar-zen'); if (b) { b.classList.add('on'); b.title = 'Quitter le mode Zen'; }
+  }
+});

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Saison 1 — Révi</title>
+<meta name="theme-color" content="#4f46e5">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://cdn.jsdelivr.net https://tessdata.projectnaptha.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Saison 1 — Révi">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="logo-robot.svg">
+<meta name="description" content="Application de révision niveau 5e : français, maths, anglais, espagnol, SVT, histoire-géo.">
+<link rel="icon" type="image/svg+xml" href="logo-robot.svg">
+<meta http-equiv="Cache-Control" content="no-cache">
+<link rel="stylesheet" href="css/style.css?v=37">
+</head>
+<body>
+<header class="topbar">
+  <a href="#/profil" class="brand">
+    <img src="logo-robot.svg" alt="Révi" class="brand-logo logo-normal">
+    <img src="assets/logo-calme.jpg?v=2" alt="Mode Zen" class="brand-logo logo-calme">
+    <span class="brand-name"><span class="brand-word">Révi</span><span class="brand-word-boost">Révi Boost</span><span class="brand-sub">Révisions 5e</span></span>
+  </a>
+</header>
+<nav class="lvl-drawer" id="lvl-drawer">
+  <button class="lvl-toggle" onclick="this.parentNode.classList.toggle('open')" aria-label="Menu"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><circle cx="5" cy="5" r="2.2" fill="#fff"/><circle cx="5" cy="12" r="2.2" fill="#fff"/><circle cx="5" cy="19" r="2.2" fill="#fff"/><path d="M10.5 5h10M10.5 12h10M10.5 19h10" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+  <div class="lvl-panel">
+    <button data-lvl="cm2" onclick="setLevel('cm2')">CM2</button>
+    <button data-lvl="6" onclick="setLevel('6')">6e</button>
+    <button data-lvl="5" onclick="setLevel('5')">5e</button>
+    <button data-lvl="4" onclick="setLevel('4')">4e</button>
+    <button data-lvl="3" onclick="setLevel('3')">3e</button>
+    <a href="#/lecture" onclick="lvlDrawerClose()">📖 Lecture adaptée</a>
+    <a href="#/mesrevis" onclick="lvlDrawerClose()">📸 Mes Révis</a>
+    <button data-lvl="daron" onclick="setLevel('daron')">Daron</button>
+    <a href="#/profil" onclick="lvlDrawerClose()">👤 Profil</a>
+    <a href="#/certificat" onclick="lvlDrawerClose()">🎓 Certificat d’Études</a>
+    <button id="saison2-btn" class="s2" onclick="saison2()">Saison 2</button>
+  </div>
+</nav>
+<nav class="bottombar">
+  <a href="#/profil" id="prof-chip" class="prof-chip" aria-label="Profil"></a>
+  <a href="#/creatif" id="bar-crea" class="lvl-cert" title="Révi Créatif">📸</a>
+  <a href="#/certificat" class="lvl-cert" title="Certificat d’Études">🎓</a>
+  <button id="bar-zen" class="lvl-cert lvl-zen" title="Mode Zen" onclick="toggleQuiet()"><img src="assets/logo-calme.jpg?v=2" alt="Mode Zen"></button>
+  <a href="#/" class="lvl-home" title="Accueil">🏠</a>
+</nav>
+<main id="app" class="container"></main>
+<footer class="footer"><p class="footer-tag">Révi — réviser malin, réviser partout.</p><a class="footer-link" href="about.html">Qui sommes-nous ?</a><a class="footer-link" href="#/confidentialite">Confidentialité</a></footer>
+<script src="js/data.js"></script>
+<script src="js/data4.js"></script>
+<script src="js/data_daron.js"></script>
+<script src="js/data6.js?v=2"></script>
+<script src="js/data3.js?v=2"></script>
+<script src="js/data_cm2.js"></script>
+<script src="js/backgrounds.js?v=22"></script>
+<script src="js/sound.js?v=5"></script>
+  <script src="js/visits.js?v=1"></script>
+  <script src="js/syllabes.js"></script>
+  <script src="js/lecture.js?v=3"></script>
+  <script src="js/vendor/tesseract.min.js"></script>
+  <script src="js/data_avent.js"></script>
+  <script src="js/app.js?v=58"></script>
+</body>
+</html>

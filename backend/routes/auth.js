@@ -1,0 +1,134 @@
+// routes/auth.js — Inscription / Connexion / Refresh / Logout / Création de profil
+'use strict';
+const express = require('express');
+const rateLimit = require('express-rate-limit');
+const { db } = require('../db');
+const { hashPassword, verifyPassword, newId, signAccess, signRefresh, requireAuth, requireProfile } = require('../auth');
+const { bumpAccount, bumpLogin, readStats } = require('../metrics');
+
+const router = express.Router();
+
+const loginLimit = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  max: 5,
+  message: { error: 'Trop de tentatives, réessaie dans 15 min.' }
+});
+
+// POST /api/auth/register — code parental requis pour le premier compte famille
+router.post('/register', loginLimit, (req, res) => {
+  const { email, password, parentCode, profileName } = req.body || {};
+  if (!email || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return res.status(400).json({ error: 'Email invalide' });
+  if (!password || password.length < 8) return res.status(400).json({ error: 'Mot de passe : 8 caractères min.' });
+  const norm = String(parentCode || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+  if (norm !== String(process.env.PARENT_CODE || 'R56667').replace(/[^A-Z0-9]/g, '')) {
+    return res.status(403).json({ error: 'Code parental incorrect' });
+  }
+  if (db.get('SELECT id FROM users WHERE email = ?', [email.toLowerCase()])) {
+    return res.status(409).json({ error: 'Email déjà utilisé' });
+  }
+  const userId = newId();
+  db.run('INSERT INTO users(id, email, password_hash, created_at) VALUES (?,?,?,?)',
+    [userId, email.toLowerCase(), hashPassword(password), new Date().toISOString()]);
+  // Profil par défaut
+  const pid = newId();
+  db.run('INSERT INTO profiles(id, user_id, name, code, created_at) VALUES (?,?,?,?,?)',
+    [pid, userId, profileName || 'Élève', 'R5-' + Math.random().toString(36).slice(2, 6).toUpperCase(), new Date().toISOString()]);
+  bumpAccount();
+  const access = signAccess(userId);
+  const refresh = signRefresh(userId);
+  res.cookie('access', access, { httpOnly: true, secure: process.env.NODE_ENV === 'production', sameSite: 'strict', maxAge: 15 * 60 * 1000 });
+  res.status(201).json({ refreshToken: refresh, profileId: pid });
+});
+
+// POST /api/auth/login
+router.post('/login', loginLimit, (req, res) => {
+  const { email, password } = req.body || {};
+  const u = db.get('SELECT * FROM users WHERE email = ?', [(email || '').toLowerCase()]);
+  if (!u || !verifyPassword(password || '', u.password_hash)) {
+    return res.status(401).json({ error: 'Identifiants incorrects' });
+  }
+  bumpLogin();
+  const access = signAccess(u.id);
+  const refresh = signRefresh(u.id);
+  res.cookie('access', access, { httpOnly: true, secure: process.env.NODE_ENV === 'production', sameSite: 'strict', maxAge: 15 * 60 * 1000 });
+  const profiles = db.all('SELECT id, name, code, reward FROM profiles WHERE user_id = ?', [u.id]);
+  res.json({ refreshToken: refresh, profiles });
+});
+
+// POST /api/auth/refresh
+router.post('/refresh', (req, res) => {
+  const { refreshToken } = req.body || {};
+  const s = db.get('SELECT * FROM sessions WHERE token = ?', [refreshToken]);
+  if (!s || new Date(s.expires_at) < new Date()) return res.status(401).json({ error: 'Refresh invalide' });
+  const access = signAccess(s.user_id);
+  res.cookie('access', access, { httpOnly: true, secure: process.env.NODE_ENV === 'production', sameSite: 'strict', maxAge: 15 * 60 * 1000 });
+  res.json({ ok: true });
+});
+
+// POST /api/auth/profile — crée un profil supplémentaire sur le compte connecté
+router.post('/profile', requireAuth, (req, res) => {
+  const { name } = req.body || {};
+  if (!name || typeof name !== 'string' || name.length > 40) {
+    return res.status(400).json({ error: 'Nom de profil invalide' });
+  }
+  const pid = newId();
+  db.run('INSERT INTO profiles(id, user_id, name, code, created_at) VALUES (?,?,?,?,?)',
+    [pid, req.userId, name.slice(0, 40), 'R5-' + Math.random().toString(36).slice(2, 6).toUpperCase(), new Date().toISOString()]);
+  res.status(201).json({ profileId: pid });
+});
+
+// PUT /api/auth/profile/reward — enregistre la monnaie de récompense choisie par le parent pour ce profil
+router.put('/profile/reward', requireAuth, requireProfile, (req, res) => {
+  const enseigne = String((req.body && req.body.enseigne) || '').slice(0, 40);
+  db.run('UPDATE profiles SET reward = ? WHERE id = ?', [enseigne, req.profileId]);
+  res.json({ ok: true, reward: enseigne });
+});
+
+// GET /api/auth/profiles — profils du compte (avec monnaie de récompense)
+router.get('/profiles', requireAuth, (req, res) => {
+  const profiles = db.all('SELECT id, name, code, reward FROM profiles WHERE user_id = ?', [req.userId]);
+  res.json({ profiles });
+});
+
+// POST /api/auth/logout
+router.post('/logout', (req, res) => {
+  const { refreshToken } = req.body || {};
+  if (refreshToken) db.run('DELETE FROM sessions WHERE token = ?', [refreshToken]);
+  res.clearCookie('access');
+  res.json({ ok: true });
+});
+
+// GET /api/auth/stats — compteurs agrégés anonymes (comptes créés, connexions), remplace Abacus
+router.get('/stats', (req, res) => {
+  res.json(readStats());
+});
+
+// POST /api/auth/password — change le mot de passe (ancien mot de passe requis)
+router.post('/password', requireAuth, (req, res) => {
+  const { oldPassword, newPassword } = req.body || {};
+  const u = db.get('SELECT * FROM users WHERE id = ?', [req.userId]);
+  if (!u || !verifyPassword(String(oldPassword || ''), u.password_hash)) {
+    return res.status(401).json({ error: 'Ancien mot de passe incorrect' });
+  }
+  if (!newPassword || newPassword.length < 8) return res.status(400).json({ error: 'Nouveau mot de passe : 8 caractères min.' });
+  db.run('UPDATE users SET password_hash = ? WHERE id = ?', [hashPassword(newPassword), req.userId]);
+  db.run('DELETE FROM sessions WHERE user_id = ?', [req.userId]); // révoque toutes les sessions
+  res.json({ ok: true });
+});
+
+// DELETE /api/auth/account — droit à l'effacement (RGPD) : purge complète du compte et de ses données
+router.delete('/account', requireAuth, (req, res) => {
+  const uid = req.userId;
+  db.run('DELETE FROM sessions WHERE user_id = ?', [uid]);
+  db.run('DELETE FROM progress WHERE profile_id IN (SELECT id FROM profiles WHERE user_id = ?)', [uid]);
+  db.run('DELETE FROM mesrevis WHERE profile_id IN (SELECT id FROM profiles WHERE user_id = ?)', [uid]);
+  db.run('DELETE FROM profiles WHERE user_id = ?', [uid]);
+  db.run('DELETE FROM wallets WHERE user_id = ?', [uid]);
+  db.run('DELETE FROM payments WHERE user_id = ?', [uid]);
+  db.run('DELETE FROM purchases WHERE user_id = ?', [uid]);
+  db.run('DELETE FROM users WHERE id = ?', [uid]);
+  res.clearCookie('access');
+  res.json({ ok: true });
+});
+
+module.exports = router;

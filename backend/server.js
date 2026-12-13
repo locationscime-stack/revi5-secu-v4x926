@@ -1,0 +1,63 @@
+// server.js — Backend Révi5 : proxy API Mistral (clé serveur), auth JWT, synchro cloud, paiement Stripe.
+// Lancer : npm install && cp .env.example .env (éditer) && npm run dev
+'use strict';
+require('dotenv').config();
+
+const express = require('express');
+const helmet = require('helmet');
+const cors = require('cors');
+const rateLimit = require('express-rate-limit');
+const cookieParser = require('cookie-parser');
+
+const { initSchema } = require('./db');
+const authRoutes = require('./routes/auth');
+const creatifRoutes = require('./routes/creatif');
+const syncRoutes = require('./routes/sync');
+const paymentRoutes = require('./routes/payment');
+const lectureRoutes = require('./routes/lecture');
+
+const app = express();
+const PORT = process.env.PORT || 3000;
+const FRONT = process.env.FRONT_ORIGIN || 'http://localhost:8080';
+
+initSchema();
+
+// ===== Sécurité transverse =====
+app.use(helmet({
+  contentSecurityPolicy: {
+    directives: {
+      defaultSrc: ["'self'"],
+      scriptSrc: ["'self'"],            // PAS de 'unsafe-inline'
+      styleSrc: ["'self'", "'unsafe-inline'"], // styles inline autorisés (CSS dynamique)
+      imgSrc: ["'self'", 'data:', 'blob:'],
+      connectSrc: ["'self'"],
+      objectSrc: ["'none'"],
+      frameAncestors: ["'none'"]
+    }
+  },
+  hsts: { maxAge: 31536000, includeSubDomains: true }
+}));
+app.use(cors({ origin: FRONT.split(',').map(s => s.trim()), credentials: true })); // domaines du front (séparés par des virgules)
+app.use(cookieParser());
+
+// Rate-limit général
+const generalLimit = rateLimit({ windowMs: 15 * 60 * 1000, max: 100, message: { error: 'Trop de requêtes.' } });
+app.use('/api/', generalLimit);
+
+// Webhook Stripe a besoin du body RAW → monter AVANT express.json()
+app.use('/api/payment/webhook', express.raw({ type: 'application/json' }));
+app.use(express.json({ limit: '1mb' })); // le reste en JSON (photos passent en multipart via multer)
+
+// ===== Routes =====
+app.use('/api/auth', authRoutes);
+app.use('/api/creatif', creatifRoutes);
+app.use('/api/sync', syncRoutes);
+app.use('/api/payment', paymentRoutes);
+app.use('/api/lecture', lectureRoutes);
+
+app.get('/api/health', (req, res) => res.json({ ok: true }));
+
+app.listen(PORT, () => {
+  console.log('Backend Révi5 démarré : http://localhost:' + PORT);
+  console.log('CORS autorisé pour : ' + FRONT);
+});
