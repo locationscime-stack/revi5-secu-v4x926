@@ -26,6 +26,8 @@ window.renderLecture = function () {
 
 function isQuiet() { try { return localStorage.getItem('revi5-quiet-v1') === '1'; } catch (e) { return false; } }
 window.toggleQuiet = function () {
+  var aid = null; try { aid = JSON.parse(localStorage.getItem('revi5-active-v1') || 'null'); } catch (e) {}
+  if (!aid) { alert('Crée un profil pour utiliser le Mode Révi Boost (indisponible en mode invité).'); return; }
   var on = !isQuiet();
   try { localStorage.setItem('revi5-quiet-v1', on ? '1' : '0'); } catch (e) {}
   document.body.classList.toggle('quiet', on);
