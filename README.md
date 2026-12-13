@@ -2,8 +2,8 @@
 
 Application web de révision (front HTML/CSS/JS vanilla + backend Node/Express sécurisé), utilisable sur téléphone.
 
-- **Adresse principale** : https://revi5-secu-backend.onrender.com/ (front servi par le backend : cookies first-party, session persistante sur tous les navigateurs)
-- Copie statique : https://locationscime-stack.github.io/revi5-secu-v4x926/ (l'authentification n'y tient que si le navigateur accepte les cookies tiers ; utiliser l'adresse principale)
+- **Adresse officielle** : https://locationscime-stack.github.io/revi5-secu-v4x926/
+- Adresse alternative : https://revi5-secu-backend.onrender.com/ (front servi par le backend)
 
 ## Niveaux
 
@@ -59,7 +59,7 @@ Maths financières (intérêts simples/composés, règle de 72, emprunts, TAEG, 
 ## Utilisation
 
 ### En ligne
-Ouvrir https://revi5-secu-backend.onrender.com/ sur un téléphone ou un ordinateur (adresse principale). Copie statique : https://locationscime-stack.github.io/revi5-secu-v4x926/.
+Ouvrir https://locationscime-stack.github.io/revi5-secu-v4x926/ sur un téléphone ou un ordinateur.
 
 ### En local (développement)
 Le backend Express sert aussi le front :
@@ -230,7 +230,7 @@ npm run dev
 
 ### v4.1 — Mise en ligne staging (13/12/2026)
 
-**Déploiement** : le backend Express sert le front (un seul domaine `https://revi5-secu-backend.onrender.com/`), ce qui supprime le problème des cookies tiers bloqués par Safari/Chrome (session cassée sur deux domaines). GitHub Pages reste une copie statique.
+**Déploiement** : le backend Express peut aussi servir le front (un seul domaine `https://revi5-secu-backend.onrender.com/`), ce qui supprime le problème des cookies tiers bloqués par Safari/Chrome (session cassée sur deux domaines). GitHub Pages reste une copie statique.
 
 **Correctifs de mise en ligne** :
 - CSP `connect-src` autorise le backend ; puis CSP unique (header Helmet uniquement, meta CSP retirée) avec `script-src 'unsafe-inline'` (handlers inline du front) et `worker-src blob:` (OCR)
