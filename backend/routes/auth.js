@@ -36,7 +36,7 @@ router.post('/register', loginLimit, (req, res) => {
   bumpAccount();
   const access = signAccess(userId);
   const refresh = signRefresh(userId);
-  res.cookie('access', access, { httpOnly: true, secure: process.env.NODE_ENV === 'production', sameSite: 'strict', maxAge: 15 * 60 * 1000 });
+  res.cookie('access', access, { httpOnly: true, secure: process.env.NODE_ENV === 'production', sameSite: process.env.NODE_ENV === 'production' ? 'none' : 'strict', maxAge: 15 * 60 * 1000 });
   res.status(201).json({ refreshToken: refresh, profileId: pid });
 });
 
@@ -50,7 +50,7 @@ router.post('/login', loginLimit, (req, res) => {
   bumpLogin();
   const access = signAccess(u.id);
   const refresh = signRefresh(u.id);
-  res.cookie('access', access, { httpOnly: true, secure: process.env.NODE_ENV === 'production', sameSite: 'strict', maxAge: 15 * 60 * 1000 });
+  res.cookie('access', access, { httpOnly: true, secure: process.env.NODE_ENV === 'production', sameSite: process.env.NODE_ENV === 'production' ? 'none' : 'strict', maxAge: 15 * 60 * 1000 });
   const profiles = db.all('SELECT id, name, code, reward FROM profiles WHERE user_id = ?', [u.id]);
   res.json({ refreshToken: refresh, profiles });
 });
@@ -61,7 +61,7 @@ router.post('/refresh', (req, res) => {
   const s = db.get('SELECT * FROM sessions WHERE token = ?', [refreshToken]);
   if (!s || new Date(s.expires_at) < new Date()) return res.status(401).json({ error: 'Refresh invalide' });
   const access = signAccess(s.user_id);
-  res.cookie('access', access, { httpOnly: true, secure: process.env.NODE_ENV === 'production', sameSite: 'strict', maxAge: 15 * 60 * 1000 });
+  res.cookie('access', access, { httpOnly: true, secure: process.env.NODE_ENV === 'production', sameSite: process.env.NODE_ENV === 'production' ? 'none' : 'strict', maxAge: 15 * 60 * 1000 });
   res.json({ ok: true });
 });
 
