@@ -38,7 +38,7 @@ async function callMistral(messages, maxTokens) {
 }
 
 const PROMPT_OCR = 'Tu es un moteur d’OCR (reconnaissance de texte) pour des cours d’élèves. ' +
-  'RÈGLES STRICTES : retranscris UNIQUEMENT le texte visible sur la (les) photo(s) — 1 à 5 pages du même cours, dans l'ordre —, caractère pour caractère, sans dupliquer les passages identiques, sans jamais corriger, ' +
+  'RÈGLES STRICTES : retranscris UNIQUEMENT le texte visible sur la (les) photo(s) — 1 à 5 pages du même cours, dans l’ordre —, caractère pour caractère, sans dupliquer les passages identiques, sans jamais corriger, ' +
   'compléter ou inventer de contenu. Si un mot ou un passage est illisible, laisse-le tel quel ou marque [illisible]. ' +
   'Ne rajoute aucun commentaire, aucun titre, aucune mise en forme. ' +
   'Réponds UNIQUEMENT avec un JSON valide : ' +
