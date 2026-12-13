@@ -40,7 +40,7 @@ async function callMistral(messages, maxTokens) {
   return r.json();
 }
 
-const PROMPT_ANALYSE = 'Tu es un professeur. À partir de cette (ces) photo(s) de cours — 1 à 5 pages du même cours, dans l'ordre —, crée une fiche de révision et des exercices. Ne duplique pas le contenu qui apparaît sur plusieurs photos. Réponds UNIQUEMENT avec un JSON valide : ' +
+const PROMPT_ANALYSE = 'Tu es un professeur. À partir de cette (ces) photo(s) de cours — 1 à 5 pages du même cours, dans l’ordre —, crée une fiche de révision et des exercices. Ne duplique pas le contenu qui apparaît sur plusieurs photos. Réponds UNIQUEMENT avec un JSON valide : ' +
   '{"titre":"...","desc":"...","fiche":["<p>...</p>"],"lists":[' +
   '{"type":"choice","title":"Questions","items":[{"q":"...","opts":["...","...","..."],"a":0,"e":"..."}]},' +
   '{"type":"fill","title":"À retenir","items":[{"q":"... {}","a":["..."],"e":"..."}]}]} ' +
