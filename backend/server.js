@@ -29,10 +29,11 @@ app.use(helmet({
   contentSecurityPolicy: {
     directives: {
       defaultSrc: ["'self'"],
-      scriptSrc: ["'self'"],            // PAS de 'unsafe-inline'
+      scriptSrc: ["'self'", "'unsafe-inline'"], // le front utilise des handlers inline (onclick=...) — aligné sur la CSP meta du front
       styleSrc: ["'self'", "'unsafe-inline'"], // styles inline autorisés (CSS dynamique)
       imgSrc: ["'self'", 'data:', 'blob:'],
       connectSrc: ["'self'"],
+      workerSrc: ["'self'", 'blob:'], // Tesseract.js (OCR) utilise des workers blob
       objectSrc: ["'none'"],
       frameAncestors: ["'none'"]
     }
