@@ -246,9 +246,12 @@ document.addEventListener('click', function (e){
 /* Musique dès l'ouverture de la page (sauf si l'utilisateur l'a coupée manuellement).
    Le navigateur impose un premier toucher pour débloquer l'audio : la musique démarre au premier tap. */
 function bootMusic(){
-  var userMuted = null;
-  try { userMuted = localStorage.getItem('revi5-mute-user'); } catch (e) {}
-  if (userMuted === '1') return;
+  /* Règle : la musique démarre à CHAQUE ouverture de la page. Le drapeau de mute manuel
+     est purgé (le bouton haut-parleur reste actif pour couper pendant la session).
+     Note navigateur : sans interaction, l'AudioContext est suspendu — la musique devient
+     audible au premier toucher (politique autoplay iOS/Chrome), ou immédiatement si l'onglet est déjà actif. */
+  try { localStorage.removeItem('revi5-mute-user'); } catch (e) {}
+  st.sfx = true;
   st.music = true; st.musicPref = true; save();
   startMusic();
   updateToggle();
