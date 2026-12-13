@@ -40,7 +40,7 @@ async function callMistral(messages, maxTokens) {
   return r.json();
 }
 
-const PROMPT_ANALYSE = 'Tu es un professeur. À partir de cette photo de cours, crée une fiche de révision et des exercices. Réponds UNIQUEMENT avec un JSON valide : ' +
+const PROMPT_ANALYSE = 'Tu es un professeur. À partir de cette (ces) photo(s) de cours — 1 à 5 pages du même cours, dans l'ordre —, crée une fiche de révision et des exercices. Ne duplique pas le contenu qui apparaît sur plusieurs photos. Réponds UNIQUEMENT avec un JSON valide : ' +
   '{"titre":"...","desc":"...","fiche":["<p>...</p>"],"lists":[' +
   '{"type":"choice","title":"Questions","items":[{"q":"...","opts":["...","...","..."],"a":0,"e":"..."}]},' +
   '{"type":"fill","title":"À retenir","items":[{"q":"... {}","a":["..."],"e":"..."}]}]} ' +
@@ -51,17 +51,16 @@ const PROMPT_EXOS = 'À partir de cette fiche de révision, génère UNIQUEMENT 
   '{"type":"fill","title":"À retenir","items":[{"q":"... {}","a":["..."],"e":"..."}]}]} Fiche :\n';
 
 // POST /api/creatif/analyser — auth requise, profil vérifié, photo en multipart
-router.post('/analyser', requireAuth, upload.single('photo'), requireProfile, iaLimit, async (req, res) => {
+router.post('/analyser', requireAuth, upload.fields([{ name: 'photos', maxCount: 5 }, { name: 'photo', maxCount: 1 }]), requireProfile, iaLimit, async (req, res) => {
   try {
-    if (!req.file) return res.status(400).json({ error: 'Photo manquante' });
+    const files = (req.files && req.files.photos && req.files.photos.length ? req.files.photos : (req.files && req.files.photo && req.files.photo.length ? req.files.photo : [])).slice(0, 5);
+    if (!files.length) return res.status(400).json({ error: 'Photo manquante' });
     logApi(req.profileId, '/api/creatif/analyser');
-    const imgB64 = 'data:' + req.file.mimetype + ';base64,' + req.file.buffer.toString('base64');
 
-    // Passe 1 : analyse de la photo
-    const j1 = await callMistral([{ role: 'user', content: [
-      { type: 'text', text: PROMPT_ANALYSE },
-      { type: 'image_url', image_url: imgB64 }
-    ]}]);
+    // Passe 1 : analyse de la (des) photo(s) — jusqu'à 5 pages d'un même cours
+    const parts = [{ type: 'text', text: PROMPT_ANALYSE }];
+    files.forEach(f => parts.push({ type: 'image_url', image_url: 'data:' + f.mimetype + ';base64,' + f.buffer.toString('base64') }));
+    const j1 = await callMistral([{ role: 'user', content: parts }]);
     let txt = j1.choices[0].message.content;
     let data = JSON.parse(txt.slice(txt.indexOf('{'), txt.lastIndexOf('}') + 1));
 
