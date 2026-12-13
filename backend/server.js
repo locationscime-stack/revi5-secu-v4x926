@@ -17,6 +17,7 @@ const paymentRoutes = require('./routes/payment');
 const lectureRoutes = require('./routes/lecture');
 
 const app = express();
+app.set('trust proxy', 1); // Render (et autres hébergeurs) : proxy HTTPS devant l'app — requis par express-rate-limit pour voir la vraie IP client
 const PORT = process.env.PORT || 3000;
 const FRONT = process.env.FRONT_ORIGIN || 'http://localhost:8080';
 

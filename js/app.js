@@ -463,8 +463,10 @@ window.creaKeyForget = function(){
   try { localStorage.removeItem('revi5-api-key'); } catch(e){} // purge de l'ancienne clé S1
   renderCreatif();
 };
-// Base API : en local le front (8080) et le backend (3000) sont séparés ; en prod même domaine
-var API_BASE = (location.port === '8080') ? location.protocol + '//' + location.hostname + ':3000' : '';
+// Base API : en local le front (8080) et le backend (3000) sont séparés ; sur GitHub Pages le backend est sur Render ; même domaine sinon
+var API_BASE = (location.port === '8080') ? location.protocol + '//' + location.hostname + ':3000'
+  : (location.hostname.indexOf('.github.io') !== -1) ? 'https://revi5-secu-backend.onrender.com'
+  : '';
 window.creaPhotoChange = function(input){
   var f = input.files && input.files[0];
   if(!f) return;
