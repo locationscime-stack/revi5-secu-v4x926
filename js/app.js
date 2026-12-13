@@ -468,34 +468,38 @@ var API_BASE = (location.port === '8080') ? location.protocol + '//' + location.
   : (location.hostname.indexOf('.github.io') !== -1) ? 'https://revi5-secu-backend.onrender.com'
   : '';
 window.creaPhotoChange = function(input){
-  var f = input.files && input.files[0];
-  if(!f) return;
-  var rd = new FileReader();
-  rd.onload = function(){
-    var img = new Image();
-    img.onload = function(){
-      var max = 1100, sc = Math.min(1, max / Math.max(img.width, img.height));
-      var cv = document.createElement('canvas');
-      cv.width = Math.round(img.width * sc); cv.height = Math.round(img.height * sc);
-      cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height);
-      window.__creaImg = cv.toDataURL('image/jpeg', 0.8);
-      $('crea-preview').src = window.__creaImg;
-      $('crea-preview').style.display = 'block';
+  var fs = input.files && input.files.length ? Array.prototype.slice.call(input.files, 0, 5) : [];
+  if(!fs.length) return;
+  window.__creaImgs = [];
+  var pv = $('crea-previews'); if(pv) pv.innerHTML = '';
+  fs.forEach(function(f){
+    var rd = new FileReader();
+    rd.onload = function(){
+      var img = new Image();
+      img.onload = function(){
+        var max = 1100, sc = Math.min(1, max / Math.max(img.width, img.height));
+        var cv = document.createElement('canvas');
+        cv.width = Math.round(img.width * sc); cv.height = Math.round(img.height * sc);
+        cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height);
+        window.__creaImgs.push(cv.toDataURL('image/jpeg', 0.8));
+        if(pv){ var im = document.createElement('img'); im.className = 'crea-preview'; im.style.width = '100px'; im.src = window.__creaImgs[window.__creaImgs.length - 1]; pv.appendChild(im); }
+      };
+      img.src = String(rd.result);
     };
-    img.src = String(rd.result);
-  };
-  rd.readAsDataURL(f);
+    rd.readAsDataURL(f);
+  });
 };
 window.analyzeCreatif = function(){
   // SÉCURITÉ : appel au proxy serveur (clé API jamais côté client), cookie JWT via credentials
-  if(!window.__creaImg){ $('crea-status').className = 'fb bad show'; $('crea-status').innerHTML = 'Prends d’abord une photo de ton cours.'; return; }
+  var nb = window.__creaImgs ? window.__creaImgs.length : 0;
+  if(!nb){ $('crea-status').className = 'fb bad show'; $('crea-status').innerHTML = 'Prends d’abord une (des) photo(s) de ton cours.'; return; }
   var st = $('crea-status');
-  st.className = 'fb info show'; st.innerHTML = '⏳ Analyse de la photo en cours… (via serveur sécurisé)';
+  st.className = 'fb info show'; st.innerHTML = '⏳ Analyse de ' + nb + ' photo(s) en cours… (via serveur sécurisé)';
   var profId = '';
   try { profId = JSON.parse(localStorage.getItem('revi5-active-v1') || '""') || ''; } catch(e){}
-  fetch(window.__creaImg).then(function(r){ return r.blob(); }).then(function(blob){
+  Promise.all(window.__creaImgs.map(function(d){ return fetch(d).then(function(r){ return r.blob(); }); })).then(function(blobs){
     var fd = new FormData();
-    fd.append('photo', blob, 'cours.jpg');
+    blobs.forEach(function(b, i){ fd.append('photos', b, 'cours-' + i + '.jpg'); });
     fd.append('profileId', profId);
     return fetch(API_BASE + '/api/creatif/analyser', { method: 'POST', credentials: 'include', body: fd });
   }).then(function(r){
@@ -531,8 +535,8 @@ function renderCreatif(){
     '<section class="exo"><h2>Photographie ton cours</h2>' +
     '<p class="s">Prends en photo une page de cours ou d’exercice : une fiche de révision et des exercices sur mesure sont créés automatiquement, dans la matière « Mes Révis ».</p>' +
     '<p class="fb info show">🔒 L’analyse passe par le serveur sécurisé (aucune clé API dans le navigateur). Gratuit : 3 analyses par semaine.</p>' +
-    '<label class="btn">📷 Prendre une photo<input type="file" accept="image/*" capture="environment" style="display:none" onchange="creaPhotoChange(this)"></label>' +
-    '<img id="crea-preview" class="crea-preview" alt="Photo du cours" style="display:none">' +
+    '<label class="btn">📷 Prendre des photos (1 à 5)<input type="file" accept="image/*" capture="environment" multiple style="display:none" onchange="creaPhotoChange(this)"></label>' +
+    '<div id="crea-previews" style="display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.6rem"></div>' +
     '<div class="row" style="margin-top:.6rem"><button class="btn" onclick="analyzeCreatif()">✨ Créer mes révisions</button></div>' +
     '<div class="fb" id="crea-status"></div></section>';
   if(mods.length){
