@@ -13,11 +13,11 @@ var LECT = { img: null, texte: '', niveau: 1, taille: 20, interligne: 1.8, lu: 0
 
 window.renderLecture = function () {
   var h = '<h1>📖 Lecture adaptée</h1>' +
-    '<div class="capsule"><p class="s">📷 Photographie une page de cours : le texte est lu adapté à ta lecture (syllabes, audio).</p></div>' +
+    '<div class="capsule"><p class="s">📷 Photographie une à cinq pages de cours : le texte est lu adapté à ta lecture (syllabes, audio).</p></div>' +
     '<div class="row">' +
-    '<label class="btn sec">📷 Prendre une photo<input type="file" accept="image/*" capture="environment" style="display:none" onchange="lecturePhoto(this)"></label>' +
+    '<label class="btn sec">📷 Prendre des photos (1 à 5)<input type="file" accept="image/*" capture="environment" multiple style="display:none" onchange="lecturePhoto(this)"></label>' +
     '</div>' +
-    '<img id="lect-preview" class="crea-preview" style="display:none">' +
+    '<div id="lect-previews" style="display:flex;gap:.4rem;flex-wrap:wrap"></div>' +
     '<div class="fb" id="lect-status"></div>' +
     '<div id="lect-zone"></div>';
   app().innerHTML = h;
@@ -34,38 +34,53 @@ window.toggleQuiet = function () {
 };
 
 window.lecturePhoto = function (input) {
-  var f = input.files && input.files[0]; if (!f) return;
-  var rd = new FileReader();
-  rd.onload = function () {
-    LECT.img = String(rd.result);
-    var pv = $('lect-preview'); pv.src = LECT.img; pv.style.display = 'block';
-    var st = $('lect-status'); st.className = 'fb info show'; st.innerHTML = '⏳ Reconnaissance du texte en cours (analyse IA)…';
+  var fs = input.files && input.files.length ? Array.prototype.slice.call(input.files, 0, 5) : [];
+  if (!fs.length) return;
+  var st = $('lect-status'); st.className = 'fb info show'; st.innerHTML = '⏳ Préparation de ' + fs.length + ' photo(s)…';
+  LECT.imgs = [];
+  var pv = $('lect-previews'); if (pv) pv.innerHTML = '';
+  fs.forEach(function (f) {
+    var rd = new FileReader();
+    rd.onload = function () {
+      var img = new Image();
+      img.onload = function () {
+        var max = 1400, sc = Math.min(1, max / Math.max(img.width, img.height));
+        var cv = document.createElement('canvas');
+        cv.width = Math.round(img.width * sc); cv.height = Math.round(img.height * sc);
+        cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height);
+        LECT.imgs.push(cv.toDataURL('image/jpeg', 0.8));
+        if (pv) { var im = document.createElement('img'); im.className = 'crea-preview'; im.style.width = '100px'; im.src = LECT.imgs[LECT.imgs.length - 1]; pv.appendChild(im); }
+        if (LECT.imgs.length === fs.length) lectureUpload(st);
+      };
+      img.src = String(rd.result);
+    };
+    rd.readAsDataURL(f);
+  });
+};
+function lectureUpload(st) {
+  st.innerHTML = '⏳ Reconnaissance du texte en cours (' + LECT.imgs.length + ' photo(s), analyse IA)…';
+  Promise.all(LECT.imgs.map(function (d) { return fetch(d).then(function (r) { return r.blob(); }); })).then(function (blobs) {
     var fd = new FormData();
-    fd.append('photo', f, f.name || 'photo.jpg');
+    blobs.forEach(function (b, i) { fd.append('photos', b, 'page-' + i + '.jpg'); });
     var profId = ''; try { profId = JSON.parse(localStorage.getItem('revi5-active-v1') || '""') || ''; } catch (e) {}
     fd.append('profileId', profId);
-    fetch((window.API_BASE || '') + '/api/lecture/ocr', { method: 'POST', credentials: 'include', body: fd })
-      .then(function (r) {
-        if (r.status === 401) throw new Error('Connecte-toi d’abord (compte requis).');
-        if (!r.ok) return r.json().catch(function () { return {}; }).then(function (j) { throw new Error(j.error || 'Erreur serveur'); });
-        return r.json();
-      })
-      .then(function (d) {
-        LECT.texte = String(d.texte || '').trim();
-        LECT.lu = 0; LECT.ficheDebloquee = false; LECT.fiche = null;
-        st.className = 'fb ok show';
-        st.innerHTML = '✅ Texte extrait (' + LECT.texte.length + ' car.)' +
-          (d.avertissements && d.avertissements.length ? ' — ⚠️ ' + esc(d.avertissements.join(' · ')) : '') +
-          ' — les zones douteuses sont signalées, jamais corrigées.';
-        renderLectZone();
-      })
-      .catch(function (e) {
-        st.className = 'fb bad show'; st.innerHTML = '❌ Reconnaissance échouée : ' + String(e.message || e);
-      });
-  };
-  rd.readAsDataURL(f);
+    return fetch((window.API_BASE || '') + '/api/lecture/ocr', { method: 'POST', credentials: 'include', body: fd });
+  }).then(function (r) {
+    if (r.status === 401) throw new Error('Connecte-toi d’abord (compte requis).');
+    if (!r.ok) return r.json().catch(function () { return {}; }).then(function (j) { throw new Error(j.error || 'Erreur serveur'); });
+    return r.json();
+  }).then(function (d) {
+    LECT.texte = String(d.texte || '').trim();
+    LECT.lu = 0; LECT.ficheDebloquee = false; LECT.fiche = null;
+    st.className = 'fb ok show';
+    st.innerHTML = '✅ Texte extrait (' + LECT.texte.length + ' car.)' +
+      (d.avertissements && d.avertissements.length ? ' — ⚠️ ' + esc(d.avertissements.join(' · ')) : '') +
+      ' — les zones douteuses sont signalées, jamais corrigées.';
+    renderLectZone();
+  }).catch(function (e) {
+    st.className = 'fb bad show'; st.innerHTML = '❌ Reconnaissance échouée : ' + String(e.message || e);
+  });
 };
-
 function renderLectZone() {
   var z = $('lect-zone'); if (!z) return;
   if (!LECT.texte) { z.innerHTML = '<section class="exo"><p class="s">Aucune photo pour l’instant.</p></section>'; return; }
