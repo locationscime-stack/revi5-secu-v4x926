@@ -8,6 +8,7 @@ const helmet = require('helmet');
 const cors = require('cors');
 const rateLimit = require('express-rate-limit');
 const cookieParser = require('cookie-parser');
+const path = require('path');
 
 const { initSchema } = require('./db');
 const authRoutes = require('./routes/auth');
@@ -58,6 +59,12 @@ app.use('/api/payment', paymentRoutes);
 app.use('/api/lecture', lectureRoutes);
 
 app.get('/api/health', (req, res) => res.json({ ok: true }));
+
+// ===== Front servi par le backend : un seul domaine, cookies first-party =====
+// (Safari et Chrome bloquent les cookies tiers : deux domaines = session cassée)
+const FRONT_DIR = path.join(__dirname, '..');
+app.use(express.static(FRONT_DIR));
+app.get('/', (req, res) => res.sendFile(path.join(FRONT_DIR, 'index.html')));
 
 app.listen(PORT, () => {
   console.log('Backend Révi5 démarré : http://localhost:' + PORT);

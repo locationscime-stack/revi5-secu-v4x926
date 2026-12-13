@@ -739,6 +739,15 @@ window.buyPoints = function(){
     .catch(function(){ alert('Erreur réseau — réessaie.'); });
 };
 // ---- Compte backend (login / register) ----
+// Renouvelle la session (cookie access 15 min) via le refreshToken stocké
+window.revi5Refresh = function(){
+  var rt = localStorage.getItem('revi5-refresh');
+  if(!rt) return Promise.resolve(false);
+  return fetch(API_BASE + '/api/auth/refresh', { method: 'POST', credentials: 'include', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ refreshToken: rt }) })
+    .then(function(r){ return r.ok; })
+    .catch(function(){ return false; });
+};
+setInterval(window.revi5Refresh, 10 * 60 * 1000); // renouvellement toutes les 10 min (cookie access 15 min)
 window.acctLogin = function(){
   var st = $('acct-status'); st.className = 'fb info show'; st.innerHTML = '⏳ Connexion…';
   fetch(API_BASE + '/api/auth/login', { method: 'POST', credentials: 'include', headers: { 'Content-Type': 'application/json' },
@@ -746,6 +755,7 @@ window.acctLogin = function(){
     .then(function(r){ return r.json().then(function(j){ return { ok: r.ok, j: j }; }); })
     .then(function(o){
       if(!o.ok) throw new Error(o.j.error || 'Erreur');
+      if(o.j.refreshToken) localStorage.setItem('revi5-refresh', o.j.refreshToken);
       window.__acctOK = true;
       st.className = 'fb ok show'; st.innerHTML = '✅ Connecté — ' + (o.j.profiles || []).length + ' profil(s).';
       renderProfiles();
@@ -753,6 +763,7 @@ window.acctLogin = function(){
     .catch(function(e){ st.className = 'fb bad show'; st.innerHTML = '❌ ' + e.message; });
 };
 window.acctLogout = function(){
+  localStorage.removeItem('revi5-refresh');
   fetch(API_BASE + '/api/auth/logout', { method: 'POST', credentials: 'include', headers: { 'Content-Type': 'application/json' }, body: '{}' }).finally(function(){
     window.__acctOK = false; renderProfiles();
   });
@@ -767,6 +778,7 @@ window.acctRegister = function(){
     .then(function(r){ return r.json().then(function(j){ return { ok: r.ok, j: j }; }); })
     .then(function(o){
       if(!o.ok) throw new Error(o.j.error || 'Erreur');
+      if(o.j.refreshToken) localStorage.setItem('revi5-refresh', o.j.refreshToken);
       window.__acctOK = true;
       st.className = 'fb ok show'; st.innerHTML = '✅ Compte créé et connecté.';
       renderProfiles();
