@@ -38,7 +38,8 @@ app.use(helmet({
   },
   hsts: { maxAge: 31536000, includeSubDomains: true }
 }));
-app.use(cors({ origin: FRONT.split(',').map(s => s.trim()), credentials: true })); // domaines du front (séparés par des virgules)
+const FRONT_ORIGINS = FRONT.split(',').map(s => { try { return new URL(s.trim()).origin; } catch { return s.trim(); } }); // CORS : origin SANS chemin (le navigateur n'envoie jamais de chemin dans Origin)
+app.use(cors({ origin: FRONT_ORIGINS, credentials: true })); // domaines du front (séparés par des virgules)
 app.use(cookieParser());
 
 // Rate-limit général
