@@ -1789,7 +1789,10 @@ function route(){
     renderCreatif(); return;
   }
   if(parts[0] === 'profil'){ renderProfiles(); return; }
-  if(parts[0] === 'lecture'){ window.renderLecture(); return; }
+  if(parts[0] === 'lecture'){
+    if(!getActiveProfile()){ renderProfiles(); return; } // indisponible en mode invité
+    window.renderLecture(); return;
+  }
   if(parts[0] === 'avent'){ renderAdvent(); return; }
   if(parts[0] === 'monquizz'){
     if(!getActiveProfile()){ renderProfiles(); return; }
