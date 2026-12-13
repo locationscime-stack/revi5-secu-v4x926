@@ -159,10 +159,9 @@ window.lectFiche = function () {
     .catch(function (e) { if (el) el.innerHTML = '❌ ' + String(e.message || e); });
 };
 
-// init Zen au chargement
+// init au chargement : départ TOUJOURS en mode normal (le Mode Zen/Révi Boost se réactive manuellement)
 document.addEventListener('DOMContentLoaded', function () {
-  if (isQuiet()) {
-    document.body.classList.add('quiet');
-    var b = $('bar-zen'); if (b) { b.classList.add('on'); b.title = 'Quitter le mode Zen'; }
-  }
+  try { localStorage.setItem('revi5-quiet-v1', '0'); } catch (e) {}
+  document.body.classList.remove('quiet');
+  var b = $('bar-zen'); if (b) { b.classList.remove('on'); b.title = 'Mode Zen'; }
 });
