@@ -156,11 +156,13 @@ function ensureToggle(){
       st.musicPref = st.music;
       st.music = false; st.sfx = false;
       stopMusic(); save(); updateToggle();
+      try { localStorage.setItem('revi5-mute-user', '1'); } catch (e) {}
     } else {
       st.sfx = true; st.music = !!st.musicPref;
       save(); updateToggle();
       if (st.music) startMusic();
       good();
+      try { localStorage.removeItem('revi5-mute-user'); } catch (e) {}
     }
   };
   bar.appendChild(b);
@@ -241,12 +243,23 @@ document.addEventListener('click', function (e){
 }, true);
 
 /* --- API globale --- */
+/* Musique dès l'ouverture de la page (sauf si l'utilisateur l'a coupée manuellement).
+   Le navigateur impose un premier toucher pour débloquer l'audio : la musique démarre au premier tap. */
+function bootMusic(){
+  var userMuted = null;
+  try { userMuted = localStorage.getItem('revi5-mute-user'); } catch (e) {}
+  if (userMuted === '1') return;
+  st.music = true; st.musicPref = true; save();
+  startMusic();
+  updateToggle();
+}
+
 window.SND = {
   tap: tap, good: good, bad: bad, win: win,
   setMusic: setMusic, setSfx: setSfx,
   isMusic: function (){ return !!st.music; },
   isSfx: function (){ return !!st.sfx; },
-  init: function (){ ensureToggle(); startObserver(); }
+  init: function (){ ensureToggle(); startObserver(); bootMusic(); }
 };
 document.addEventListener('DOMContentLoaded', function (){ SND.init(); });
 if (document.readyState === 'complete' || document.readyState === 'interactive') setTimeout(SND.init, 0);
