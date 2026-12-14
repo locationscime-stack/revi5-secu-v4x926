@@ -37,7 +37,7 @@ router.post('/register', loginLimit, (req, res) => {
   const access = signAccess(userId);
   const refresh = signRefresh(userId);
   res.cookie('access', access, { httpOnly: true, secure: process.env.NODE_ENV === 'production', sameSite: process.env.NODE_ENV === 'production' ? 'none' : 'strict', maxAge: 15 * 60 * 1000 });
-  res.status(201).json({ refreshToken: refresh, profileId: pid });
+  res.status(201).json({ refreshToken: refresh, profileId: pid, profileCode: code });
 });
 
 // POST /api/auth/login
