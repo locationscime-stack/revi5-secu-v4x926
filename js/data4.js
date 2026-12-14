@@ -368,3 +368,71 @@ daily: { bonus: 2, items: [
   {q:'La Bastille est prise en :', opts:['1776','1789','1804'], a:1, e:'Le 14 juillet 1789.', mod:'Histoire'}
 ]}
 };
+/* ===== Ajout : fiches progresschool.fr — 1 module et 1 fiche par matière (les autres chapitres arriveront avec le moteur de recherche) ===== */
+(function(){
+  var D = window.DATA4;
+  var push = function(sec, items){
+    Object.keys(items).forEach(function(id){
+      var arr = D[sec][id] = D[sec][id] || [];
+      items[id].forEach(function(x){ if(arr.indexOf(x) === -1) arr.push(x); });
+    });
+  };
+  if(!D.subjects.some(function(s){ return s.id === 'francais'; })) D.subjects.push({id:'francais', name:'Français', color:'#6366f1', ready:true});
+  D.subjects.forEach(function(s){ if(s.id === 'francais') s.ready = true; });
+  D.modules.francais = D.modules.francais || [];
+  if(!D.modules.francais.some(function(mm){ return mm.id === 'prog4francais'; })) D.modules.francais.push({id:'prog4francais', title:'Valeurs des modes et des temps', desc:'Grammaire : Valeurs des modes et des temps', ic:'F', color:'#6366f1'});
+  if(!D.subjects.some(function(s){ return s.id === 'maths'; })) D.subjects.push({id:'maths', name:'Mathématiques', color:'#f59e0b', ready:true});
+  D.subjects.forEach(function(s){ if(s.id === 'maths') s.ready = true; });
+  D.modules.maths = D.modules.maths || [];
+  if(!D.modules.maths.some(function(mm){ return mm.id === 'prog4maths'; })) D.modules.maths.push({id:'prog4maths', title:'Calcul littéral', desc:'Calcul littéral — Développement et factorisation', ic:'M', color:'#f59e0b'});
+  if(!D.subjects.some(function(s){ return s.id === 'histgeo'; })) D.subjects.push({id:'histgeo', name:'Histoire-Géographie', color:'#0ea5e9', ready:true});
+  D.subjects.forEach(function(s){ if(s.id === 'histgeo') s.ready = true; });
+  D.modules.histgeo = D.modules.histgeo || [];
+  if(!D.modules.histgeo.some(function(mm){ return mm.id === 'prog4histgeo'; })) D.modules.histgeo.push({id:'prog4histgeo', title:'Révolutions et Lumières (XVIIIe siècle)', desc:'Histoire : Révolutions et Lumières (XVIIIe siècle)', ic:'H', color:'#0ea5e9'});
+  if(!D.subjects.some(function(s){ return s.id === 'anglais'; })) D.subjects.push({id:'anglais', name:'Anglais', color:'#10b981', ready:true});
+  D.subjects.forEach(function(s){ if(s.id === 'anglais') s.ready = true; });
+  D.modules.anglais = D.modules.anglais || [];
+  if(!D.modules.anglais.some(function(mm){ return mm.id === 'prog4anglais'; })) D.modules.anglais.push({id:'prog4anglais', title:'Present Perfect', desc:'Grammaire : Present Perfect — Expériences et bilan', ic:'A', color:'#10b981'});
+  if(!D.subjects.some(function(s){ return s.id === 'svt'; })) D.subjects.push({id:'svt', name:'SVT', color:'#84cc16', ready:true});
+  D.subjects.forEach(function(s){ if(s.id === 'svt') s.ready = true; });
+  D.modules.svt = D.modules.svt || [];
+  if(!D.modules.svt.some(function(mm){ return mm.id === 'prog4svt'; })) D.modules.svt.push({id:'prog4svt', title:'Génétique', desc:'Génétique — ADN, gènes et chromosomes', ic:'S', color:'#84cc16'});
+  if(!D.subjects.some(function(s){ return s.id === 'phychim'; })) D.subjects.push({id:'phychim', name:'Physique-Chimie', color:'#a855f7', ready:true});
+  D.subjects.forEach(function(s){ if(s.id === 'phychim') s.ready = true; });
+  D.modules.phychim = D.modules.phychim || [];
+  if(!D.modules.phychim.some(function(mm){ return mm.id === 'prog4phychim'; })) D.modules.phychim.push({id:'prog4phychim', title:'Atomes, molécules et modèle particulaire', desc:'Atomes, molécules et modèle particulaire', ic:'P', color:'#a855f7'});
+  if(!D.subjects.some(function(s){ return s.id === 'emc'; })) D.subjects.push({id:'emc', name:'EMC', color:'#ec4899', ready:true});
+  D.subjects.forEach(function(s){ if(s.id === 'emc') s.ready = true; });
+  D.modules.emc = D.modules.emc || [];
+  if(!D.modules.emc.some(function(mm){ return mm.id === 'prog4emc'; })) D.modules.emc.push({id:'prog4emc', title:'État de droit et libertés', desc:'État de droit et libertés', ic:'E', color:'#ec4899'});
+  if(!D.subjects.some(function(s){ return s.id === 'espagnol'; })) D.subjects.push({id:'espagnol', name:'Espagnol', color:'#ef4444', ready:true});
+  D.subjects.forEach(function(s){ if(s.id === 'espagnol') s.ready = true; });
+  D.modules.espagnol = D.modules.espagnol || [];
+  if(!D.modules.espagnol.some(function(mm){ return mm.id === 'prog4espagnol'; })) D.modules.espagnol.push({id:'prog4espagnol', title:'Présent irrégulier', desc:'Présent irrégulier — diphtongues, -go, -zco', ic:'E', color:'#ef4444'});
+  if(!D.subjects.some(function(s){ return s.id === 'techno'; })) D.subjects.push({id:'techno', name:'Technologie', color:'#64748b', ready:true});
+  D.subjects.forEach(function(s){ if(s.id === 'techno') s.ready = true; });
+  D.modules.techno = D.modules.techno || [];
+  if(!D.modules.techno.some(function(mm){ return mm.id === 'prog4techno'; })) D.modules.techno.push({id:'prog4techno', title:'Chaîne d’énergie', desc:'Chaîne d’énergie — alimenter, convertir', ic:'T', color:'#64748b'});
+  push('fiches', {
+    prog4francais: ['<h2>Fiche — Grammaire : Valeurs des modes et des temps</h2>', '<p>Conditionnel présent et passé : valeur hypothétique, politesse, fait non avéré. Subjonctif imparfait : littérature classique, concordance des temps.</p>', '<p>Impératif : valeurs (ordre, conseil, souhait, interdiction). Infinitif : emplois (sujet, COD, proposition infinitive).</p>', '<p>Participe présent vs adjectif verbal : orthographe (fabricant/fabriquant). Gérondif : simultanéité, manière, condition.</p>'],
+    prog4maths: ['<h2>Fiche — Calcul littéral — Développement et factorisation</h2>', '<p>Développement : double distributivité (a+b)(c+d). Identités remarquables : (a+b)² = a²+2ab+b², (a-b)² = a²-2ab+b², (a+b)(a-b) = a²-b².</p>', '<p>Factorisation : facteur commun, identités remarquables. Résolution d’équations.</p>'],
+    prog4histgeo: ['<h2>Fiche — Histoire : Révolutions et Lumières (XVIIIe siècle)</h2>', '<p>Philosophes des Lumières : Voltaire, Rousseau, Montesquieu, Diderot. Révolution française (1789) : causes, DDHC, abolition de la féodalité, 1ère République.</p>', '<p>Révolution américaine (1775-1783) : Declaration of Independence, Constitution. Napoléon : Empire, Code civil, diffusion des idées révolutionnaires.</p>'],
+    prog4anglais: ['<h2>Fiche — Grammaire : Present Perfect — Expériences et bilan</h2>', '<p>Formation : have/has + participe passé. Emplois : expérience de vie (ever/never), résultat présent (just, already, yet), durée (for/since).</p>', '<p>Distinction avec le prétérit (action révolue).</p>'],
+    prog4svt: ['<h2>Fiche — Génétique — ADN, gènes et chromosomes</h2>', '<p>ADN : double hélice, nucléotides (A-T, G-C). Gène : séquence de nucléotides.</p>', '<p>Chromosomes : 46 chez l’humain (23 paires). Caryotype.</p>', '<p>Réplication de l’ADN. Mitose : division cellulaire conforme.</p>'],
+    prog4phychim: ['<h2>Fiche — Atomes, molécules et modèle particulaire</h2>', '<p>Structure de l’atome : protons, neutrons, électrons. Numéro atomique Z, masse A.</p>', '<p>Modèle de Lewis. Formule brute et développée des molécules.</p>', '<p>Ions : cations et anions. Tableau périodique (premières périodes).</p>'],
+    prog4emc: ['<h2>Fiche — État de droit et libertés</h2>', '<p>EMC 4e : libertés individuelles et collectives, limites et ordre public, État de droit, hiérarchie des normes, Conseil constitutionnel, ordres de juridiction, CEDH.</p>'],
+    prog4espagnol: ['<h2>Fiche — Présent irrégulier — diphtongues, -go, -zco</h2>', '<p>Espagnol 4e : verbes à diphtongue e → ie et o → ue, affaiblissement e → i, première personne en -go et -zco, verbes ir, ser, saber, dar.</p>'],
+    prog4techno: ['<h2>Fiche — Chaîne d’énergie — alimenter, convertir</h2>', '<p>Technologie 4e : chaîne d’énergie, fonctions alimenter, distribuer, convertir, transmettre, convertisseurs, rendement, engrenages et rapport de transmission, schéma bloc.</p>']
+  });
+  push('lessons', {
+    prog4francais: ['<h2>Fiche — Grammaire : Valeurs des modes et des temps</h2>', '<p>Conditionnel présent et passé : valeur hypothétique, politesse, fait non avéré. Subjonctif imparfait : littérature classique, concordance des temps.</p>', '<p>Impératif : valeurs (ordre, conseil, souhait, interdiction). Infinitif : emplois (sujet, COD, proposition infinitive).</p>', '<p>Participe présent vs adjectif verbal : orthographe (fabricant/fabriquant). Gérondif : simultanéité, manière, condition.</p>'],
+    prog4maths: ['<h2>Fiche — Calcul littéral — Développement et factorisation</h2>', '<p>Développement : double distributivité (a+b)(c+d). Identités remarquables : (a+b)² = a²+2ab+b², (a-b)² = a²-2ab+b², (a+b)(a-b) = a²-b².</p>', '<p>Factorisation : facteur commun, identités remarquables. Résolution d’équations.</p>'],
+    prog4histgeo: ['<h2>Fiche — Histoire : Révolutions et Lumières (XVIIIe siècle)</h2>', '<p>Philosophes des Lumières : Voltaire, Rousseau, Montesquieu, Diderot. Révolution française (1789) : causes, DDHC, abolition de la féodalité, 1ère République.</p>', '<p>Révolution américaine (1775-1783) : Declaration of Independence, Constitution. Napoléon : Empire, Code civil, diffusion des idées révolutionnaires.</p>'],
+    prog4anglais: ['<h2>Fiche — Grammaire : Present Perfect — Expériences et bilan</h2>', '<p>Formation : have/has + participe passé. Emplois : expérience de vie (ever/never), résultat présent (just, already, yet), durée (for/since).</p>', '<p>Distinction avec le prétérit (action révolue).</p>'],
+    prog4svt: ['<h2>Fiche — Génétique — ADN, gènes et chromosomes</h2>', '<p>ADN : double hélice, nucléotides (A-T, G-C). Gène : séquence de nucléotides.</p>', '<p>Chromosomes : 46 chez l’humain (23 paires). Caryotype.</p>', '<p>Réplication de l’ADN. Mitose : division cellulaire conforme.</p>'],
+    prog4phychim: ['<h2>Fiche — Atomes, molécules et modèle particulaire</h2>', '<p>Structure de l’atome : protons, neutrons, électrons. Numéro atomique Z, masse A.</p>', '<p>Modèle de Lewis. Formule brute et développée des molécules.</p>', '<p>Ions : cations et anions. Tableau périodique (premières périodes).</p>'],
+    prog4emc: ['<h2>Fiche — État de droit et libertés</h2>', '<p>EMC 4e : libertés individuelles et collectives, limites et ordre public, État de droit, hiérarchie des normes, Conseil constitutionnel, ordres de juridiction, CEDH.</p>'],
+    prog4espagnol: ['<h2>Fiche — Présent irrégulier — diphtongues, -go, -zco</h2>', '<p>Espagnol 4e : verbes à diphtongue e → ie et o → ue, affaiblissement e → i, première personne en -go et -zco, verbes ir, ser, saber, dar.</p>'],
+    prog4techno: ['<h2>Fiche — Chaîne d’énergie — alimenter, convertir</h2>', '<p>Technologie 4e : chaîne d’énergie, fonctions alimenter, distribuer, convertir, transmettre, convertisseurs, rendement, engrenages et rapport de transmission, schéma bloc.</p>']
+  });
+})();
