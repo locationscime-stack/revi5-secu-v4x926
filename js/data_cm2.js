@@ -259,3 +259,88 @@ generic: {
     {q:'Le traité de Versailles (fin de la Grande Guerre) est signé en :', opts:['1919','1918','1920'], a:0, e:'28 juin 1919.'}
   ]);
 })();
+
+
+// ===== Ajout : fiches et leçons du cahier de vacances CM2 « Vers la 6ème » (Pass-education) =====
+(function(){
+  var push = function(sec, items){
+    Object.keys(items).forEach(function(id){
+      var arr = window.DATACM2[sec][id] = window.DATACM2[sec][id] || [];
+      items[id].forEach(function(x){ arr.push(x); });
+    });
+  };
+  push('fiches', {
+    cm2gram: [
+      '<h2>Fiche — le groupe nominal et la phrase</h2>',
+      '<p><b>Nom-noyau</b> : le chef du groupe nominal. Il peut être complété par un <b>adjectif qualificatif</b> (une page blanche) ou un <b>complément du nom</b> (l’eau de source).</p>',
+      '<p>Phrase <b>verbale</b> : elle a un verbe conjugué. Phrase <b>non verbale</b> : aucune (Quelle belle journée !).</p>',
+      '<p>Types de phrases : déclarative (.), interrogative (?), exclamative (!).</p>',
+      '<p>Dans la phrase : <b>sujet</b> (jaune) + <b>prédicat</b> (rouge) + <b>complément de phrase</b> (vert : lieu, temps, cause, but, manière).</p>'
+    ],
+    cm2conj: [
+      '<h2>Fiche — homophones et accords</h2>',
+      '<p><b>et</b> (ajoute) / <b>est</b> (être) ; <b>son</b> (possessif) / <b>sont</b> (être) ; <b>a</b> (avoir) / <b>à</b> (préposition) ; <b>on</b> (pronom) / <b>ont</b> (avoir) ; <b>ce</b> (démonstratif) / <b>se</b> (pronom) ; <b>leur</b> (pronom) / <b>leurs</b> (possessif pluriel).</p>',
+      '<p><b>Accord de l’adjectif</b> : des pulls neufs et doux, une chemise repassée, de grosses moustaches grises.</p>',
+      '<p><b>Participe passé</b> : avec être (et les pronominaux) il s’accorde (la caravane est passée, les touristes étaient installés) ; avec avoir, pas d’accord (ils ont ramassé).</p>',
+      '<p><b>Mots en ap/ac</b> : appareil, appartement, apercevoir / accident, acacia ; double p ou c selon le mot.</p>'
+    ],
+    cm2nombres: [
+      '<h2>Fiche — grands nombres et décimaux</h2>',
+      '<p>Lire et écrire : cent-cinq-mille-neuf = 105 009 ; un espace entre chaque classe.</p>',
+      '<p><b>Encadrer</b> : 12 000 &lt; 12 348 &lt; 13 000 (entre deux milliers) ; 25 &lt; 25,896 &lt; 26 (entre deux entiers consécutifs).</p>',
+      '<p><b>Multiplier par 10, 100, 1 000</b> : la virgule va à droite (36,58 × 10 = 365,8). <b>Diviser</b> : elle va à gauche (63,28 ÷ 10 = 6,328).</p>',
+      '<p><b>Fraction vers décimal</b> : 6/10 = 0,6 ; 8/100 = 0,08 ; 205/10 = 20,5. <b>Décomposer</b> : 5/4 = 1 + 1/4.</p>'
+    ],
+    cm2geo: [
+      '<h2>Fiche — mesures et périmètres</h2>',
+      '<p><b>Longueurs</b> : km, hm, dam, m, dm, cm, mm ; chaque unité vaut 10 fois la suivante. 8 km = 8 000 m ; 75 cm = 0,75 m.</p>',
+      '<p><b>Contenances</b> : 1 l = 10 dl = 100 cl = 1 000 ml. <b>Masses</b> : 1 t = 1 000 kg ; 1 q = 100 kg ; 1 kg = 1 000 g.</p>',
+      '<p><b>Durées</b> : 6h30 = 390 min ; 7 200 s = 120 min = 2 h.</p>',
+      '<p><b>Périmètre</b> = somme des côtés (rectangle : (L + l) × 2). <b>Aire du rectangle</b> = L × l, en cm², m².</p>'
+    ]
+  });
+  push('lessons', {
+    cm2gram: [
+      '<h2>1. Sujet, prédicat, compléments</h2>',
+      '<p>Surligne le sujet (qui ?), le prédicat (le verbe et son complément), puis le complément de phrase (où ? quand ? pourquoi ? comment ?). Ex. : « Tous les jours, les chauves-souris s’envolent. » → « Tous les jours » = complément de phrase, « les chauves-souris » = sujet.</p>',
+      '<h2>2. Attribut du sujet</h2>',
+      '<p>Après être, sembler, paraître, se nommer, rester : « La chorale était magnifique. » L’attribut peut être un adjectif, un nom, un GN ou un infinitif.</p>',
+      '<h2>3. Les déterminants</h2>',
+      '<p>Articles (le, une), possessifs (leur, mes), démonstratifs (cette), interrogatifs/exclamatifs (quel), quantité indéfinie (quelques, plusieurs).</p>',
+      '<h2>4. Phrase simple et complexe</h2>',
+      '<p>Une phrase complexe a plusieurs verbes conjugués, reliés par qui, et, car… : « Les fourmis sont des insectes qui possèdent six pattes. » Négation : quelque chose → rien, quelqu’un → personne, un ticket → pas de ticket.</p>'
+    ],
+    cm2conj: [
+      '<h2>1. Présent de l’indicatif</h2>',
+      '<p>Verbes en -er, venir, faire, prendre, pouvoir, vouloir, voir : je fais, il vient, tu prends, elle veut, vous voyez. Terminaisons : -s, -s, -e/-t, -ons, -ez, -ent.</p>',
+      '<h2>2. Futur simple</h2>',
+      '<p>Infinitif + -ai, -as, -a, -ons, -ez, -ont : je prendrai, nous serons, vous ferez, tu voudras, nous verrons.</p>',
+      '<h2>3. Imparfait</h2>',
+      '<p>Nous au présent sans -ons + -ais, -ais, -ait, -ions, -iez, -aient : nous aimions, tu habitais, ils nageaient, elle était.</p>',
+      '<h2>4. Passé composé et infinitif</h2>',
+      '<p>Avoir ou être au présent + participe passé : « Il a demandé », « Elle est venue ». Infinitif : grandir, être, aller, partir, prendre, dormir.</p>',
+      '<h2>5. Féminin et pluriel</h2>',
+      '<p>Patineur → patineuse, administrateur → administratrice ; journal → journaux. Lettres finales muettes : le repos, un arrêt, le rang, le bord, du sang.</p>'
+    ],
+    cm2nombres: [
+      '<h2>1. Numération décimale</h2>',
+      '<p>Chiffre des / nombre de : dans 124 563, le chiffre des centaines est 5, le nombre de centaines est 1 245. Décomposer : 604 020 = 600 000 + 4 000 + 20.</p>',
+      '<h2>2. Comparer et ranger</h2>',
+      '<p>Décimaux : 0,6243 &lt; 64,253 &lt; 642,53 &lt; 6 245,3. Entier le plus proche : 25,8 → 26 ; 0,004 → 0.</p>',
+      '<h2>3. Les fractions</h2>',
+      '<p>Prendre une fraction d’un nombre : diviser par le dénominateur, multiplier par le numérateur. 3/4 de 100 = 75 ; 20/100 de 100 = 20 ; 1/5 de 100 = 20.</p>',
+      '<h2>4. Opérations</h2>',
+      '<p>Addition/soustraction : virgules et unités alignées. Multiplication : 524 × 64 = 33 536. Division : 536 ÷ 5 = 107 reste 1. <b>Multiples</b> : 24, 32, 40, 64, 80 sont multiples de 8.</p>'
+    ],
+    cm2geo: [
+      '<h2>1. Droites et figures</h2>',
+      '<p>Droites <b>perpendiculaires</b> : elles se coupent à angle droit. <b>Parallèles</b> : jamais de point commun. Symétrie : le symétrique est à la même distance de l’axe, de l’autre côté.</p>',
+      '<h2>2. Quadrilatères et triangles</h2>',
+      '<p>Un quadrilatère a 4 côtés ; le triangle n’en est pas un. Rectangle : 4 angles droits, diagonales de même longueur. Losange : 4 côtés égaux, diagonales perpendiculaires. Le carré a toutes les propriétés. Triangles : rectangle, isocèle, équilatéral, quelconque.</p>',
+      '<h2>3. Angles et cercle</h2>',
+      '<p>Angle <b>droit</b> (90°), <b>aigu</b> (moins), <b>obtus</b> (plus). Cercle : centre, rayon, diamètre (deux fois le rayon).</p>',
+      '<h2>4. Proportionnalité et échelles</h2>',
+      '<p>Vitesse : d = v × t (24 km/h pendant 4 h = 96 km). Pourcentages : 10 % de 250 000 = 25 000. Échelle d’un plan : 1 cm sur le plan = 2 m en vrai.</p>'
+    ]
+  });
+})();
