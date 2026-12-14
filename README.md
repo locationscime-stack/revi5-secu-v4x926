@@ -52,6 +52,19 @@ Maths financières (intérêts simples/composés, règle de 72, emprunts, TAEG, 
 - **Réponses tolérantes** : la normalisation ignore les différences d'article (le/la/l'/un...), la casse, la ponctuation et les accents ; « clés » = « clefs », « cm » = « centimètres ».
 - **Tâches planifiées** : pool quotidien vérifié chaque matin à 7h (Europe/Paris) ; 2-4 exercices ajoutés chaque lundi à 7h.
 
+## Déploiement Render
+
+- **Service** : `revi5-secu-backend` (dashboard.render.com → service → Events pour l'état des déploiements)
+- **URL** : https://revi5-secu-backend.onrender.com/ (front + API sur le même domaine, cookies first-party)
+- **Version en cours** : commit [`5b3dde5`](https://github.com/locationscime-stack/revi5-secu-v4x926/commit/5b3dde5dc2be19f63cde7af69d424fd42eff29b0) — « fix : URL de retour Stripe invalides (FRONT_ORIGIN liste) — première origine uniquement » (14/12/2026)
+- **Historique récent** :
+  - `5180992` (14/12, 00:24) : fix apostrophe dans les prompts backend (photos multiples) — déploiement `Live` à 00:24 GMT
+  - `ad9fc1a` (14/12, 00:23) : déploiement échoué (syntaxe JS cassée, corrigée par `5180992`)
+  - `cbd6793` (14/12, 09:50) : désactivation de la CSP front (staging) — les onclick restaient bloqués
+- **Auto-Deploy** : activé, chaque push sur `main` déclenche un build (2-4 min). Un déploiement en échec conserve l'ancienne version `Live`.
+- **Variables d'environnement** (Render → Environment) : `FRONT_ORIGIN` = liste des deux origines séparées par une virgule (CORS), `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `STRIPE_PRICE_MONTHLY`, `MISTRAL_API_KEY`, `JWT_SECRET`, `PARENT_CODE`, `FREE_ANALYSES_PER_WEEK`
+- **Limites de l'offre gratuite** : mise en sommeil (première requête lente ~30-60 s), base SQLite **éphémère** — chaque déploiement ou redémarrage efface les comptes de staging
+
 ## Règles d'affichage (figées — ne pas modifier)
 
 - **Lien « Qui sommes-nous ? »** : visible **uniquement sur la page Profil** (`#/profil`, rendu par `renderProfiles()` dans `js/app.js`). Ne **jamais** le remettre dans le `<footer>` global de `index.html` : l'app est une SPA, le footer statique s'affiche sur **toutes** les pages. `about.html` reste accessible directement par son URL.
