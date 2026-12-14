@@ -2041,6 +2041,8 @@ try {
   }
 } catch(e){}
 
+// renderProfiles est une declaration locale de l'IIFE : l'exposer sur window pour les onclick inline
+window.renderProfiles = renderProfiles;
 /* ---- Menu deroulant : dynamique selon le profil actif ---- */
 window.refreshDrawer = function(){
   var dyn = document.getElementById('drawer-dyn'); if(!dyn) return;
