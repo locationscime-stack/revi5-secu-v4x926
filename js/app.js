@@ -366,8 +366,8 @@ window.rewardMinEur = function(){
   return 5; // Xbox, Steam
 };
 window.receiveReward = function(){
-  var v0 = window.boughtPoints((getActiveProfile()||{}).lvl || getLevel())/10, m0 = window.rewardMinEur();
-  if(v0 < m0){ alert('🎁 Il te manque ' + Math.ceil((m0-v0)*10) + ' Révi points.'); return; }
+  var v0 = window.boughtPoints((getActiveProfile()||{}).lvl || getLevel())/100, m0 = window.rewardMinEur();
+  if(v0 < m0){ alert('🎁 Il te manque ' + Math.ceil((m0-v0)*100) + ' Révi points.'); return; }
   var p = getActiveProfile();
   var lvl = (p && p.lvl) || getLevel();
   var lvlTxt = {cm2:'CM2','6':'6e','5':'5e','4':'4e','3':'3e'}[lvl] || lvl;
@@ -534,7 +534,7 @@ function renderCreatif(){
   var h = '<h1>📸 Révi Créatif</h1>' +
     '<section class="exo"><h2>Photographie ton cours</h2>' +
     '<p class="s">Prends en photo une page de cours ou d’exercice : une fiche de révision et des exercices sur mesure sont créés automatiquement, dans la matière « Mes Révis ».</p>' +
-    '<p class="fb info show">🔒 L’analyse passe par le serveur sécurisé (aucune clé API dans le navigateur). Gratuit : 3 analyses par semaine.</p>' +
+    '<p class="fb info show">🔒 L’analyse passe par le serveur sécurisé (aucune clé API dans le navigateur). ' + (window.__premium ? 'Premium : analyses illimitées.' : 'Gratuit : 3 analyses par semaine.') + '</p>' +
     '<label class="btn">📷 Prendre des photos (1 à 5)<input type="file" accept="image/*" capture="environment" multiple style="display:none" onchange="creaPhotoChange(this)"></label>' +
     '<div id="crea-previews" style="display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.6rem"></div>' +
     '<div class="row" style="margin-top:.6rem"><button class="btn" onclick="analyzeCreatif()">✨ Créer mes révisions</button></div>' +
@@ -821,6 +821,7 @@ window.loadPremium = function(){
       el.innerHTML = j.premium
         ? '✅ Abonnement actif' + (j.expires_at ? ' (jusqu’au ' + new Date(j.expires_at).toLocaleDateString('fr-FR') + ')' : '') + ' — Révi Créatif et Lecture adaptée sans limites.'
         : 'Compte gratuit — 3 analyses IA par semaine.';
+      window.__premium = !!j.premium;
       var bb = document.getElementById('premium-buy');
       if (bb) bb.style.display = j.premium ? 'none' : '';
     })
@@ -1248,7 +1249,7 @@ function home(){
       var bought = 0;
       try { bought = parseInt(localStorage.getItem('revi5-bought-' + getLevel()) || '0', 10) || 0; } catch(e){}
       return (getActiveId() && getActiveId() !== 'invite' && bought > 0)
-        ? '<p class="rw-banner">🎁 <b>' + bought + ' Révi points</b> achetés = <b>' + (bought / 10).toFixed(2) + ' €</b> de crédit <b id="home-monnaie">' + esc(getRewardEnseigne()) + '</b> (niveau ' + ({cm2:'CM2','6':'6e','5':'5e','4':'4e','3':'3e'}[getLevel()] || getLevel()) + ') — <a href="#/profil">acheter des points</a></p>'
+        ? '<p class="rw-banner">🎁 <b>' + bought + ' Révi points</b> achetés = <b>' + (bought / 100).toFixed(2) + ' €</b> de crédit <b id="home-monnaie">' + esc(getRewardEnseigne()) + '</b> (niveau ' + ({cm2:'CM2','6':'6e','5':'5e','4':'4e','3':'3e'}[getLevel()] || getLevel()) + ') — <a href="#/profil">acheter des points</a></p>'
         : '';
     })() +
     '<div class="medals">' + badgesHtml(g.pts) + '</div>' + xpBarHtml(g.pts) +
