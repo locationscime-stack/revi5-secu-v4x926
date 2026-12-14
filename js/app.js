@@ -1871,21 +1871,6 @@ function route(){
   modulePage(parts[0], parts[1]);
 }
 window.inviteMode = function(){ setActive('invite'); location.hash = '#/'; route(); };
-/* Bouton d'aide flottant — messagerie WhatsApp */
-(function(){
-  var NUM = '33612345678'; // numéro de support (format international, sans + ni espaces)
-  var b = document.createElement('a');
-  b.id = 'help-btn';
-  b.href = 'https://wa.me/' + NUM + '?text=' + encodeURIComponent("Bonjour, j'ai besoin d'aide avec Révi !");
-  b.target = '_blank';
-  b.rel = 'noopener';
-  b.setAttribute('aria-label', 'Aide WhatsApp');
-  b.title = 'Aide (WhatsApp)';
-  b.textContent = '?';
-  b.style.cssText = 'position:fixed;right:14px;bottom:74px;z-index:60;width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:22px;color:#fff;text-decoration:none;background:linear-gradient(135deg,#E100FF,#7A00FF);box-shadow:0 4px 14px rgba(0,0,0,.35)';
-  document.body.appendChild(b);
-})();
-
 window.addEventListener('hashchange', route);
 window.lvlDrawerClose = function(){
   var dr = document.getElementById('lvl-drawer');
