@@ -279,3 +279,5 @@ body.quiet .adv-cell{background:#fff !important;color:#000 !important;border:1.5
 .ob-opt{justify-content:flex-start;text-align:left}
 .ob-back{align-self:flex-start;padding:.45rem .9rem;font-size:.9rem}
 .ob-go{font-weight:900}
+.ob-field{padding:.8rem .9rem;font-size:1rem;border-radius:12px;border:1.5px solid #cbd5e1}
+.ob-sell{font-size:1.05rem;font-weight:700;margin:.2rem 0}
