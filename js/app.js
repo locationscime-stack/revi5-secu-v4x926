@@ -898,9 +898,9 @@ function obSubjNames(ids){
   return out.length ? out.join(', ') : '—';
 }
 function obDots(){
-  var h = '<div class="row" style="justify-content:center; margin:.4rem 0">';
-  for(var i=1;i<=9;i++) h += '<span style="width:28px;height:6px;border-radius:3px;background:' + (i <= OB.step ? 'var(--primary)' : '#e2e8f0') + '"></span>';
-  return h + '</div>';
+  var pct = Math.round(Math.max(0, Math.min(9, OB.step)) / 9 * 100);
+  return '<div style="width:100%;max-width:420px;margin:.4rem auto;height:8px;border-radius:4px;background:#e2e8f0;overflow:hidden">' +
+    '<div style="width:' + pct + '%;height:100%;border-radius:4px;background:linear-gradient(90deg,var(--primary),#7A00FF);transition:width .3s ease"></div></div>';
 }
 function obFullSubjectOptions(sel){
   var S = [['francais','Français'],['maths','Mathématiques'],['histgeo','Histoire-géo'],['svt','SVT'],['pc','Physique-chimie'],['anglais','Anglais'],['espagnol','Espagnol'],['all','Allemand'],['lat','Latin']];
