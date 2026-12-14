@@ -39,7 +39,7 @@ app.use(cors({ origin: FRONT_ORIGINS, credentials: true })); // domaines du fron
 app.use(cookieParser());
 
 // Rate-limit général
-const generalLimit = rateLimit({ windowMs: 15 * 60 * 1000, max: 100, message: { error: 'Trop de requêtes.' } });
+const generalLimit = rateLimit({ windowMs: 15 * 60 * 1000, max: 300, message: { error: 'Trop de requêtes.' } }); // 300 (staging) : 100 bloquait un usage normal
 app.use('/api/', generalLimit);
 
 // Webhook Stripe a besoin du body RAW → monter AVANT express.json()
