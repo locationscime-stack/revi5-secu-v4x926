@@ -892,7 +892,7 @@ window.startOnboarding = function(){
   renderOnboarding();
 };
 function obSubjNames(ids){
-  var FULL = { fr:'Français', maths:'Mathématiques', hg:'Histoire-géo', svt:'SVT', pc:'Physique-chimie', ang:'Anglais', esp:'Espagnol', all:'Allemand', lat:'Latin' };
+  var FULL = { francais:'Français', fr:'Français', maths:'Mathématiques', histgeo:'Histoire-géo', hg:'Histoire-géo', svt:'SVT', pc:'Physique-chimie', anglais:'Anglais', ang:'Anglais', espagnol:'Espagnol', esp:'Espagnol', all:'Allemand', lat:'Latin' };
   var S = window.DATA.subjects, out = [];
   for(var i=0;i<ids.length;i++){
     if(!ids[i]) continue;
@@ -908,7 +908,7 @@ function obDots(){
   return h + '</div>';
 }
 function obFullSubjectOptions(sel){
-  var S = [['fr','Français'],['maths','Mathématiques'],['hg','Histoire-géo'],['svt','SVT'],['pc','Physique-chimie'],['ang','Anglais'],['esp','Espagnol'],['all','Allemand'],['lat','Latin']];
+  var S = [['francais','Français'],['maths','Mathématiques'],['histgeo','Histoire-géo'],['svt','SVT'],['pc','Physique-chimie'],['anglais','Anglais'],['espagnol','Espagnol'],['all','Allemand'],['lat','Latin']];
   var h = '';
   for(var i=0;i<S.length;i++){ h += '<option value="' + S[i][0] + '"' + (sel === S[i][0] ? ' selected' : '') + '>' + S[i][1] + '</option>'; }
   return h;
