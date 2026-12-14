@@ -546,3 +546,734 @@ generic: {
     prog6emc: ['<h2>Fiche — Élire des représentants — intérêt général</h2>', '<p>EMC 6e : représentants élus, vote libre et secret, rôle du délégué de classe, instances du collège, intérêt général et générations futures.</p>']
   });
 })();
+
+/* ===== Ajout : exercices progresschool.fr — 5 QCM + 5 champs à trous par fiche ===== */
+(function(){
+  var D = window.DATA6;
+  D.generic = D.generic || {};
+  var add = function(items){ Object.keys(items).forEach(function(id){ if(!D.generic[id]) D.generic[id] = items[id]; }); };
+  add(
+{
+  "prog6francais": {
+    "lists": [
+      {
+        "type": "choice",
+        "title": "Question de cours",
+        "items": [
+          {
+            "q": "« Ferme la porte ! » est une phrase :",
+            "opts": [
+              "injonctive",
+              "interrogative",
+              "déclarative"
+            ],
+            "a": 0,
+            "e": "Elle exprime un ordre."
+          },
+          {
+            "q": "Dans « Le chat dort », le sujet est :",
+            "opts": [
+              "Le chat",
+              "dort",
+              "la porte"
+            ],
+            "a": 0,
+            "e": "Le sujet répond à « qui est-ce qui dort ? »."
+          },
+          {
+            "q": "Dans « Elle lit un livre », « un livre » est :",
+            "opts": [
+              "le COD",
+              "le sujet",
+              "un complément circonstanciel"
+            ],
+            "a": 0,
+            "e": "Il répond à « lit quoi ? » : COD."
+          },
+          {
+            "q": "« doucement » est :",
+            "opts": [
+              "un adverbe",
+              "un adjectif",
+              "un nom"
+            ],
+            "a": 0,
+            "e": "Les mots en -ment sont souvent des adverbes."
+          },
+          {
+            "q": "« hier » est un complément circonstanciel de :",
+            "opts": [
+              "temps",
+              "lieu",
+              "manière"
+            ],
+            "a": 0,
+            "e": "Hier indique quand."
+          }
+        ]
+      },
+      {
+        "type": "fill",
+        "title": "À retenir",
+        "items": [
+          {
+            "s": "« Ferme la porte ! » est une phrase {}.",
+            "a": [
+              "injonctive",
+              "injonctif"
+            ],
+            "e": "Elle donne un ordre."
+          },
+          {
+            "s": "Le {} répond à « qui est-ce qui + verbe ? ».",
+            "a": [
+              "sujet"
+            ],
+            "e": "On le trouve avec cette question."
+          },
+          {
+            "s": "Le COD répond à la question « {} + quoi ? » sans préposition.",
+            "a": [
+              "qui"
+            ],
+            "e": "Verbe + qui/quoi = COD."
+          },
+          {
+            "s": "« Le chat dort paisiblement » : « paisiblement » est un {}.",
+            "a": [
+              "adverbe"
+            ],
+            "e": "Il indique la manière."
+          },
+          {
+            "s": "« à Paris » est un complément circonstanciel de {}.",
+            "a": [
+              "lieu",
+              "endroit"
+            ],
+            "e": "Il répond à « où ? »."
+          }
+        ]
+      }
+    ]
+  },
+  "prog6maths": {
+    "lists": [
+      {
+        "type": "choice",
+        "title": "Question de cours",
+        "items": [
+          {
+            "q": "Quel est le plus grand : 4,5 ou 4,45 ?",
+            "opts": [
+              "4,5",
+              "4,45",
+              "ils sont égaux"
+            ],
+            "a": 0,
+            "e": "5 dixièmes > 45 centièmes ? Non : 4,50 > 4,45."
+          },
+          {
+            "q": "La moitié de 1, c'est :",
+            "opts": [
+              "0,5",
+              "0,25",
+              "2"
+            ],
+            "a": 0,
+            "e": "1 ÷ 2 = 0,5."
+          },
+          {
+            "q": "50 % de 20, c'est :",
+            "opts": [
+              "10",
+              "5",
+              "40"
+            ],
+            "a": 0,
+            "e": "La moitié de 20."
+          },
+          {
+            "q": "1/4 est égal à :",
+            "opts": [
+              "0,25",
+              "0,4",
+              "2,5"
+            ],
+            "a": 0,
+            "e": "1 divisé par 4 = 0,25."
+          },
+          {
+            "q": "Dans 7,128 le chiffre 2 est le chiffre des :",
+            "opts": [
+              "centièmes",
+              "dizaines",
+              "millièmes"
+            ],
+            "a": 0,
+            "e": "7 unités, 1 dixième, 2 centièmes, 8 millièmes."
+          }
+        ]
+      },
+      {
+        "type": "fill",
+        "title": "À retenir",
+        "items": [
+          {
+            "s": "La moitié s'écrit {} ou 1/2.",
+            "a": [
+              "0,5",
+              "0.5",
+              "un demi"
+            ],
+            "e": "1 ÷ 2."
+          },
+          {
+            "s": "Le quart s'écrit {} ou 1/4.",
+            "a": [
+              "0,25",
+              "0.25"
+            ],
+            "e": "1 ÷ 4."
+          },
+          {
+            "s": "{} % correspond à la moitié.",
+            "a": [
+              "50"
+            ],
+            "e": "50 pour cent = 1/2."
+          },
+          {
+            "s": "10 % de 50 égale {}.",
+            "a": [
+              "5"
+            ],
+            "e": "Un dixième de 50."
+          },
+          {
+            "s": "Pour comparer 4,5 et 4,45 on écrit 4,50 et 4,{} : le plus grand est 4,50.",
+            "a": [
+              "45"
+            ],
+            "e": "Ajouter un zéro aide à comparer."
+          }
+        ]
+      }
+    ]
+  },
+  "prog6histgeo": {
+    "lists": [
+      {
+        "type": "choice",
+        "title": "Question de cours",
+        "items": [
+          {
+            "q": "Le Néolithique est marqué par :",
+            "opts": [
+              "l'agriculture et l'élevage",
+              "l'invention de l'écriture",
+              "les villes romaines"
+            ],
+            "a": 0,
+            "e": "Sédentarisation, premières cultures et troupeaux."
+          },
+          {
+            "q": "Les premières écriture et cités apparaissent en :",
+            "opts": [
+              "Mésopotamie",
+              "Gaule",
+              "Égypte uniquement"
+            ],
+            "a": 0,
+            "e": "Sumériens, cunéiforme, cités comme Ur."
+          },
+          {
+            "q": "Les hiéroglyphes sont l'écriture :",
+            "opts": [
+              "égyptienne",
+              "grecque",
+              "romaine"
+            ],
+            "a": 0,
+            "e": "Utilisée par les scribes du pharaon."
+          },
+          {
+            "q": "Homo sapiens apparaît il y a environ :",
+            "opts": [
+              "300 000 ans",
+              "5 000 ans",
+              "65 millions d'années"
+            ],
+            "a": 0,
+            "e": "Notre espèce, puis elle se répand sur la Terre."
+          },
+          {
+            "q": "Habilis, erectus, sapiens : ces noms désignent :",
+            "opts": [
+              "des espèces d'hominidés",
+              "des rois mésopotamiens",
+              "des dieux égyptiens"
+            ],
+            "a": 0,
+            "e": "La lignée humaine au fil de l'évolution."
+          }
+        ]
+      },
+      {
+        "type": "fill",
+        "title": "À retenir",
+        "items": [
+          {
+            "s": "Au {}, les humains se sédentarisent et cultivent la terre.",
+            "a": [
+              "Néolithique",
+              "neolithique"
+            ],
+            "e": "Révolution agricole."
+          },
+          {
+            "s": "L'écriture mésopotamienne s'appelle le {}.",
+            "a": [
+              "cunéiforme",
+              "cuneiforme"
+            ],
+            "e": "Des traits en forme de coins sur l'argile."
+          },
+          {
+            "s": "Les pyramides ont été construites en {}.",
+            "a": [
+              "Égypte",
+              "Egypte"
+            ],
+            "e": "Tombeaux des pharaons."
+          },
+          {
+            "s": "Le passage du nomade au sédentaire s'appelle la {}.",
+            "a": [
+              "sédentarisation",
+              "sedentarisation"
+            ],
+            "e": "On se fixe à un endroit."
+          },
+          {
+            "s": "Homo {} est notre espèce.",
+            "a": [
+              "sapiens"
+            ],
+            "e": "L'homme « sage »."
+          }
+        ]
+      }
+    ]
+  },
+  "prog6anglais": {
+    "lists": [
+      {
+        "type": "choice",
+        "title": "Question de cours",
+        "items": [
+          {
+            "q": "I ___ English.",
+            "opts": [
+              "am",
+              "is",
+              "are"
+            ],
+            "a": 0,
+            "e": "I am toujours."
+          },
+          {
+            "q": "___ you French ? — Yes, I am.",
+            "opts": [
+              "Are",
+              "Is",
+              "Am"
+            ],
+            "a": 0,
+            "e": "You are → Are you ?"
+          },
+          {
+            "q": "He ___ got blond hair.",
+            "opts": [
+              "has",
+              "have",
+              "is"
+            ],
+            "a": 0,
+            "e": "Has à la 3e personne."
+          },
+          {
+            "q": "La forme négative de « she speaks » est :",
+            "opts": [
+              "she doesn't speak",
+              "she don't speak",
+              "she not speaks"
+            ],
+            "a": 0,
+            "e": "Doesn't + base verbale."
+          },
+          {
+            "q": "« always » signifie :",
+            "opts": [
+              "toujours",
+              "parfois",
+              "jamais"
+            ],
+            "a": 0,
+            "e": "Adverbe de fréquence."
+          }
+        ]
+      },
+      {
+        "type": "fill",
+        "title": "À retenir",
+        "items": [
+          {
+            "s": "I am, you {}, he is.",
+            "a": [
+              "are"
+            ],
+            "e": "You are."
+          },
+          {
+            "s": "Have you got a brother ? — Yes, I {}.",
+            "a": [
+              "have"
+            ],
+            "e": "Réponse courte."
+          },
+          {
+            "s": "À la 3e personne, le présent simple prend un {} : he speaks.",
+            "a": [
+              "s"
+            ],
+            "e": "He speakS."
+          },
+          {
+            "s": "La négation du présent simple utilise {} + base verbale (sauf be).",
+            "a": [
+              "don't",
+              "dont",
+              "do not"
+            ],
+            "e": "I don't like."
+          },
+          {
+            "s": "{} = jamais, sometimes = parfois, always = toujours.",
+            "a": [
+              "never"
+            ],
+            "e": "Adverbes de fréquence."
+          }
+        ]
+      }
+    ]
+  },
+  "prog6svt": {
+    "lists": [
+      {
+        "type": "choice",
+        "title": "Question de cours",
+        "items": [
+          {
+            "q": "La couche externe solide de la Terre s'appelle :",
+            "opts": [
+              "la croûte",
+              "le manteau",
+              "le noyau"
+            ],
+            "a": 0,
+            "e": "Surface sur laquelle nous vivons."
+          },
+          {
+            "q": "Le noyau externe est :",
+            "opts": [
+              "liquide",
+              "solide",
+              "gazeux"
+            ],
+            "a": 0,
+            "e": "Fer et nickel en fusion."
+          },
+          {
+            "q": "Un séisme libère de l'énergie sous forme d':",
+            "opts": [
+              "ondes",
+              "ondes P et S",
+              "pluie"
+            ],
+            "a": 1,
+            "e": "Ondes sismiques qui secouent le sol."
+          },
+          {
+            "q": "Une éruption effusive produit surtout :",
+            "opts": [
+              "des coulées de lave",
+              "des explosions",
+              "rien"
+            ],
+            "a": 0,
+            "e": "Lave fluide qui coule."
+          },
+          {
+            "q": "Le magma est :",
+            "opts": [
+              "une roche fondue",
+              "un gaz froid",
+              "une plante"
+            ],
+            "a": 0,
+            "e": "Roche liquide à haute température."
+          }
+        ]
+      },
+      {
+        "type": "fill",
+        "title": "À retenir",
+        "items": [
+          {
+            "s": "De la surface au centre : croûte, {}, noyau.",
+            "a": [
+              "manteau"
+            ],
+            "e": "Couche intermédiaire."
+          },
+          {
+            "s": "Les séismes produisent des ondes {} et S.",
+            "a": [
+              "P"
+            ],
+            "e": "Ondes sismiques."
+          },
+          {
+            "s": "La {} est de la roche en fusion qui coule d'un volcan.",
+            "a": [
+              "lave"
+            ],
+            "e": "Magma sorti à la surface."
+          },
+          {
+            "s": "Les chaînes de montagnes se forment quand deux {} se rencontrent.",
+            "a": [
+              "plaques"
+            ],
+            "e": "Collision des plaques tectoniques."
+          },
+          {
+            "s": "Le noyau {} est liquide.",
+            "a": [
+              "externe"
+            ],
+            "e": "Le noyau interne est solide."
+          }
+        ]
+      }
+    ]
+  },
+  "prog6phychim": {
+    "lists": [
+      {
+        "type": "choice",
+        "title": "Question de cours",
+        "items": [
+          {
+            "q": "Le passage de solide à liquide s'appelle :",
+            "opts": [
+              "la fusion",
+              "la vaporisation",
+              "la solidification"
+            ],
+            "a": 0,
+            "e": "La glace fond."
+          },
+          {
+            "q": "L'eau bout à :",
+            "opts": [
+              "100 °C",
+              "0 °C",
+              "50 °C"
+            ],
+            "a": 0,
+            "e": "Au niveau de la mer."
+          },
+          {
+            "q": "La vaporisation est le passage :",
+            "opts": [
+              "liquide → gaz",
+              "solide → liquide",
+              "gaz → liquide"
+            ],
+            "a": 0,
+            "e": "L'eau devient vapeur."
+          },
+          {
+            "q": "Un métal est plutôt :",
+            "opts": [
+              "conducteur",
+              "isolant",
+              "ni l'un ni l'autre"
+            ],
+            "a": 0,
+            "e": "Il conduit l'électricité et la chaleur."
+          },
+          {
+            "q": "Pendant un changement d'état, la masse :",
+            "opts": [
+              "se conserve",
+              "augmente",
+              "disparaît"
+            ],
+            "a": 0,
+            "e": "Rien ne se perd."
+          }
+        ]
+      },
+      {
+        "type": "fill",
+        "title": "À retenir",
+        "items": [
+          {
+            "s": "Solide → liquide : la {}.",
+            "a": [
+              "fusion"
+            ],
+            "e": "La glace devient eau."
+          },
+          {
+            "s": "Liquide → gaz : la {}.",
+            "a": [
+              "vaporisation"
+            ],
+            "e": "L'eau devient vapeur."
+          },
+          {
+            "s": "Gaz → liquide : la {}.",
+            "a": [
+              "liquéfaction"
+            ],
+            "e": "La vapeur redevient liquide."
+          },
+          {
+            "s": "Un {} attire le fer.",
+            "a": [
+              "aimant"
+            ],
+            "e": "Objet magnétique."
+          },
+          {
+            "s": "Les {} ne conduisent pas l'électricité (bois, plastique).",
+            "a": [
+              "isolants"
+            ],
+            "e": "Contrairement aux conducteurs."
+          }
+        ]
+      }
+    ]
+  },
+  "prog6emc": {
+    "lists": [
+      {
+        "type": "choice",
+        "title": "Question de cours",
+        "items": [
+          {
+            "q": "En France, le vote est :",
+            "opts": [
+              "libre et secret",
+              "public et obligatoire pour les mineurs",
+              "interdit"
+            ],
+            "a": 0,
+            "e": "Personne ne connaît ton choix."
+          },
+          {
+            "q": "Les délégués de classe sont :",
+            "opts": [
+              "élus par les élèves",
+              "choisis par le principal",
+              "désignés au hasard"
+            ],
+            "a": 0,
+            "e": "Élection en début d'année."
+          },
+          {
+            "q": "L'intérêt général, c'est :",
+            "opts": [
+              "ce qui est bon pour le plus grand nombre",
+              "l'avis du plus fort",
+              "son intérêt personnel"
+            ],
+            "a": 0,
+            "e": "On dépasse ses intérêts privés."
+          },
+          {
+            "q": "Le conseil de la vie collégienne (CVC) sert à :",
+            "opts": [
+              "améliorer la vie au collège",
+              "juger les élèves",
+              "gérer l'argent des familles"
+            ],
+            "a": 0,
+            "e": "Instance de participation."
+          },
+          {
+            "q": "Les générations futures désignent :",
+            "opts": [
+              "ceux qui viendront après nous",
+              "nos parents",
+              "les adultes d'aujourd'hui"
+            ],
+            "a": 0,
+            "e": "Nos choix les concernent aussi."
+          }
+        ]
+      },
+      {
+        "type": "fill",
+        "title": "À retenir",
+        "items": [
+          {
+            "s": "Le vote est libre et {} : personne ne voit ton bulletin.",
+            "a": [
+              "secret"
+            ],
+            "e": "Isoloir et enveloppe."
+          },
+          {
+            "s": "Les {} de classe représentent les élèves.",
+            "a": [
+              "délégués",
+              "delegues"
+            ],
+            "e": "Élus démocratiquement."
+          },
+          {
+            "s": "Agir pour l'{} général, c'est penser aux autres.",
+            "a": [
+              "intérêt",
+              "interet"
+            ],
+            "e": "Au-delà de soi."
+          },
+          {
+            "s": "Le {} est le chef d'établissement.",
+            "a": [
+              "principal"
+            ],
+            "e": "Il dirige le collège."
+          },
+          {
+            "s": "Les générations {} hériteront de nos décisions.",
+            "a": [
+              "futures"
+            ],
+            "e": "Demain."
+          }
+        ]
+      }
+    ]
+  }
+}
+  );
+})();
