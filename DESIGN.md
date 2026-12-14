@@ -1,0 +1,114 @@
+# DESIGN.md — Révi, système de design unifié
+
+Document de référence pour toute évolution de l'interface. À adapter (et mettre à jour) à chaque changement visuel.
+
+## 1. Principes
+
+- **Une question / une action par écran** dans les parcours guidés (onboarding, éval).
+- **Mobile-first** : cibles tactiles ≥ 44 px, conteneur centré max 480 px pour les parcours.
+- **Mode sombre contextuel** : fond noir uniquement sur les écrans sans profil actif (connexion, onboarding). Le reste de l'app reste clair (fond bleuté `--bg`, cartes blanches, images de fond).
+- **Ton** : tutoiement, direct, ludique (robot mascotte, emojis, Révi points).
+
+## 2. Couleurs (variables :root de css/style.css)
+
+| Token | Valeur | Usage |
+|---|---|---|
+| `--bg` | #f4f5fb | fond général app |
+| `--card` | #ffffff | cartes .exo, bulles |
+| `--ink` | #1e293b | texte principal |
+| `--muted` | #64748b | texte secondaire (.s) |
+| `--primary` | #6366f1 | actions, sélection, barres |
+| `--primary-dark` | #4f46e5 | texte sur fond clair lié au primaire |
+| `--cyan` | #22d3ee | dégradé topbar |
+| `--ok / --ok-bg` | #16a34a / #f0fdf4 | messages .fb.ok |
+| `--bad / --bad-bg` | #dc2626 / #fef2f2 | messages .fb.bad |
+| `--radius` | 14px | coins des cartes |
+| Fluo violet | #E100FF → #7A00FF | accents saison/boutons flashy (dégradé 135deg) |
+| Noir login | #000 | body.login-screen |
+
+Règles : une seule couleur d'action primaire par écran ; l'état sélectionné = `outline:3px solid var(--primary)` + ✅.
+
+## 3. Typographie
+
+- Police système : -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial.
+- Base 16 px (html). Titres : h1 1.35rem, h2 1.1rem, h3 1rem.
+- Secondaire : `.s` = 0.78rem, --muted.
+- Boutons : .9–1rem, weight 700–900.
+- Fond noir (login/onboarding) : texte principal #e2e8f0, secondaire #cbd5e1, champs de saisie texte #1e293b (fond blanc).
+
+## 4. Composants
+
+### Boutons
+- `.btn` : action primaire, pleine largeur dans les parcours (`.ob-go`, weight 900).
+- `.btn.sec` : action secondaire (Retour, Continuer gratuitement).
+- `.linklike` : lien-bouton texte (souligné, sans bordure) — TOUJOURS un `<button>`, jamais `<a href="javascript:...">` (bloqué par certains navigateurs).
+- Auth : `.auth-apple` (noir, texte blanc), `.auth-google` (blanc, bordure grise).
+
+### Cartes
+- `.exo` : carte blanche standard (radius 14, ombre, padding 1/1.1rem). Tout contenu de page vit dans des .exo.
+- `.hero` : bannière d'accueil (dégradé, texte blanc).
+- `.ob-bubble` : bulle de la mascotte — blanche, radius 18/18/18/4, weight 800, texte --ink.
+
+### Grilles de choix
+- `.ob-grid` : grid 2 colonnes, gap .9rem (onboarding matières, éval matières).
+- `.ob-cell` : tuile blanche, icône grande (`.ob-ic` 1.9rem) + libellé .88rem ; état sélectionné = classe `on`.
+- `.menu-today .ob-cell` : variante empilée (1 colonne, icône 1.7rem à gauche) pour le menu d'accueil.
+- Icônes matières (OB_ICONS) : ✍️ Français · 🧮 Maths · 🏛️ Histoire-géo · 🧬 SVT · ⚗️ Physique-chimie · 🇬🇧 Anglais · 🇪🇸 Espagnol · 🇩🇪 Allemand · 📜 Latin · 📘 fallback.
+
+### Champs
+- `.ob-field` : padding .8/.9rem, 1rem, radius 12, bordure 1.5px #cbd5e1 (selects et inputs des parcours).
+
+### Barres
+- Progression parcours : `.obDots` = barre continue max 420 px, h 8 px, dégradé 90deg --primary→#7A00FF, remplissage step/9, transition .3s.
+- Progression accueil : `.pbar` existante.
+
+### Messages
+- `.fb.ok / .fb.bad / .fb.info` : encadrés teintés, jamais de texte hérité du fond noir.
+
+## 5. Structure d'écran
+
+- **Topbar** : dégradé --primary→--cyan, logo robot + « Révi / Révi Boost / classe », sticky.
+- **Menu déroulant (droite, #lvl-drawer)** : statique = Profil, Saison 2, Support. Dynamique (#drawer-dyn, via refreshDrawer()) : avec profil actif → niveau du compte (non cliquable) + Lecture adaptée + Mes Révis + Révi Boost ; sans profil → rien. JAMAIS de liens `javascript:` ; fermeture via lvlDrawerClose().
+- **Barre du bas** : Profil, Révi Créatif 📸, Certificat 🎓, Musique (injection sound.js), Accueil 🏠.
+- **Pied de page** : version vN (à incrémenter à CHAQUE push), « Qui sommes-nous ? », Confidentialité.
+
+## 6. Parcours
+
+### Connexion (sans profil actif — fond noir, body.login-screen)
+1. « Bienvenue sur Révi » + Apple / Google (placeholder, obAuthMsg) / « Créer un compte avec un email » (lance l'onboarding) / lien discret « Déjà un compte ? Se connecter » (formulaire email+mdp, acctLogin).
+2. Profils locaux existants → écran Connexion : cartes profils + Se connecter + Créer un compte.
+
+### Onboarding — 9 étapes, une question par page (ob-wrap max 480 px, fond noir)
+1. Comment t'appelles-tu ? (prénom/pseudo + photo + captcha)
+2. Tu t'identifies comment ? (4 options, optionnel)
+3. En quelle classe es-tu ? (CM2→3e, avance au clic)
+4. Ta moyenne actuelle (select /20)
+5. Ta moyenne cible (≥ actuelle) + encadré progression dynamique
+6. Tes matières préférées (grille logos, max 2)
+7. Tes matières à améliorer (grille logos, max 2) + récap du plan
+8. Ton compte parent (email, mdp, code parental)
+9. Offre Premium (4,99 €/mois, 7j essai) ou Continuer gratuitement
+
+Données profil : name, photo, gender, moy, goal, fav, weak, lvl.
+
+### Accueil (profil actif — fond image aléatoire, setBg())
+- Hero saison + menu « On fait quoi aujourd'hui, [prénom] ? » : 🎮 Faire un quizz · 📸 Mes Révis · 📅 Préparer une éval.
+- « Ma progression » : barre + Niveau/rang + points + lien Certificat d'Études (les détails vivent dans le Certificat, pas sur l'accueil).
+
+### Préparer une éval (#/eval)
+Matière (grille logos) → sujet (modules) → module ouvert directement sur l'onglet Exercices (window.__eval).
+
+## 7. États et règles transverses
+
+- Cache-bust : `js/app.js?v=N` et version pied de page bumpés ensemble à chaque commit.
+- Fond d'écran : setBg() affiche une image SI ET SEULEMENT SI profil actif ; sinon noir.
+- Sélection de profil / connexion / déconnexion doivent appeler refreshDrawer() et setBg().
+- Tout libellé de fichier contenant une apostrophe dans une chaîne JS simple-quote doit l'échapper (\') — bug récurrent (v80–v82).
+- Compte de test : test@revi.app / Test-Revi5 (Premium + 2000 pts, seed backend, à retirer en prod).
+- Numéro WhatsApp Support : 33612345678 (EXEMPLE, à remplacer).
+
+## 8. À faire / ouvert
+
+- OAuth Apple/Google réel (clés + backend).
+- Logo du compte de test et branding manga (fonds Avengers) : saisonnier, géré dans backgrounds.js.
+- Base managée (Render PostgreSQL) si les comptes doivent survivre aux déploiements.
