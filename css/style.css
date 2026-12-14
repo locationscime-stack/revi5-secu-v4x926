@@ -268,3 +268,14 @@ body.quiet .rw-banner{background:#fff !important;color:#000 !important;border:2p
 .adv-cell.open{background:linear-gradient(135deg,#fef3c7,#fde68a);color:#92400e;border-color:#f59e0b;cursor:pointer}
 .adv-cell.done{background:#dcfce7;color:#166534;border-color:#86efac}
 body.quiet .adv-cell{background:#fff !important;color:#000 !important;border:1.5px solid #000 !important}
+
+/* ---- Onboarding : une question par page, style simple ---- */
+.ob-wrap{max-width:480px;margin:0 auto;padding:.6rem 1rem 3.5rem}
+.ob-mascot{display:flex;align-items:center;gap:.6rem;margin:1rem 0 .9rem}
+.ob-mascot img{width:64px;height:64px;flex:none;filter:drop-shadow(0 4px 10px rgba(0,0,0,.25))}
+.ob-bubble{background:#fff;border-radius:18px 18px 18px 4px;padding:.75rem 1.05rem;font-weight:800;font-size:1.08rem;box-shadow:0 4px 14px rgba(30,41,59,.18)}
+.ob-body{display:flex;flex-direction:column;gap:.55rem}
+.ob-body .btn{width:100%;padding:.85rem 1rem;font-size:1rem}
+.ob-opt{justify-content:flex-start;text-align:left}
+.ob-back{align-self:flex-start;padding:.45rem .9rem;font-size:.9rem}
+.ob-go{font-weight:900}
