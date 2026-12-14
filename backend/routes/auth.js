@@ -31,8 +31,9 @@ router.post('/register', loginLimit, (req, res) => {
     [userId, email.toLowerCase(), hashPassword(password), new Date().toISOString()]);
   // Profil par défaut
   const pid = newId();
+  var code = 'R5-' + Math.random().toString(36).slice(2, 6).toUpperCase();
   db.run('INSERT INTO profiles(id, user_id, name, code, created_at) VALUES (?,?,?,?,?)',
-    [pid, userId, profileName || 'Élève', 'R5-' + Math.random().toString(36).slice(2, 6).toUpperCase(), new Date().toISOString()]);
+    [pid, userId, profileName || 'Élève', code, new Date().toISOString()]);
   bumpAccount();
   const access = signAccess(userId);
   const refresh = signRefresh(userId);
