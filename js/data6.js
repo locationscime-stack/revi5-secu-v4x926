@@ -490,3 +490,59 @@ generic: {
     ]
   });
 })();
+/* ===== Ajout : fiches progresschool.fr — 1 module et 1 fiche par matière (les autres chapitres arriveront avec le moteur de recherche) ===== */
+(function(){
+  var D = window.DATA6;
+  var push = function(sec, items){
+    Object.keys(items).forEach(function(id){
+      var arr = D[sec][id] = D[sec][id] || [];
+      items[id].forEach(function(x){ if(arr.indexOf(x) === -1) arr.push(x); });
+    });
+  };
+  if(!D.subjects.some(function(s){ return s.id === 'francais'; })) D.subjects.push({id:'francais', name:'Français', color:'#6366f1', ready:true});
+  D.subjects.forEach(function(s){ if(s.id === 'francais') s.ready = true; });
+  D.modules.francais = D.modules.francais || [];
+  if(!D.modules.francais.some(function(mm){ return mm.id === 'prog6francais'; })) D.modules.francais.push({id:'prog6francais', title:'La phrase simple', desc:'Grammaire : La phrase simple — nature et fonction', ic:'F', color:'#6366f1'});
+  if(!D.subjects.some(function(s){ return s.id === 'maths'; })) D.subjects.push({id:'maths', name:'Mathématiques', color:'#f59e0b', ready:true});
+  D.subjects.forEach(function(s){ if(s.id === 'maths') s.ready = true; });
+  D.modules.maths = D.modules.maths || [];
+  if(!D.modules.maths.some(function(mm){ return mm.id === 'prog6maths'; })) D.modules.maths.push({id:'prog6maths', title:'Nombres entiers, décimaux et fractions', desc:'Nombres entiers, décimaux et fractions', ic:'M', color:'#f59e0b'});
+  if(!D.subjects.some(function(s){ return s.id === 'histgeo'; })) D.subjects.push({id:'histgeo', name:'Histoire-Géographie', color:'#0ea5e9', ready:true});
+  D.subjects.forEach(function(s){ if(s.id === 'histgeo') s.ready = true; });
+  D.modules.histgeo = D.modules.histgeo || [];
+  if(!D.modules.histgeo.some(function(mm){ return mm.id === 'prog6histgeo'; })) D.modules.histgeo.push({id:'prog6histgeo', title:'La Préhistoire et les premières civilisations', desc:'Histoire : La Préhistoire et les premières civilisations', ic:'H', color:'#0ea5e9'});
+  if(!D.subjects.some(function(s){ return s.id === 'anglais'; })) D.subjects.push({id:'anglais', name:'Anglais', color:'#10b981', ready:true});
+  D.subjects.forEach(function(s){ if(s.id === 'anglais') s.ready = true; });
+  D.modules.anglais = D.modules.anglais || [];
+  if(!D.modules.anglais.some(function(mm){ return mm.id === 'prog6anglais'; })) D.modules.anglais.push({id:'prog6anglais', title:'Be, have got et présent simple', desc:'Grammaire : Be, have got et présent simple', ic:'A', color:'#10b981'});
+  if(!D.subjects.some(function(s){ return s.id === 'svt'; })) D.subjects.push({id:'svt', name:'SVT', color:'#84cc16', ready:true});
+  D.subjects.forEach(function(s){ if(s.id === 'svt') s.ready = true; });
+  D.modules.svt = D.modules.svt || [];
+  if(!D.modules.svt.some(function(mm){ return mm.id === 'prog6svt'; })) D.modules.svt.push({id:'prog6svt', title:'La Terre', desc:'La Terre — Structure interne et dynamique', ic:'S', color:'#84cc16'});
+  if(!D.subjects.some(function(s){ return s.id === 'phychim'; })) D.subjects.push({id:'phychim', name:'Physique-Chimie', color:'#a855f7', ready:true});
+  D.subjects.forEach(function(s){ if(s.id === 'phychim') s.ready = true; });
+  D.modules.phychim = D.modules.phychim || [];
+  if(!D.modules.phychim.some(function(mm){ return mm.id === 'prog6phychim'; })) D.modules.phychim.push({id:'prog6phychim', title:'États de la matière', desc:'États de la matière — changements d’état', ic:'P', color:'#a855f7'});
+  if(!D.subjects.some(function(s){ return s.id === 'emc'; })) D.subjects.push({id:'emc', name:'EMC', color:'#ec4899', ready:true});
+  D.subjects.forEach(function(s){ if(s.id === 'emc') s.ready = true; });
+  D.modules.emc = D.modules.emc || [];
+  if(!D.modules.emc.some(function(mm){ return mm.id === 'prog6emc'; })) D.modules.emc.push({id:'prog6emc', title:'Élire des représentants', desc:'Élire des représentants — intérêt général', ic:'E', color:'#ec4899'});
+  push('fiches', {
+    prog6francais: ['<h2>Fiche — Grammaire : La phrase simple — nature et fonction</h2>', '<p>Types et formes de phrases (déclarative, interrogative, exclamative, impérative ; affirmative/négative). Les constituants de la phrase : sujet, prédicat (groupe verbal), complément de phrase.</p>', '<p>Classes grammaticales : noms, déterminants, adjectifs, pronoms, verbes, adverbes, prépositions, conjonctions. Identification des fonctions : sujet, COD, COI, CC de lieu/temps/manière.</p>'],
+    prog6maths: ['<h2>Fiche — Nombres entiers, décimaux et fractions</h2>', '<p>Lecture, écriture et comparaison des entiers et décimaux. Fractions : représentation, simplification, encadrement.</p>', '<p>Fraction d’une quantité. Opérations : addition et soustraction de fractions.</p>', '<p>Passage fraction ↔ décimal. Pourcentages simples (50 %, 25 %, 10 %).</p>'],
+    prog6histgeo: ['<h2>Fiche — Histoire : La Préhistoire et les premières civilisations</h2>', '<p>Hominisation : Homo habilis, Homo erectus, Homo sapiens. Outils lithiques.</p>', '<p>Néolithique : sédentarisation, agriculture, élevage, premiers villages. Premières civilisations : Mésopotamie (Sumer, Babylone), Égypte (pharaon, hiéroglyphes, pyramides).</p>', '<p>Écriture : cunéiforme, hiéroglyphes.</p>'],
+    prog6anglais: ['<h2>Fiche — Grammaire : Be, have got et présent simple</h2>', '<p>Auxiliaire be (am/is/are) : identité, état, profession. Have got : possession, description physique.</p>', '<p>Présent simple : habitudes, vérités générales. -s à la 3e personne.</p>', '<p>Questions (yes/no et Wh-) et négations. Adverbes de fréquence (always, sometimes, never).</p>'],
+    prog6svt: ['<h2>Fiche — La Terre — Structure interne et dynamique</h2>', '<p>Structure interne : croûte, manteau, noyau externe (liquide), noyau interne. Séismes : ondes P et S.</p>', '<p>Volcans : magma, lave, éruptions (effusives, explosives). Indices de la dynamique interne : tremblements de terre, chaînes de montagnes.</p>'],
+    prog6phychim: ['<h2>Fiche — États de la matière — changements d’état</h2>', '<p>Physique-chimie 6e : états solide, liquide et gazeux, changements d’état, températures de fusion et d’ébullition de l’eau, palier, conducteurs et isolants, aimant, dégradation des matériaux.</p>'],
+    prog6emc: ['<h2>Fiche — Élire des représentants — intérêt général</h2>', '<p>EMC 6e : représentants élus, vote libre et secret, rôle du délégué de classe, instances du collège, intérêt général et générations futures.</p>']
+  });
+  push('lessons', {
+    prog6francais: ['<h2>Fiche — Grammaire : La phrase simple — nature et fonction</h2>', '<p>Types et formes de phrases (déclarative, interrogative, exclamative, impérative ; affirmative/négative). Les constituants de la phrase : sujet, prédicat (groupe verbal), complément de phrase.</p>', '<p>Classes grammaticales : noms, déterminants, adjectifs, pronoms, verbes, adverbes, prépositions, conjonctions. Identification des fonctions : sujet, COD, COI, CC de lieu/temps/manière.</p>'],
+    prog6maths: ['<h2>Fiche — Nombres entiers, décimaux et fractions</h2>', '<p>Lecture, écriture et comparaison des entiers et décimaux. Fractions : représentation, simplification, encadrement.</p>', '<p>Fraction d’une quantité. Opérations : addition et soustraction de fractions.</p>', '<p>Passage fraction ↔ décimal. Pourcentages simples (50 %, 25 %, 10 %).</p>'],
+    prog6histgeo: ['<h2>Fiche — Histoire : La Préhistoire et les premières civilisations</h2>', '<p>Hominisation : Homo habilis, Homo erectus, Homo sapiens. Outils lithiques.</p>', '<p>Néolithique : sédentarisation, agriculture, élevage, premiers villages. Premières civilisations : Mésopotamie (Sumer, Babylone), Égypte (pharaon, hiéroglyphes, pyramides).</p>', '<p>Écriture : cunéiforme, hiéroglyphes.</p>'],
+    prog6anglais: ['<h2>Fiche — Grammaire : Be, have got et présent simple</h2>', '<p>Auxiliaire be (am/is/are) : identité, état, profession. Have got : possession, description physique.</p>', '<p>Présent simple : habitudes, vérités générales. -s à la 3e personne.</p>', '<p>Questions (yes/no et Wh-) et négations. Adverbes de fréquence (always, sometimes, never).</p>'],
+    prog6svt: ['<h2>Fiche — La Terre — Structure interne et dynamique</h2>', '<p>Structure interne : croûte, manteau, noyau externe (liquide), noyau interne. Séismes : ondes P et S.</p>', '<p>Volcans : magma, lave, éruptions (effusives, explosives). Indices de la dynamique interne : tremblements de terre, chaînes de montagnes.</p>'],
+    prog6phychim: ['<h2>Fiche — États de la matière — changements d’état</h2>', '<p>Physique-chimie 6e : états solide, liquide et gazeux, changements d’état, températures de fusion et d’ébullition de l’eau, palier, conducteurs et isolants, aimant, dégradation des matériaux.</p>'],
+    prog6emc: ['<h2>Fiche — Élire des représentants — intérêt général</h2>', '<p>EMC 6e : représentants élus, vote libre et secret, rôle du délégué de classe, instances du collège, intérêt général et générations futures.</p>']
+  });
+})();
