@@ -56,7 +56,8 @@ Maths financières (intérêts simples/composés, règle de 72, emprunts, TAEG, 
 
 - **Service** : `revi5-secu-backend` (dashboard.render.com → service → Events pour l'état des déploiements)
 - **URL** : https://revi5-secu-backend.onrender.com/ (front + API sur le même domaine, cookies first-party)
-- **Version en cours** : commit [`5b3dde5`](https://github.com/locationscime-stack/revi5-secu-v4x926/commit/5b3dde5dc2be19f63cde7af69d424fd42eff29b0) — « fix : URL de retour Stripe invalides (FRONT_ORIGIN liste) — première origine uniquement » (14/12/2026)
+- **Version en cours** : commit [`7380f99`](https://github.com/locationscime-stack/revi5-secu-v4x926/commit/7380f99fe8284db01ef3e5d7414082686f16df42) — « chore : bump app.js v63 — compte unique » (14/12/2026, 10:19)
+- **Précédents** : `5b3dde5` (fix URL de retour Stripe), `cbd6793` (désactivation CSP front), `5180992` (fix apostrophe prompts)
 - **Historique récent** :
   - `5180992` (14/12, 00:24) : fix apostrophe dans les prompts backend (photos multiples) — déploiement `Live` à 00:24 GMT
   - `ad9fc1a` (14/12, 00:23) : déploiement échoué (syntaxe JS cassée, corrigée par `5180992`)
