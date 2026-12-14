@@ -12,7 +12,10 @@ modules: {
     {id:'triangles', title:'Les triangles', desc:'Somme des angles, types de triangles, inégalité triangulaire', ic:'T', color:'#f59e0b'},
     {id:'unites', title:'Unités et conversions', desc:'Longueurs, masses, capacités, aires, durées', ic:'U', color:'#f59e0b'},
     {id:'angles', title:'Les angles', desc:'Aigus, obtus, complémentaires, supplémentaires, bissectrice', ic:'A', color:'#f59e0b'},
-    {id:'geometrie', title:'Géométrie : droites, angles, triangles', desc:'Notations, constructions, inégalité triangulaire, calculs d’angles', ic:'G', color:'#f59e0b'}
+    {id:'geometrie', title:'Géométrie : droites, angles, triangles', desc:'Notations, constructions, inégalité triangulaire, calculs d’angles', ic:'G', color:'#f59e0b'},
+    {id:'relatifs5', title:'Nombres relatifs et repérage', desc:'Opposés, droite graduée, additions et soustractions, repère du plan', ic:'R', color:'#f59e0b'},
+    {id:'propor5', title:'Proportionnalité et pourcentages', desc:'Quatrième proportionnelle, pourcentages, échelles, moyenne', ic:'P', color:'#f59e0b'},
+    {id:'calcul5', title:'Calcul : priorités, division, fractions', desc:'Enchaînements d’opérations, division euclidienne, multiples, diviseurs, fractions', ic:'C', color:'#f59e0b'}
   ],
   espagnol: [
     {id:'colores', title:'Los colores', desc:'Vocabulaire des couleurs et accord avec le nom', ic:'C', color:'#ef4444'},
@@ -662,3 +665,88 @@ generic: {
   ]}
 }
 };
+
+// ===== Ajout : fiches et leçons du cahier de vacances 5e (académie de Lille) =====
+(function(){
+  var push = function(sec, items){
+    Object.keys(items).forEach(function(id){
+      var arr = window.DATA[sec][id] = window.DATA[sec][id] || [];
+      items[id].forEach(function(x){ arr.push(x); });
+    });
+  };
+  push('fiches', {
+    relatifs5: [
+      '<h2>Fiche — nombres relatifs</h2>',
+      '<p>Un nombre relatif a un <b>signe</b> (+ ou −) et une <b>distance à zéro</b>. −9,4 est négatif ; +2 = 2.</p>',
+      '<p>Deux nombres sont <b>opposés</b> s’ils ont des signes contraires et la même distance à zéro : 3 et −3. Leur somme vaut 0.</p>',
+      '<p><b>Addition</b> : même signe → on ajoute les distances à zéro et on garde le signe ((−5) + (−2) = −7). Signes différents → on soustrait les distances à zéro et on garde le signe du plus grand (−2 + 5 = 3).</p>',
+      '<p><b>Soustraction</b> : soustraire un nombre, c’est ajouter son opposé : 5 − (+13) = −8 ; −3 − (−5) = 2. Simplifications : a + (−b) = a − b ; a − (−b) = a + b.</p>'
+    ],
+    propor5: [
+      '<h2>Fiche — proportionnalité</h2>',
+      '<p>Deux grandeurs sont <b>proportionnelles</b> si on passe de l’une à l’autre en multipliant par un même nombre : le <b>coefficient de proportionnalité</b> (1 kg d’oranges = 4,50 €).</p>',
+      '<p>Calculer une <b>quatrième proportionnelle</b> : coefficient, passage par l’unité (règle de trois) ou additivité. 4 min → 12 L, donc 6 min → 18 L.</p>',
+      '<p><b>Pourcentages</b> : appliquer p % = multiplier par p/100 (18 % de 350 = 63). Soldes : 25 € à −15 % → 25 − 3,75 = 21,25 €.</p>',
+      '<p><b>Échelle</b> = longueur sur le plan ÷ longueur réelle. Au 1/100 : 1 cm sur le plan = 100 cm en réalité.</p>',
+      '<p><b>Moyenne</b> = somme des données ÷ effectif total. Une valeur extrême fait varier la moyenne.</p>'
+    ],
+    calcul5: [
+      '<h2>Fiche — calcul et fractions</h2>',
+      '<p><b>Priorités</b> : 1) parenthèses (les plus emboîtées d’abord) ; 2) multiplications et divisions ; 3) additions et soustractions de gauche à droite. 100 − [4 × (3 + 7)] = 60.</p>',
+      '<p><b>Division euclidienne</b> : dividende = diviseur × quotient + reste, avec reste &lt; diviseur. 458 = 7 × 65 + 3.</p>',
+      '<p><b>Multiples et diviseurs</b> : 42 est multiple de 3 (42 = 3 × 14) ; les diviseurs de 12 : 1, 2, 3, 4, 6, 12. <b>Nombres premiers</b> : 2, 3, 5, 7, 11, 13, 17, 19, 23, 29 (1 n’est pas premier).</p>',
+      '<p><b>Fractions</b> : même dénominateur → on ajoute/soustrait les numérateurs (6/5 + 3/5 = 9/5). Dénominateurs multiples → on réduit au même dénominateur : 2/3 + 7/6 = 11/6 ; 5 − 1/3 = 14/3.</p>'
+    ],
+    triangles: [
+      '<h2>Fiche — somme des angles d’un triangle</h2>',
+      '<p>La somme des mesures des angles d’un triangle est égale à <b>180°</b>. Un triangle n’existe que si la somme vaut exactement 180° (27° + 122° + 32° = 181° → impossible).</p>',
+      '<p><b>Triangle rectangle</b> : les deux angles aigus sont complémentaires (somme 90°). <b>Rectangle isocèle</b> : deux angles de 45°.</p>',
+      '<p><b>Triangle isocèle</b> : deux angles de même mesure (ceux de la base). <b>Équilatéral</b> : trois angles de 60°.</p>',
+      '<p>Trois points alignés forment un <b>angle plat</b> de 180°.</p>'
+    ]
+  });
+  push('lessons', {
+    relatifs5: [
+      '<h2>1. Repérage sur une droite graduée</h2>',
+      '<p>Une droite graduée a une <b>origine</b> (O), une unité de longueur et un <b>sens</b>. Chaque point est repéré par son <b>abscisse</b> : A(−2), B(3), C(−3,5). Deux points d’abscisses opposées sont symétriques par rapport à l’origine.</p>',
+      '<h2>2. Additionner des relatifs</h2>',
+      '<p>Même signe : (−5) + (−2) = −7. Signes différents : −2 + 5 = 3 ; 3 + (−8) = −5 (on soustrait les distances à zéro, signe du plus grand). Somme de plusieurs termes : (−75) + 25 + 50 + (−25) = −25.</p>',
+      '<h2>3. Soustraire des relatifs</h2>',
+      '<p>Soustraire = ajouter l’opposé : (−12) − (−2) = (−12) + 2 = −10 ; 6,5 − 13,5 = −7. Écritures simplifiées : −3 + (−4) = −3 − 4 ; 7 − (−4) = 7 + 4.</p>',
+      '<h2>4. Repère orthogonal du plan</h2>',
+      '<p>Deux droites graduées perpendiculaires de même origine : l’axe horizontal des <b>abscisses</b> et le vertical des <b>ordonnées</b>. Un point est repéré par un couple : A(3; 1) — abscisse 3, ordonnée 1. On note toujours (abscisse; ordonnée).</p>'
+    ],
+    propor5: [
+      '<h2>1. Reconnaître la proportionnalité</h2>',
+      '<p>On compare les quotients : 2 kg → 9 €, 3 kg → 13,50 €, 4 kg → 18 € : 9/2 = 13,5/3 = 18/4 = 4,5 → proportionnel. Âge et taille ne sont pas proportionnels (100/5 = 20 ≠ 130/10 = 13).</p>',
+      '<h2>2. Quatrième proportionnelle</h2>',
+      '<p>Trois méthodes : le coefficient (12 ÷ 4 = 3 L/min) ; le passage à l’unité (règle de trois) ; l’additivité (4 min + 6 min → 12 L + 18 L = 30 L en 10 min).</p>',
+      '<h2>3. Pourcentages</h2>',
+      '<p>Appliquer : 18 % de 350 → 350 × 18/100 = 63. Calculer un pourcentage : 6 joueurs sur 20 → 6/20 = 30/100 = 30 %. Soldes : réduction puis soustraction (25 € à −15 % → 21,25 €).</p>',
+      '<h2>4. Échelles</h2>',
+      '<p>Échelle = distance sur le plan ÷ distance réelle. Au 1/200 000, 65 km réels → 65 000 × 1/200 000 = 0,325 m soit 32,5 cm. Un cheveu de 0,0075 cm dessiné en 3 cm est à l’échelle 400.</p>',
+      '<h2>5. Moyenne</h2>',
+      '<p>Moyenne = somme ÷ effectif. (12 + 13 + 7 + 8 + 9 + 20 + 15 + 10 + 9 + 13) ÷ 10 = 11,6. Avec effectifs : (11×12 + 12×32 + 13×43 + 14×31 + 15×7) ÷ 125. Une valeur extrême (4 200 € de salaire) tire la moyenne vers le haut.</p>'
+    ],
+    calcul5: [
+      '<h2>1. Enchaînement d’opérations</h2>',
+      '<p>Priorités : parenthèses → × et ÷ → + et −, puis de gauche à droite. 12 + 7 − 7 + 3 = 15 ; 4 × 5 ÷ 10 × 2 ÷ 5 = 0,8 ; 100 − [4 × (3 + 7)] = 60. Une fraction cache des parenthèses : (7 × 3 + 4)/(2 + 8) = 2,5.</p>',
+      '<h2>2. Traduire un programme de calcul</h2>',
+      '<p>Choisir un nombre, ajouter 2,5, multiplier par 0,1, soustraire 1 : avec 10 → (10 + 2,5) × 0,1 − 1 = 0,25. Les parenthèses traduisent l’ordre des étapes.</p>',
+      '<h2>3. Division euclidienne, multiples, diviseurs</h2>',
+      '<p>458 = 7 × 65 + 3 (quotient 65, reste 3). a est multiple de b si le reste est 0. Diviseurs de 90 : 1, 2, 3, 5, 6, 9, 10, 15, 18, 30, 45, 90. Diviseurs communs à 90 et 150 : 1, 2, 3, 5, 6, 10, 15, 30 — le plus grand est 30 (PGCD) : 30 sachets de 3 pains et 5 croissants.</p>',
+      '<h2>4. Nombres premiers</h2>',
+      '<p>Un nombre premier a exactement deux diviseurs : 1 et lui-même. Liste jusqu’à 30 : 2, 3, 5, 7, 11, 13, 17, 19, 23, 29. 33 = 3 × 11 n’est pas premier ; le plus petit premier après 33 est 37.</p>',
+      '<h2>5. Addition et soustraction de fractions</h2>',
+      '<p>Même dénominateur : 6/5 + 3/5 = 9/5 ; (−13)/3 − (−10)/3 = −3/3 = −1. Simplifier : (4,5 − 8,5)/6 = −4/6 = −2/3. Dénominateurs multiples : on transforme la fraction au plus petit dénominateur : 2/3 + 7/6 = 4/6 + 7/6 = 11/6 ; 5 − 1/3 = 15/3 − 1/3 = 14/3. Problème : 2/3 + 1/6 = 5/6 mangés, il reste 1/6.</p>'
+    ],
+    triangles: [
+      '<h2>1. Calculer un angle manquant</h2>',
+      '<p>Dans BCD : B = 85° et D = 37° → C = 180 − (85 + 37) = 58°. Méthode : additionner les angles connus, soustraire de 180°.</p>',
+      '<h2>2. Triangles particuliers</h2>',
+      '<p>Rectangle : les deux angles aigus sont complémentaires (somme 90°). Rectangle isocèle : 45° + 45°. Isocèle : les angles de la base (entre les côtés égaux... côtés différents) sont égaux. Équilatéral : 3 × 60°.</p>',
+      '<h2>3. Angles et points alignés</h2>',
+      '<p>Si A, C et B sont alignés, l’angle ACB est plat : 180°. On s’en sert pour calculer des angles dans des figures composées.</p>'
+    ]
+  });
+})();
