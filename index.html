@@ -28,17 +28,8 @@
 <nav class="lvl-drawer" id="lvl-drawer">
   <button class="lvl-toggle" onclick="this.parentNode.classList.toggle('open')" aria-label="Menu"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><circle cx="5" cy="5" r="2.2" fill="#fff"/><circle cx="5" cy="12" r="2.2" fill="#fff"/><circle cx="5" cy="19" r="2.2" fill="#fff"/><path d="M10.5 5h10M10.5 12h10M10.5 19h10" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg></button>
   <div class="lvl-panel">
-    <button data-lvl="cm2" onclick="setLevel('cm2')">CM2</button>
-    <button data-lvl="6" onclick="setLevel('6')">6e</button>
-    <button data-lvl="5" onclick="setLevel('5')">5e</button>
-    <button data-lvl="4" onclick="setLevel('4')">4e</button>
-    <button data-lvl="3" onclick="setLevel('3')">3e</button>
-    <a href="#/lecture" onclick="lvlDrawerClose()">📖 Lecture adaptée</a>
-    <a href="#/mesrevis" onclick="lvlDrawerClose()">📸 Mes Révis</a>
-    <button id="bar-zen" title="Révi Boost" onclick="toggleQuiet()">🧘 Révi Boost</button>
-    <button data-lvl="daron" onclick="setLevel('daron')">Daron</button>
+    <div id="drawer-dyn"></div>
     <a href="#/profil" onclick="lvlDrawerClose()">👤 Profil</a>
-    <a href="#/certificat" onclick="lvlDrawerClose()">🎓 Certificat d’Études</a>
     <button id="saison2-btn" class="s2" onclick="saison2()">Saison 2</button>
     <a href="https://wa.me/33612345678?text=Bonjour%2C%20j%27ai%20besoin%20d%27aide%20avec%20R%C3%A9vi%20!" target="_blank" rel="noopener" onclick="lvlDrawerClose()">💬 Support</a>
   </div>
@@ -50,7 +41,7 @@
   <a href="#/" class="lvl-home" title="Accueil">🏠</a>
 </nav>
 <main id="app" class="container"></main>
-<footer class="footer"><p class="footer-tag">Révi — réviser malin, réviser partout. <span class="s">v88</span></p><a class="footer-link" href="about.html">Qui sommes-nous ?</a><a class="footer-link" href="#/confidentialite">Confidentialité</a></footer>
+<footer class="footer"><p class="footer-tag">Révi — réviser malin, réviser partout. <span class="s">v89</span></p><a class="footer-link" href="about.html">Qui sommes-nous ?</a><a class="footer-link" href="#/confidentialite">Confidentialité</a></footer>
 <script src="js/data.js?v=4"></script>
 <script src="js/data4.js?v=3"></script>
 <script src="js/data_daron.js"></script>
@@ -64,6 +55,6 @@
   <script src="js/lecture.js?v=9"></script>
   <script src="js/vendor/tesseract.min.js"></script>
   <script src="js/data_avent.js"></script>
-  <script src="js/app.js?v=88"></script>
+  <script src="js/app.js?v=89"></script>
 </body>
 </html>
