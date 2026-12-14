@@ -647,7 +647,7 @@ function renderProfiles(){
     h += '</section>';
   }
   if(!connected){
-    h += '<p style="text-align:center; margin:.8rem 0 .3rem"><button class="btn" onclick="startOnboarding()" style="width:100%">Créer un profil</button></p>';
+    h += '<p style="text-align:center; margin:.8rem 0 .3rem"><button class="btn" onclick="startOnboarding()" style="width:100%">Créer un compte (email)</button></p>';
     h += '<p style="text-align:center; margin:.3rem 0 .6rem"><button class="btn" onclick="inviteMode()" style="width:100%">Continuer sans profil (mode invité)</button></p>';
   }
   // Pas de compte de paiement : uniquement l'abonnement et les Révi points (si profil actif)
@@ -665,16 +665,15 @@ function renderProfiles(){
     '<p class="s" id="rw-recap"></p></section>';
   }
   // Compte parent (backend) — le code parental est SAISI par le parent, jamais écrit en dur dans le code
-  h += '<section class="exo" id="acct-box"><h2>👨‍👩‍👧 Compte parent</h2>' +
+  h += '<section class="exo" id="acct-box"><h2>👤 Ton compte</h2>' +
     '<p class="fb info show" id="acct-status"></p>' +
+    '<p class="s">Déjà un compte ? Connecte-toi : ton profil et ta progression reviennent automatiquement.</p>' +
     '<div class="row" style="flex-wrap:wrap;gap:.4rem">' +
     '<input id="acct-email" type="email" placeholder="Email du parent" style="flex:1;min-width:170px">' +
-    '<input id="acct-pass" type="password" placeholder="Mot de passe (8 car. min)" style="flex:1;min-width:170px">' +
-    '<input id="acct-parent" type="password" placeholder="Code parental (inscription + achats)" style="flex:1;min-width:150px">' +
+    '<input id="acct-pass" type="password" placeholder="Mot de passe" style="flex:1;min-width:170px">' +
     '</div>' +
     '<div class="row" style="margin-top:.5rem">' +
     '<button class="btn sec" onclick="acctLogin()">Se connecter</button>' +
-    '<button class="btn sec" onclick="acctRegister()">Créer un compte</button>' +
     '<button class="btn sec" onclick="acctLogout()">Se déconnecter</button>' +
     '</div>' +
     '<p class="s" id="acct-stats"></p></section>';
@@ -762,6 +761,15 @@ window.acctLogin = function(){
       if(o.j.refreshToken) localStorage.setItem('revi5-refresh', o.j.refreshToken);
       window.__acctOK = true;
       st.className = 'fb ok show'; st.innerHTML = '✅ Connecté — ' + (o.j.profiles || []).length + ' profil(s).';
+      var sp = (o.j.profiles || [])[0];
+      var lp = loadProfiles();
+      var deja = false;
+      for(var q=0;q<lp.length;q++){ if(sp && lp[q].name.toLowerCase() === String(sp.name).toLowerCase()) deja = true; }
+      if(sp && sp.name && !deja){
+        var np = { id: String(sp.id || Date.now()), name: String(sp.name), photo: '', code: String(sp.code || genCode()), fav: [], weak: [], lvl: (getLevel() || 'cm2'), created: Date.now() };
+        lp.push(np); saveProfiles(lp);
+        if(!getActiveProfile()) setActive(np.id);
+      }
       renderProfiles();
     })
     .catch(function(e){ st.className = 'fb bad show'; st.innerHTML = '❌ ' + e.message; });
@@ -892,10 +900,10 @@ function obSubjectOptions(sel, lvl){
   return h;
 }
 function renderOnboarding(){
-  var h = '<h1>Créer un profil</h1>' + obDots();
+  var h = '<h1>Créer mon compte</h1>' + obDots();
   if(OB.step === 1){
     h += '<section class="exo"><h2>Bienvenue ! Crée ton profil</h2>' +
-      '<p class="s">Ton profil garde ta progression, tes Révi points et ton temps de jeu, sur cet appareil uniquement.</p>' +
+      '<p class="s">Ton compte garde ta progression, tes Révi points et ton temps de jeu, sauvegardés dans le cloud.</p>' +
       '<div class="prof-line" style="align-items:flex-start"><div id="pf-preview">' +
       '<span class="avatar av-txt" style="width:56px;height:56px;line-height:56px;font-size:24px">?</span></div>' +
       '<div style="flex:1">' +
@@ -923,14 +931,13 @@ function renderOnboarding(){
     h += '<p id="pf-msg" class="fb"></p>' +
       '<div class="row" style="margin-top:.6rem"><button class="btn sec" onclick="obBack()">Retour</button><button class="btn" onclick="obNext()" style="flex:1">Continuer</button></div></section>';
   } else {
-    h += '<section class="exo"><h2>Tu veux progresser dans quoi ?</h2>' +
-      '<p class="s">Choisis les matières où tu veux t’améliorer. Révi te proposera plus d’exercices dessus et suivra tes progrès.</p>';
-    for(var w=0;w<2;w++){
-      h += '<p><label class="s" style="font-weight:700; display:block; margin:.5rem 0 .25rem">À travailler n°' + (w+1) + '</label>' +
-        '<select id="ob-weak' + w + '" style="width:100%">' + obSubjectOptions(OB.weak[w], OB.lvl) + '</select></p>';
-    }
-    h += '<p id="pf-msg" class="fb"></p>' +
-      '<div class="row" style="margin-top:.6rem"><button class="btn sec" onclick="obBack()">Retour</button><button class="btn" onclick="obFinish()" style="flex:1">Créer mon profil</button></div></section>';
+    h += '<section class="exo"><h2>Ton compte parent</h2>' +
+      '<p class="s">Dernière étape : le compte parent. Il sauvegarde la progression dans le cloud et permet les achats (Premium, Révi points). Un email = un enfant.</p>' +
+      '<p><input type="email" id="ob-email" placeholder="Email du parent" style="width:100%"></p>' +
+      '<p><input type="password" id="ob-pass" placeholder="Mot de passe (8 caractères minimum)" style="width:100%"></p>' +
+      '<p><input type="password" id="ob-parent" placeholder="Code parental (R5-6667)" style="width:100%"></p>' +
+      '<p id="pf-msg" class="fb"></p>' +
+      '<div class="row" style="margin-top:.6rem"><button class="btn sec" onclick="obBack()">Retour</button><button class="btn" onclick="obFinish()" style="flex:1">Créer mon compte</button></div></section>';
   }
   app().innerHTML = h;
   if(OB.step === 1) window.newCaptcha();
@@ -967,17 +974,30 @@ window.obNext = function(){
 };
 window.obBack = function(){ if(OB.step > 1) OB.step--; renderOnboarding(); };
 window.obFinish = function(){
-  OB.weak = [$('ob-weak0').value, $('ob-weak1').value];
   var msg = $('pf-msg');
-  var l = loadProfiles();
-  var p = { id: String(Date.now()) + Math.floor(Math.random()*999), name: OB.name, photo: window._pfPhoto || '', code: genCode(), fav: OB.fav, weak: OB.weak, lvl: OB.lvl || 'cm2', created: Date.now() };
-  l.push(p);
-  saveProfiles(l);
-  setActive(p.id);
-  try { localStorage.setItem(LEVEL_KEY, p.lvl); } catch(e){}
-  window._pfPhoto = '';
-  location.hash = '#/profil';
-  route();
+  var email = (($('ob-email')||{}).value || '').trim();
+  var pass = ($('ob-pass')||{}).value || '';
+  var pc = ($('ob-parent')||{}).value || '';
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){ msg.className = 'fb bad show'; msg.innerHTML = 'Email invalide.'; return; }
+  if(pass.length < 8){ msg.className = 'fb bad show'; msg.innerHTML = 'Mot de passe : 8 caractères minimum.'; return; }
+  if(!pc){ msg.className = 'fb bad show'; msg.innerHTML = 'Saisis le code parental.'; return; }
+  msg.className = 'fb info show'; msg.innerHTML = '⏳ Création du compte…';
+  fetch(API_BASE + '/api/auth/register', { method: 'POST', credentials: 'include', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ email: email, password: pass, parentCode: pc, profileName: OB.name }) })
+    .then(function(r){ return r.json().then(function(j){ return { ok: r.ok, j: j }; }); })
+    .then(function(o){
+      if(!o.ok) throw new Error(o.j.error || 'Erreur');
+      if(o.j.refreshToken) localStorage.setItem('revi5-refresh', o.j.refreshToken);
+      window.__acctOK = true;
+      var l = loadProfiles();
+      var p = { id: String(Date.now()) + Math.floor(Math.random()*999), name: OB.name, photo: window._pfPhoto || '', code: genCode(), fav: OB.fav, weak: [], lvl: OB.lvl || 'cm2', created: Date.now() };
+      l.push(p); saveProfiles(l); setActive(p.id);
+      try { localStorage.setItem(LEVEL_KEY, p.lvl); } catch(e){}
+      window._pfPhoto = '';
+      location.hash = '#/profil';
+      route();
+    })
+    .catch(function(e){ msg.className = 'fb bad show'; msg.innerHTML = '❌ ' + e.message; });
 };
 window.deleteProfile = function(id){
   askPin(function(ok, err){
