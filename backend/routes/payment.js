@@ -20,13 +20,11 @@ const FRONT_APP = FRONT.indexOf('github.io') !== -1 ? FRONT + '/revi5-secu-v4x92
 // depuis onrender ramène sur onrender (session conservée), un paiement depuis GitHub
 // Pages ramène sur le bon chemin du site.
 function redirectBase(req) {
-  try {
-    var origin = String(req.headers.origin || '').replace(/\/$/, '');
-    var allowed = String(process.env.FRONT_ORIGIN || '').split(',').map(function (s) { return s.trim(); }).filter(Boolean);
-    if (origin && allowed.indexOf(origin) !== -1) {
-      return origin.indexOf('github.io') !== -1 ? origin + '/revi5-secu-v4x926' : origin;
-    }
-  } catch (e) {}
+  // Retour TOUJOURS sur le domaine du backend (front servi ici, cookies first-party,
+  // session et achats visibles immédiatement après paiement).
+  var host = '';
+  try { host = String(req.get('host') || ''); } catch (e) {}
+  if (host) return 'https://' + host;
   return FRONT_APP;
 }
 
