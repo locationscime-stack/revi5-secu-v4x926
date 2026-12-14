@@ -555,13 +555,18 @@ function renderCreatif(){
 function renderPrivacy(){
   var h = '<h1>Confidentialité</h1>' +
     '<section class="exo"><h2>Ce que Révi collecte</h2>' +
-    '<p><b>Rien.</b> Révi ne possède ni serveur ni base de données : le prénom du profil, l’avatar, les scores, les Révi points et le calendrier de l’Avent sont stockés uniquement dans le stockage local de <b>ton propre appareil</b> (localStorage du navigateur).</p>' +
-    '<p>Aucun cookie, aucun traceur, aucune statistique, aucune donnée envoyée à un tiers.</p></section>' +
+    '<p><b>Sans compte</b> : tout reste dans le stockage local de <b>ton propre appareil</b> (localStorage du navigateur) — profil, avatar, scores, Révi points, réglages. Rien ne quitte l\'appareil.</p>' +
+    '<p><b>Avec un compte</b> : l\'email du parent, le profil enfant (prénom, classe, matières), la progression sauvegardée, tes lectures et révisions créées, et tes achats sont enregistrés sur nos serveurs — uniquement pour la sauvegarde cloud et la gestion des paiements. Un email = un enfant.</p>' +
+    '<p>Aucune publicité, aucun traceur, aucune revente de données.</p></section>' +
     '<section class="exo"><h2>Qui peut voir mes données ?</h2>' +
-    '<p>Seul cet appareil. Désinstaller le navigateur, vider les données de navigation ou utiliser la réinitialisation ci-dessous supprime tout, définitivement.</p>' +
-    '<p>L’hébergement (GitHub Pages) ne reçoit aucune donnée personnelle de l’application ; il journalise uniquement les adresses IP des visites, en qualité d’hébergeur.</p></section>' +
+    '<p>Sans compte : seul cet appareil. Avec compte : toi, depuis n\'importe lequel de tes appareils connectés, et les sous-traitants strictement nécessaires :</p>' +
+    '<p>· <b>Stripe</b> traite les paiements (abonnement Premium, Révi points). Aucun numéro de carte ne transite par nos serveurs.</p>' +
+    '<p>· <b>Mistral AI</b> analyse les photos envoyées depuis Révi Créatif et la Lecture adaptée. Les contenus ne sont pas conservés.</p>' +
+    '<p>· L\'hébergeur (Render) journalise les adresses IP des visites, en qualité d\'hébergeur.</p></section>' +
+    '<section class="exo"><h2>Combien de temps sont-elles conservées ?</h2>' +
+    '<p>Les données de l\'appareil vivent autant que l\'app est installée. Les données du compte sont conservées tant que le compte existe, puis définitivement effacées à sa suppression.</p></section>' +
     '<section class="exo"><h2>Réinitialiser mes données</h2>' +
-    '<p>Efface profils, progression, points et réglages de cet appareil. Action irréversible.</p>' +
+    '<p>Le bouton ci-dessous efface immédiatement profils, progression, points et réglages de <b>cet appareil</b> (y compris la session). Pour effacer les données du compte côté serveur, supprime le compte : la suppression est définitive.</p>' +
     '<p class="fb bad show">⚠️ Attention paiements : effacer tes données ou supprimer ton compte entraîne la perte de tes achats (abonnement Premium en cours, solde de Révi points), <b>sans remboursement</b> et sans transfert vers un autre compte.</p>' +
     '<button class="btn" onclick="wipeData()">Tout effacer</button></section>';
   document.getElementById('app').innerHTML = h;
