@@ -24,6 +24,22 @@ const FRONT = process.env.FRONT_ORIGIN || 'http://localhost:8080';
 
 initSchema();
 
+// ===== Compte de test (ergonomie) =====
+// Recréé à chaque démarrage (base SQLite éphémère sur Render : vidée à chaque déploiement).
+// Connexion : test@revi.app / Test-Revi5 — Premium actif + 2000 Révi points.
+try {
+  const { hashPassword } = require('./auth');
+  const { db } = require('./db');
+  const now = new Date().toISOString();
+  const uid = 'testuser000000000000000000000001';
+  const pid = 'testprofile00000000000000000001';
+  db.run('INSERT OR IGNORE INTO users(id, email, password_hash, created_at) VALUES (?,?,?,?)', [uid, 'test@revi.app', hashPassword('Test-Revi5'), now]);
+  db.run('INSERT OR IGNORE INTO profiles(id, user_id, name, code, created_at) VALUES (?,?,?,?,?)', [pid, uid, 'Test', 'R5-TEST', now]);
+  db.run('INSERT OR IGNORE INTO payments(user_id, stripe_customer_id, status, expires_at) VALUES (?,?,?,?)', [uid, null, 'active', '2030-12-31T00:00:00.000Z']);
+  db.run('INSERT OR IGNORE INTO wallets(user_id, points, updated_at) VALUES (?,?,?)', [uid, 2000, now]);
+  console.log('Compte de test prêt : test@revi.app / Test-Revi5 (Premium + 2000 pts)');
+} catch (e) { console.warn('Seed compte de test : ' + e.message); }
+
 // ===== Sécurité transverse =====
 app.use(helmet({
   // CSP front DÉSACTIVÉE en staging : malgré la configuration (script-src 'unsafe-inline' pour
