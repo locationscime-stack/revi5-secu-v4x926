@@ -920,7 +920,7 @@ function obSubjectOptions(sel, lvl){
   return h;
 }
 function obMascot(){
-  var OBQ = {1:'Alors, comment je t\'appelle ?', 2:'Tu t\'identifies comment ?', 3:'En quelle classe es-tu ?', 4:'C\'est quoi ta moyenne actuelle ?', 5:'Et ta moyenne cible ?', 6:'Tes matières préférées ?', 7:'Quelles matières veux-tu améliorer ?', 8:'Ton compte parent', 9:'Dernière étape !'};
+  var OBQ = {1:'Comment t\'appelles-tu ?', 2:'Tu t\'identifies comment ?', 3:'En quelle classe es-tu ?', 4:'C\'est quoi ta moyenne actuelle ?', 5:'Et ta moyenne cible ?', 6:'Tes matières préférées ?', 7:'Quelles matières veux-tu améliorer ?', 8:'Ton compte parent', 9:'Dernière étape !'};
   return '<div class="ob-mascot"><img src="logo-robot.svg?v=2" alt="Révi"><div class="ob-bubble">' + (OBQ[OB.step] || '') + '</div></div>';
 }
 function renderOnboarding(){
@@ -978,8 +978,9 @@ function renderOnboarding(){
       '<p id="pf-msg" class="fb"></p>' +
       '<button class="btn ob-go" onclick="obFinish()">Créer mon compte</button>';
   } else {
-    h += '<p class="s">290 fiches de cours et d\'exercices du CM2 à la 3e, Révi Créatif illimité et Lecture adaptée sans limites.</p>' +
-      '<p class="s"><b>4,99 €/mois</b> — 7 jours d\'essai gratuit, résiliable à tout moment.</p>' +
+    h += '<div class="ob-sell">290 fiches de cours et d\'exercices du CM2 à la 3e.</div>' +
+      '<div class="ob-sell">Révi Créatif illimité et Lecture adaptée sans limites.</div>' +
+      '<div class="ob-sell" style="color:var(--primary)"><b>4,99 €/mois</b> — 7 jours d\'essai gratuit, résiliable à tout moment.</div>' +
       '<button class="btn ob-go" onclick="buyPremium()">Passer Premium — 4,99 €/mois</button>' +
       '<button class="btn sec" onclick="obDoneFree()">Continuer gratuitement</button>' +
       '<p class="s" style="text-align:center">Gratuit : 3 analyses IA par semaine. Sans engagement.</p>';
