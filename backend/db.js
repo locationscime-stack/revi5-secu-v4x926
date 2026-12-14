@@ -62,6 +62,14 @@ function initSchema() {
       updated_at TEXT NOT NULL,
       PRIMARY KEY (profile_id, mod_id)
     );
+    CREATE TABLE IF NOT EXISTS lectures (
+      profile_id TEXT NOT NULL REFERENCES profiles(id) ON DELETE CASCADE,
+      lect_id TEXT NOT NULL,
+      title TEXT,
+      data TEXT NOT NULL,
+      updated_at TEXT NOT NULL,
+      PRIMARY KEY (profile_id, lect_id)
+    );
     CREATE TABLE IF NOT EXISTS payments (
       user_id TEXT PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
       stripe_customer_id TEXT,
