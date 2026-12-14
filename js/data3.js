@@ -416,3 +416,931 @@ generic: {
     prog3techno: ['<h2>Fiche — Programmation — algorithmes et code</h2>', '<p>Technologie 3e : algorithme et algorigramme, programme par blocs et en Python, variables, conditionnelles, boucles, opérateurs logiques, événements, sous-programmes, tests.</p>']
   });
 })();
+
+/* ===== Ajout : exercices progresschool.fr — 5 QCM + 5 champs à trous par fiche ===== */
+(function(){
+  var D = window.DATA3;
+  D.generic = D.generic || {};
+  var add = function(items){ Object.keys(items).forEach(function(id){ if(!D.generic[id]) D.generic[id] = items[id]; }); };
+  add(
+{
+  "prog3francais": {
+    "lists": [
+      {
+        "type": "choice",
+        "title": "Question de cours",
+        "items": [
+          {
+            "q": "« Le chat est aimé de tous » : phrase au :",
+            "opts": [
+              "passif",
+              "actif",
+              "impératif"
+            ],
+            "a": 0,
+            "e": "Sujet subit l'action."
+          },
+          {
+            "q": "Le complément d'agent est introduit par :",
+            "opts": [
+              "par ou de",
+              "à",
+              "chez"
+            ],
+            "a": 0,
+            "e": "Aimé par/de…"
+          },
+          {
+            "q": "« Il a dit qu'il viendrait » : discours :",
+            "opts": [
+              "indirect",
+              "direct",
+              "indirect libre"
+            ],
+            "a": 0,
+            "e": "Subordonnée complétive."
+          },
+          {
+            "q": "Au discours indirect, « maintenant » devient :",
+            "opts": [
+              "alors",
+              "ici",
+              "demain"
+            ],
+            "a": 0,
+            "e": "Concordance des temps et lieux."
+          },
+          {
+            "q": "La transformation active → passive conserve :",
+            "opts": [
+              "le sens de la phrase",
+              "le sujet",
+              "le COD"
+            ],
+            "a": 0,
+            "e": "Seule la voix change."
+          }
+        ]
+      },
+      {
+        "type": "fill",
+        "title": "À retenir",
+        "items": [
+          {
+            "s": "La voix passive se forme avec {} + participe passé.",
+            "a": [
+              "être",
+              "etre"
+            ],
+            "e": "Est aimé, a été vu…"
+          },
+          {
+            "s": "Le complément d'agent introduit par « par » ou « {} » fait l'action.",
+            "a": [
+              "de"
+            ],
+            "e": "Aimé de tous."
+          },
+          {
+            "s": "Au discours indirect, « aujourd'hui » devient « {} ».",
+            "a": [
+              "ce jour-là",
+              "ce jour la"
+            ],
+            "e": "Concordance."
+          },
+          {
+            "s": "La question « Viens-tu ? » devient : il demande si je {}.",
+            "a": [
+              "viens"
+            ],
+            "e": "Si + indicatif."
+          },
+          {
+            "s": "Le discours {} cite mot à mot entre guillemets.",
+            "a": [
+              "direct"
+            ],
+            "e": "Avec tirets."
+          }
+        ]
+      }
+    ]
+  },
+  "prog3maths": {
+    "lists": [
+      {
+        "type": "choice",
+        "title": "Question de cours",
+        "items": [
+          {
+            "q": "L'homothétie de rapport 2 est un :",
+            "opts": [
+              "agrandissement",
+              "réduction",
+              "déplacement"
+            ],
+            "a": 0,
+            "e": "k > 1 agrandit."
+          },
+          {
+            "q": "L'homothétie de rapport 0,5 est une :",
+            "opts": [
+              "réduction",
+              "symétrie",
+              "rotation"
+            ],
+            "a": 0,
+            "e": "k < 1 réduit."
+          },
+          {
+            "q": "Un agrandissement de rapport 2 multiplie les aires par :",
+            "opts": [
+              "4",
+              "2",
+              "8"
+            ],
+            "a": 0,
+            "e": "Aires par k²."
+          },
+          {
+            "q": "Un agrandissement de rapport 2 multiplie les volumes par :",
+            "opts": [
+              "8",
+              "4",
+              "2"
+            ],
+            "a": 0,
+            "e": "Volumes par k³."
+          },
+          {
+            "q": "La symétrie centrale est :",
+            "opts": [
+              "un demi-tour",
+              "un glissement",
+              "un retournement autour d'un axe"
+            ],
+            "a": 0,
+            "e": "Autour d'un point."
+          }
+        ]
+      },
+      {
+        "type": "fill",
+        "title": "À retenir",
+        "items": [
+          {
+            "s": "L'homothétie de rapport k > 1 est un {} ; k < 1, une réduction.",
+            "a": [
+              "agrandissement"
+            ],
+            "e": "Effet sur les distances."
+          },
+          {
+            "s": "Les longueurs sont multipliées par {} (rapport 3).",
+            "a": [
+              "3"
+            ],
+            "e": "Effet linéaire."
+          },
+          {
+            "s": "Les aires sont multipliées par {} (rapport 3).",
+            "a": [
+              "9"
+            ],
+            "e": "k au carré."
+          },
+          {
+            "s": "Les volumes sont multipliés par {} (rapport 3).",
+            "a": [
+              "27"
+            ],
+            "e": "k au cube."
+          },
+          {
+            "s": "La symétrie centrale est un demi-{} autour d'un point.",
+            "a": [
+              "tour"
+            ],
+            "e": "Rotation de 180°."
+          }
+        ]
+      }
+    ]
+  },
+  "prog3anglais": {
+    "lists": [
+      {
+        "type": "choice",
+        "title": "Question de cours",
+        "items": [
+          {
+            "q": "I have {} my homework yesterday.",
+            "opts": [
+              "done — non, on utilise did",
+              "did",
+              "do"
+            ],
+            "a": 0,
+            "e": "Hier = prétérit : I did my homework."
+          },
+          {
+            "q": "« since » s'emploie avec :",
+            "opts": [
+              "le present perfect",
+              "le prétérit",
+              "le futur"
+            ],
+            "a": 0,
+            "e": "Since 2020 + PP."
+          },
+          {
+            "q": "« ago » s'emploie avec :",
+            "opts": [
+              "le prétérit",
+              "le present perfect",
+              "le présent"
+            ],
+            "a": 0,
+            "e": "Two days ago + prétérit."
+          },
+          {
+            "q": "Le participe passé de « see » :",
+            "opts": [
+              "seen",
+              "saw",
+              "seeing"
+            ],
+            "a": 0,
+            "e": "See-saw-seen."
+          },
+          {
+            "q": "« I have lived here for 3 years » : action :",
+            "opts": [
+              "durant et liée au présent",
+              "révolue et datée",
+              "future"
+            ],
+            "a": 0,
+            "e": "Durée continue."
+          }
+        ]
+      },
+      {
+        "type": "fill",
+        "title": "À retenir",
+        "items": [
+          {
+            "s": "I {} visited London (present perfect).",
+            "a": [
+              "have"
+            ],
+            "e": "Auxiliaire have/has."
+          },
+          {
+            "s": "Yesterday, I {} to the cinema (prétérit).",
+            "a": [
+              "went"
+            ],
+            "e": "Action datée."
+          },
+          {
+            "s": "I have {} seen him (à l'instant).",
+            "a": [
+              "just"
+            ],
+            "e": "Résultat récent."
+          },
+          {
+            "s": "Le participe de go est {}.",
+            "a": [
+              "gone"
+            ],
+            "e": "Go-went-gone."
+          },
+          {
+            "s": "{} year = l'an dernier (prétérit).",
+            "a": [
+              "last"
+            ],
+            "e": "Last year."
+          }
+        ]
+      }
+    ]
+  },
+  "prog3svt": {
+    "lists": [
+      {
+        "type": "choice",
+        "title": "Question de cours",
+        "items": [
+          {
+            "q": "La méiose produit :",
+            "opts": [
+              "des gamètes haploïdes (n)",
+              "des cellules identiques (2n)",
+              "des protéines"
+            ],
+            "a": 0,
+            "e": "23 chromosomes."
+          },
+          {
+            "q": "Le brassage interchromosomique a lieu pendant :",
+            "opts": [
+              "la méiose",
+              "la fécondation",
+              "la mitose"
+            ],
+            "a": 0,
+            "e": "Répartition aléatoire."
+          },
+          {
+            "q": "Génotype et phénotif diffèrent : le phénotype est :",
+            "opts": [
+              "l'expression observable",
+              "les allèles",
+              "le caryotype"
+            ],
+            "a": 0,
+            "e": "Caractères visibles."
+          },
+          {
+            "q": "L'échiquier de Punnett sert à :",
+            "opts": [
+              "prévoir les croisements",
+              "mesurer l'ADN",
+              "observer les cellules"
+            ],
+            "a": 0,
+            "e": "Probabilités génotypiques."
+          },
+          {
+            "q": "Une mutation est :",
+            "opts": [
+              "une modification de l'ADN",
+              "une division cellulaire",
+              "un chromosome en plus"
+            ],
+            "a": 0,
+            "e": "Source de variabilité."
+          }
+        ]
+      },
+      {
+        "type": "fill",
+        "title": "À retenir",
+        "items": [
+          {
+            "s": "La {} donne 4 gamètes à n chromosomes.",
+            "a": [
+              "méiose",
+              "meiose"
+            ],
+            "e": "Division réductionnelle."
+          },
+          {
+            "s": "Les gamètes sont {} (23 chromosomes).",
+            "a": [
+              "haploïdes",
+              "haploides"
+            ],
+            "e": "La fécondation restaure 2n."
+          },
+          {
+            "s": "Le {} est l'ensemble des allèles d'un individu.",
+            "a": [
+              "génotype",
+              "genotype"
+            ],
+            "e": "Information génétique."
+          },
+          {
+            "s": "Le {} est l'ensemble des caractères observables.",
+            "a": [
+              "phénotype",
+              "phenotype"
+            ],
+            "e": "Expression des gènes."
+          },
+          {
+            "s": "Les {} sont des variations aléatoires de l'ADN.",
+            "a": [
+              "mutations"
+            ],
+            "e": "Source de diversité."
+          }
+        ]
+      }
+    ]
+  },
+  "prog3histgeo": {
+    "lists": [
+      {
+        "type": "choice",
+        "title": "Question de cours",
+        "items": [
+          {
+            "q": "La Première Guerre mondiale a eu lieu de :",
+            "opts": [
+              "1914 à 1918",
+              "1939 à 1945",
+              "1870 à 1871"
+            ],
+            "a": 0,
+            "e": "Guerre des tranchées."
+          },
+          {
+            "q": "La Shoah a causé la mort de :",
+            "opts": [
+              "6 millions de Juifs",
+              "600 000 Juifs",
+              "60 millions de Juifs"
+            ],
+            "a": 0,
+            "e": "Génocide par les nazis."
+          },
+          {
+            "q": "Le traité de Versailles est signé en :",
+            "opts": [
+              "1919",
+              "1945",
+              "1918"
+            ],
+            "a": 0,
+            "e": "Après la 1re GM."
+          },
+          {
+            "q": "Le débarquement de Normandie a lieu le :",
+            "opts": [
+              "6 juin 1944",
+              "11 novembre 1918",
+              "8 mai 1945"
+            ],
+            "a": 0,
+            "e": "D-Day."
+          },
+          {
+            "q": "La guerre des tranchées caractérise :",
+            "opts": [
+              "le front de l'Ouest (1re GM)",
+              "la Guerre froide",
+              "la guerre d'Algérie"
+            ],
+            "a": 0,
+            "e": "Front figé."
+          }
+        ]
+      },
+      {
+        "type": "fill",
+        "title": "À retenir",
+        "items": [
+          {
+            "s": "La Première Guerre mondiale : de 1914 à {}.",
+            "a": [
+              "1918"
+            ],
+            "e": "Armistice du 11 novembre."
+          },
+          {
+            "s": "La guerre des {} définit le front de l'Ouest.",
+            "a": [
+              "tranchées",
+              "tranchees"
+            ],
+            "e": "Vie des Poilus."
+          },
+          {
+            "s": "La Shoah : extermination de 6 {} de Juifs.",
+            "a": [
+              "millions"
+            ],
+            "e": "Génocide nazi."
+          },
+          {
+            "s": "Le jour J (D-Day) a lieu le 6 {} 1944.",
+            "a": [
+              "juin"
+            ],
+            "e": "Débarquement de Normandie."
+          },
+          {
+            "s": "Le traité de {} punit l'Allemagne en 1919.",
+            "a": [
+              "Versailles"
+            ],
+            "e": "Après la Grande Guerre."
+          }
+        ]
+      }
+    ]
+  },
+  "prog3phychim": {
+    "lists": [
+      {
+        "type": "choice",
+        "title": "Question de cours",
+        "items": [
+          {
+            "q": "Une pile convertit :",
+            "opts": [
+              "l'énergie chimique en énergie électrique",
+              "l'électricité en chimie",
+              "la lumière en chaleur"
+            ],
+            "a": 0,
+            "e": "Réaction spontanée."
+          },
+          {
+            "q": "L'électrolyse convertit :",
+            "opts": [
+              "l'énergie électrique en énergie chimique",
+              "la chimie en électricité",
+              "rien"
+            ],
+            "a": 0,
+            "e": "Forcée."
+          },
+          {
+            "q": "L'oxydation est :",
+            "opts": [
+              "une perte d'électrons",
+              "un gain d'électrons",
+              "un échange de protons"
+            ],
+            "a": 0,
+            "e": "Oxydation = perte."
+          },
+          {
+            "q": "La réduction est :",
+            "opts": [
+              "un gain d'électrons",
+              "une perte d'électrons",
+              "une dissolution"
+            ],
+            "a": 0,
+            "e": "Réduction = gain."
+          },
+          {
+            "q": "Une batterie rechargeable fonctionne :",
+            "opts": [
+              "en pile et en électrolyse",
+              "en pile seulement",
+              "jamais"
+            ],
+            "a": 0,
+            "e": "Charge = électrolyse."
+          }
+        ]
+      },
+      {
+        "type": "fill",
+        "title": "À retenir",
+        "items": [
+          {
+            "s": "La pile transforme l'énergie {} en énergie électrique.",
+            "a": [
+              "chimique"
+            ],
+            "e": "Réaction spontanée."
+          },
+          {
+            "s": "L'{}, transforme l'énergie électrique en énergie chimique.",
+            "a": [
+              "électrolyse",
+              "electrolyse"
+            ],
+            "e": "Réaction forcée."
+          },
+          {
+            "s": "L'oxydation est une {} d'électrons.",
+            "a": [
+              "perte"
+            ],
+            "e": "Oxydé = celui qui perd."
+          },
+          {
+            "s": "La réduction est un {} d'électrons.",
+            "a": [
+              "gain"
+            ],
+            "e": "Réduit = celui qui gagne."
+          },
+          {
+            "s": "Une {} rechargeable associe pile et électrolyse.",
+            "a": [
+              "batterie"
+            ],
+            "e": "Accumulateur."
+          }
+        ]
+      }
+    ]
+  },
+  "prog3emc": {
+    "lists": [
+      {
+        "type": "choice",
+        "title": "Question de cours",
+        "items": [
+          {
+            "q": "La Constitution de la Ve République date de :",
+            "opts": [
+              "1958",
+              "1789",
+              "1946"
+            ],
+            "a": 0,
+            "e": "Encore en vigueur."
+          },
+          {
+            "q": "La séparation des pouvoirs sépare :",
+            "opts": [
+              "exécutif, législatif, judiciaire",
+              "État et Église",
+              "nord et sud"
+            ],
+            "a": 0,
+            "e": "Montesquieu."
+          },
+          {
+            "q": "Le Conseil constitutionnel vérifie :",
+            "opts": [
+              "la conformité des lois à la Constitution",
+              "les comptes publics",
+              "les élections à l'étranger"
+            ],
+            "a": 0,
+            "e": "QPC depuis 2008."
+          },
+          {
+            "q": "La QPC permet :",
+            "opts": [
+              "à un justiciable de contester une loi",
+              "de changer de juge",
+              "d'élire le président"
+            ],
+            "a": 0,
+            "e": "Question prioritaire de constitutionnalité."
+          },
+          {
+            "q": "Le Parlement est composé de :",
+            "opts": [
+              "l'Assemblée nationale et du Sénat",
+              "du seul président",
+              "du Conseil constitutionnel"
+            ],
+            "a": 0,
+            "e": "Deux chambres."
+          }
+        ]
+      },
+      {
+        "type": "fill",
+        "title": "À retenir",
+        "items": [
+          {
+            "s": "La Ve République est fondée en {}.",
+            "a": [
+              "1958"
+            ],
+            "e": "Constitution actuelle."
+          },
+          {
+            "s": "La séparation des {} évite l'abus de pouvoir.",
+            "a": [
+              "pouvoirs"
+            ],
+            "e": "Trois fonctions distinctes."
+          },
+          {
+            "s": "Le président de la République est élu pour {} ans (mandat actuel).",
+            "a": [
+              "5"
+            ],
+            "e": "Suffrage universel direct."
+          },
+          {
+            "s": "Le pouvoir {} fait la loi (Parlement).",
+            "a": [
+              "législatif"
+            ],
+            "e": "Débats et votes."
+          },
+          {
+            "s": "Le pouvoir {} applique la loi (gouvernement).",
+            "a": [
+              "exécutif"
+            ],
+            "e": "Président et Premier ministre."
+          }
+        ]
+      }
+    ]
+  },
+  "prog3espagnol": {
+    "lists": [
+      {
+        "type": "choice",
+        "title": "Question de cours",
+        "items": [
+          {
+            "q": "« ir » au pretérito indefinido (yo) :",
+            "opts": [
+              "fui",
+              "voy",
+              "iba"
+            ],
+            "a": 0,
+            "e": "Irrégulier."
+          },
+          {
+            "q": "« tener » au indefinido (yo) :",
+            "opts": [
+              "tuve",
+              "tení",
+              "tengo"
+            ],
+            "a": 0,
+            "e": "Irrégulier radical tuv-."
+          },
+          {
+            "q": "Le indefinido exprime :",
+            "opts": [
+              "une action terminée et datée",
+              "une habitude",
+              "une action en cours"
+            ],
+            "a": 0,
+            "e": "Ayer fui."
+          },
+          {
+            "q": "« hacer » (yo) indefinido :",
+            "opts": [
+              "hice",
+              "hací",
+              "hago"
+            ],
+            "a": 0,
+            "e": "Radical hic-."
+          },
+          {
+            "q": "« fui, fuiste, fue » : verbe :",
+            "opts": [
+              "ir (et ser)",
+              "hacer",
+              "ver"
+            ],
+            "a": 0,
+            "e": "Deux verbes partagent cette forme."
+          }
+        ]
+      },
+      {
+        "type": "fill",
+        "title": "À retenir",
+        "items": [
+          {
+            "s": "Ayer {} al cine (indefinido de ir).",
+            "a": [
+              "fui"
+            ],
+            "e": "Action datée."
+          },
+          {
+            "s": "Yo {} mucho frío anoche (indefinido de tener).",
+            "a": [
+              "tuve"
+            ],
+            "e": "Radical tuv-."
+          },
+          {
+            "s": "Él {} la lección (indefinido de hacer).",
+            "a": [
+              "hizo"
+            ],
+            "e": "Radical hic- à la 3e personne."
+          },
+          {
+            "s": "Le pretérito {} sert pour les actions révolues.",
+            "a": [
+              "indefinido"
+            ],
+            "e": "Passé simple."
+          },
+          {
+            "s": "Anoche = {} nuit.",
+            "a": [
+              "cette"
+            ],
+            "e": "Hier soir."
+          }
+        ]
+      }
+    ]
+  },
+  "prog3techno": {
+    "lists": [
+      {
+        "type": "choice",
+        "title": "Question de cours",
+        "items": [
+          {
+            "q": "Un algorithme est :",
+            "opts": [
+              "une suite d'instructions",
+              "un câble",
+              "un site web"
+            ],
+            "a": 0,
+            "e": "Étape par étape."
+          },
+          {
+            "q": "En Python, une variable peut contenir :",
+            "opts": [
+              "une valeur (nombre, texte…)",
+              "un ordinateur",
+              "une image seulement"
+            ],
+            "a": 0,
+            "e": "Stockage nommé."
+          },
+          {
+            "q": "« if…else » est :",
+            "opts": [
+              "une instruction conditionnelle",
+              "une boucle",
+              "une variable"
+            ],
+            "a": 0,
+            "e": "Condition."
+          },
+          {
+            "q": "« for » et « while » sont :",
+            "opts": [
+              "des boucles",
+              "des conditions",
+              "des variables"
+            ],
+            "a": 0,
+            "e": "Répétition."
+          },
+          {
+            "q": "Le Python s'écrit :",
+            "opts": [
+              "en langage interprété",
+              "en binaire",
+              "avec des blocs seulement"
+            ],
+            "a": 0,
+            "e": "Langage textuel interprété."
+          }
+        ]
+      },
+      {
+        "type": "fill",
+        "title": "À retenir",
+        "items": [
+          {
+            "s": "Un {} est une suite finie d'instructions pour résoudre un problème.",
+            "a": [
+              "algorithme"
+            ],
+            "e": "Base de la programmation."
+          },
+          {
+            "s": "En Python, {} = 5 stocke la valeur 5.",
+            "a": [
+              "x"
+            ],
+            "e": "Affectation."
+          },
+          {
+            "s": "La boucle {} répète un nombre fixé de fois.",
+            "a": [
+              "for"
+            ],
+            "e": "Itération définie."
+          },
+          {
+            "s": "La boucle {} répète tant qu'une condition est vraie.",
+            "a": [
+              "while"
+            ],
+            "e": "Tant que."
+          },
+          {
+            "s": "Si…sinon se code avec {} … else.",
+            "a": [
+              "if"
+            ],
+            "e": "Conditionnelle."
+          }
+        ]
+      }
+    ]
+  }
+}
+  );
+})();
