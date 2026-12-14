@@ -371,7 +371,8 @@ window.receiveReward = function(){
   var p = getActiveProfile();
   var lvl = (p && p.lvl) || getLevel();
   var lvlTxt = {cm2:'CM2','6':'6e','5':'5e','4':'4e','3':'3e'}[lvl] || lvl;
-  alert('🎁 Ta récompense : ' + v0.toFixed(2) + ' € de crédit ' + getRewardEnseigne() + ' (achetés) pour le niveau ' + lvlTxt + '.');
+  var ptsX = window.boughtPoints(lvl);
+  alert('🎁 Ta récompense : ' + ptsX + ' Révi points → ' + (ptsX / 100).toFixed(2) + ' € de crédit ' + getRewardEnseigne() + ' (achetés) pour le niveau ' + lvlTxt + '.');
 };
 function renderCertificate(){
   var p = getActiveProfile();
@@ -840,7 +841,7 @@ window.buyPremium = function(){
         localStorage.removeItem('revi5-pending');
         setTimeout(function(){ alert('🎉 ' + pend.points + ' Révi points crédités !'); }, 300);
       } else {
-        setTimeout(function(){ alert('🎉 Merci ! Ton essai Premium de 7 jours démarre.'); }, 300);
+        setTimeout(function(){ alert('🎉 Merci pour ton abonnement Premium ! Ton essai de 7 jours démarre.'); }, 300);
       }
     } catch(e){}
     history.replaceState(null, '', location.pathname + location.hash);
@@ -1012,9 +1013,9 @@ window.obFinish = function(){
       if(o.j.refreshToken) localStorage.setItem('revi5-refresh', o.j.refreshToken);
       window.__acctOK = true;
       var sp = (o.j.profiles || [])[0];
-      var pid = (sp && sp.id) ? String(sp.id) : String(Date.now()) + Math.floor(Math.random()*999);
+      var pid = o.j.profileId ? String(o.j.profileId) : ((sp && sp.id) ? String(sp.id) : String(Date.now()) + Math.floor(Math.random()*999));
       var l = loadProfiles();
-      var p = { id: pid, name: OB.name, photo: window._pfPhoto || '', code: (sp && sp.code) ? String(sp.code) : genCode(), fav: OB.fav, weak: OB.weak, lvl: OB.lvl || 'cm2', created: Date.now() };
+      var p = { id: pid, name: OB.name, photo: window._pfPhoto || '', code: (o.j.profileCode) ? String(o.j.profileCode) : ((sp && sp.code) ? String(sp.code) : genCode()), fav: OB.fav, weak: OB.weak, lvl: OB.lvl || 'cm2', created: Date.now() };
       l.push(p); saveProfiles(l); setActive(p.id);
       try { localStorage.setItem(LEVEL_KEY, p.lvl); } catch(e){}
       window._pfPhoto = '';
