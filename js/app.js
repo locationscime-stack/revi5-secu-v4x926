@@ -628,6 +628,7 @@ function renderProfiles(){
       '<div class="prof-line">' + avatarHtml(act, 56) +
       '<div><b>' + esc(act.name) + '</b><br><span class="s">Code attribué : <b>' + esc(act.code) + '</b></span><br>' +
       '<span class="s">Classe : <b>' + ({cm2:'CM2','6':'6e','5':'5e','4':'4e','3':'3e',daron:'Daron'}[(act.lvl||getLevel())]||(act.lvl||getLevel())) + '</b></span><br>' +
+      (act.moy ? '<span class="s">Moyenne : <b>' + act.moy + '/20</b> → cible <b>' + (act.goal || act.moy) + '/20</b></span><br>' : '') +
       '<span class="s">' + g.pts + ' / ' + g.total + ' points</span><br><span class="s">' + (function(){ var L = levelInfo(g.pts); return L.rank.e + ' Niveau ' + L.level + ' — ' + L.rank.t; })() + '</span>' +
       (act.fav && act.fav.length ? '<br><span class="s">Matières préférées : ' + obSubjNames(act.fav) + '</span>' : '') +
       (act.weak && act.weak.length ? '<br><span class="s">À travailler : ' + obSubjNames(act.weak) + '</span>' : '') +
@@ -881,7 +882,7 @@ function resizeImage(file, cb){
 /* ---------- onboarding création de profil ---------- */
 var OB = { step: 1, name: '', fav: ['', '', ''], weak: ['', ''], lvl: 'cm2' };
 window.startOnboarding = function(){
-  OB = { step: 1, name: '', gender: '', fav: ['', '', ''], weak: ['', ''], lvl: OB.lvl || getLevel() || 'cm2' };
+  OB = { step: 1, name: '', gender: '', moy: 12, goal: 0, fav: ['', '', ''], weak: ['', ''], lvl: OB.lvl || getLevel() || 'cm2' };
   window._pfPhoto = '';
   renderOnboarding();
 };
@@ -898,7 +899,7 @@ function obSubjNames(ids){
 }
 function obDots(){
   var h = '<div class="row" style="justify-content:center; margin:.4rem 0">';
-  for(var i=1;i<=4;i++) h += '<span style="width:28px;height:6px;border-radius:3px;background:' + (i <= OB.step ? 'var(--primary)' : '#e2e8f0') + '"></span>';
+  for(var i=1;i<=9;i++) h += '<span style="width:28px;height:6px;border-radius:3px;background:' + (i <= OB.step ? 'var(--primary)' : '#e2e8f0') + '"></span>';
   return h + '</div>';
 }
 function obFullSubjectOptions(sel){
@@ -944,35 +945,62 @@ function renderOnboarding(){
     h += '<p id="pf-msg" class="fb"></p>' +
       '<div class="row" style="margin-top:.6rem"><button class="btn sec" onclick="obBack()">Retour</button><button class="btn" onclick="obNext()" style="flex:1">Continuer</button></div></section>';
   } else if(OB.step === 3){
-    h += '<section class="exo"><h2>Ta classe et tes matières préférées</h2>' +
-      '<p><label class="s" style="font-weight:700; display:block; margin:.5rem 0 .25rem">Ta classe</label>' +
-      '<select id="ob-lvl" style="width:100%" onchange="OB.lvl=this.value; renderOnboarding()">' +
-      '<option value="cm2"' + (OB.lvl==='cm2'?' selected':'') + '>CM2</option>' +
-      '<option value="6"' + (OB.lvl==='6'?' selected':'') + '>6e</option>' +
-      '<option value="5"' + (OB.lvl==='5'?' selected':'') + '>5e</option>' +
-      '<option value="4"' + (OB.lvl==='4'?' selected':'') + '>4e</option>' +
-      '<option value="3"' + (OB.lvl==='3'?' selected':'') + '>3e</option></select></p>' +
-      '<p class="s">Choisis tes matières préférées. On les mettra en avant sur ton écran d’accueil.</p>';
+    var LV = [['cm2','CM2'],['6','6e'],['5','5e'],['4','4e'],['3','3e']];
+    h += '<section class="exo"><h2>En quelle classe es-tu ?</h2>';
+    for(var li=0; li<LV.length; li++){
+      h += '<p style="margin:.3rem 0"><button class="btn' + (OB.lvl === LV[li][0] ? '' : ' sec') + '" style="width:100%;padding:.7rem' + (OB.lvl === LV[li][0] ? ';outline:3px solid var(--primary)' : '') + '" onclick="obLvl(\'' + LV[li][0] + '\')">' + LV[li][1] + '</button></p>';
+    }
+    h += '<p id="pf-msg" class="fb"></p><p style="text-align:center;margin-top:.6rem"><button class="btn sec" onclick="obBack()">Retour</button></p></section>';
+  } else if(OB.step === 4){
+    h += '<section class="exo"><h2>Ta moyenne actuelle</h2>' +
+      '<p class="s">Ta moyenne générale approximative. Elle sert à mesurer ta progression.</p>' +
+      '<p><select id="ob-moy" style="width:100%">' + obMoyOptions(OB.moy || 12) + '</select></p>' +
+      '<p id="pf-msg" class="fb"></p>' +
+      '<div class="row" style="margin-top:.6rem"><button class="btn sec" onclick="obBack()">Retour</button><button class="btn" onclick="obNext()" style="flex:1">Continuer</button></div></section>';
+  } else if(OB.step === 5){
+    h += '<section class="exo"><h2>Ta moyenne cible</h2>' +
+      '<p class="s">Le niveau que tu vises cette année.</p>' +
+      '<p><select id="ob-goal" style="width:100%" onchange="obGoalUpd()">' + obMoyOptions(OB.goal || ((OB.moy || 12) + 2), OB.moy || 12) + '</select></p>' +
+      '<div id="ob-goal-recap" class="fb info show" style="margin:.6rem 0"></div>' +
+      '<p id="pf-msg" class="fb"></p>' +
+      '<div class="row" style="margin-top:.6rem"><button class="btn sec" onclick="obBack()">Retour</button><button class="btn" onclick="obNext()" style="flex:1">Continuer</button></div></section>';
+  } else if(OB.step === 6){
+    h += '<section class="exo"><h2>Tes matières préférées</h2>' +
+      '<p class="s">On les mettra en avant sur ton écran d\'accueil.</p>';
     for(var i=0;i<2;i++){
       h += '<p><label class="s" style="font-weight:700; display:block; margin:.5rem 0 .25rem">Matière préférée n°' + (i+1) + '</label>' +
         '<select id="ob-fav' + i + '" style="width:100%">' + obFullSubjectOptions(OB.fav[i]) + '</select></p>';
     }
     h += '<p id="pf-msg" class="fb"></p>' +
       '<div class="row" style="margin-top:.6rem"><button class="btn sec" onclick="obBack()">Retour</button><button class="btn" onclick="obNext()" style="flex:1">Continuer</button></div></section>';
-  } else {
+  } else if(OB.step === 7){
+    h += '<section class="exo"><h2>Tes matières à améliorer</h2>' +
+      '<p class="s">Ton plan d\'attaque : quizz du jour chaque jour + 1 module par semaine dans ces matières.</p>' +
+      '<p><select id="ob-weak0" style="width:100%" onchange="obPlanUpd()">' + obFullSubjectOptions(OB.weak[0]) + '</select></p>' +
+      '<p><select id="ob-weak1" style="width:100%" onchange="obPlanUpd()">' + obFullSubjectOptions(OB.weak[1]) + '</select></p>' +
+      '<div id="ob-plan" class="fb info show" style="margin:.6rem 0"></div>' +
+      '<p id="pf-msg" class="fb"></p>' +
+      '<div class="row" style="margin-top:.6rem"><button class="btn sec" onclick="obBack()">Retour</button><button class="btn" onclick="obNext()" style="flex:1">Continuer</button></div></section>';
+  } else if(OB.step === 8){
     h += '<section class="exo"><h2>Ton compte parent</h2>' +
-      '<p class="s">Dernière étape : le compte parent. Il sauvegarde la progression dans le cloud et permet les achats (Premium, Révi points). Un email = un enfant.</p>' +
-      '<p class="s" style="font-weight:700; margin:.5rem 0 .25rem">Matières à améliorer</p>' +
-      '<p><select id="ob-weak0" style="width:100%">' + obFullSubjectOptions(OB.weak[0]) + '</select></p>' +
-      '<p><select id="ob-weak1" style="width:100%">' + obFullSubjectOptions(OB.weak[1]) + '</select></p>' +
+      '<p class="s">Il sauvegarde la progression dans le cloud et permet les achats (Premium, Révi points). Un email = un enfant.</p>' +
       '<p><input type="email" id="ob-email" placeholder="Email du parent" style="width:100%"></p>' +
       '<p><input type="password" id="ob-pass" placeholder="Mot de passe (8 caractères minimum)" style="width:100%"></p>' +
       '<p><input type="password" id="ob-parent" placeholder="Code parental (R5-6667)" style="width:100%"></p>' +
       '<p id="pf-msg" class="fb"></p>' +
       '<div class="row" style="margin-top:.6rem"><button class="btn sec" onclick="obBack()">Retour</button><button class="btn" onclick="obFinish()" style="flex:1">Créer mon compte</button></div></section>';
+  } else {
+    h += '<section class="exo"><h2>⭐ Révi Premium</h2>' +
+      '<p class="s">290 fiches de cours et d\'exercices du CM2 à la 3e, Révi Créatif illimité et Lecture adaptée sans limites.</p>' +
+      '<p class="s"><b>4,99 €/mois</b> — 7 jours d\'essai gratuit, résiliable à tout moment.</p>' +
+      '<div class="row"><button class="btn" onclick="buyPremium()" style="width:100%">Passer Premium — 4,99 €/mois (7 jours d\'essai)</button></div>' +
+      '<p style="text-align:center; margin:.6rem 0"><button class="btn sec" onclick="obDoneFree()" style="width:100%">Continuer gratuitement (3 analyses IA/semaine)</button></p>' +
+      '<p class="s" style="text-align:center">Sans engagement : le Premium s\'active aussi plus tard depuis la page Profil.</p></section>';
   }
   app().innerHTML = h;
   if(OB.step === 1) window.newCaptcha();
+  if(OB.step === 5) window.obGoalUpd();
+  if(OB.step === 7) window.obPlanUpd();
 }
 window.obNext = function(){
   var msg = $('pf-msg');
@@ -994,21 +1022,46 @@ window.obNext = function(){
       }
     }
     OB.name = name;
-  } else if(OB.step === 3){
-    if($('ob-lvl')) OB.lvl = $('ob-lvl').value || OB.lvl;
+  } else if(OB.step === 4){
+    OB.moy = parseInt(($('ob-moy')||{}).value || '12', 10);
+  } else if(OB.step === 5){
+    OB.goal = parseInt(($('ob-goal')||{}).value || '0', 10);
+    if(OB.goal < (OB.moy || 12)){ msg.className = 'fb bad show'; msg.innerHTML = 'Ta cible doit être au moins égale à ta moyenne actuelle.'; return; }
+  } else if(OB.step === 6){
     OB.fav = [$('ob-fav0').value, $('ob-fav1').value];
     var uniq = {}, n = 0;
     for(var f=0;f<2;f++){ if(OB.fav[f] && !uniq[OB.fav[f]]){ uniq[OB.fav[f]] = 1; n++; } }
     if(n === 0){ msg.className = 'fb bad show'; msg.innerHTML = 'Choisis au moins une matière préférée.'; return; }
+  } else if(OB.step === 7){
+    OB.weak = [(($('ob-weak0')||{}).value || ''), (($('ob-weak1')||{}).value || '')];
+    if(!OB.weak[0] && !OB.weak[1]){ msg.className = 'fb bad show'; msg.innerHTML = 'Choisis au moins une matière à améliorer.'; return; }
   }
   OB.step++;
   renderOnboarding();
 };
 window.obBack = function(){ if(OB.step > 1) OB.step--; renderOnboarding(); };
 window.obGender = function(g){ OB.gender = g; renderOnboarding(); };
+window.obLvl = function(l){ OB.lvl = l; OB.step = 4; renderOnboarding(); };
+window.obDoneFree = function(){ location.hash = '#/'; route(); };
+function obMoyOptions(sel, min){
+  var h = '';
+  for(var v=(min || 5); v<=20; v++) h += '<option value="' + v + '"' + (v === sel ? ' selected' : '') + '>' + v + ' / 20</option>';
+  return h;
+}
+window.obGoalUpd = function(){
+  var moy = OB.moy || 12, goal = parseInt(($('ob-goal')||{}).value || moy, 10);
+  var gap = goal - moy, el = $('ob-goal-recap'); if(!el) return;
+  var dur = gap <= 0 ? 'l\'objectif est de tenir ce niveau' : (gap <= 1 ? 'comptons 6 à 8 semaines' : (gap <= 2 ? 'comptons un trimestre' : (gap <= 4 ? 'comptons un semestre' : 'comptons l\'année scolaire')));
+  el.innerHTML = '📈 De <b>' + moy + '</b> à <b>' + goal + '</b> : +' + gap + ' point' + (gap > 1 ? 's' : '') + '. Pour y arriver, ' + dur + ' avec le quizz du jour (5 min chaque jour) et 1 module par semaine dans tes matières à améliorer.';
+};
+window.obPlanUpd = function(){
+  var el = $('ob-plan'); if(!el) return;
+  var w = [(($('ob-weak0')||{}).value || ''), (($('ob-weak1')||{}).value || '')].filter(function(x){ return x; });
+  var moy = OB.moy || 12, goal = OB.goal || (moy + 2);
+  el.innerHTML = '🎯 De <b>' + moy + '</b> à <b>' + goal + '/20</b> : quizz du jour chaque jour + 1 module par semaine en <b>' + (w.length ? obSubjNames(w) : 'tes matières à améliorer') + '</b>.';
+};
 window.obFinish = function(){
   var msg = $('pf-msg');
-  OB.weak = [(($('ob-weak0')||{}).value || ''), (($('ob-weak1')||{}).value || '')];
   var email = (($('ob-email')||{}).value || '').trim();
   var pass = ($('ob-pass')||{}).value || '';
   var pc = ($('ob-parent')||{}).value || '';
@@ -1026,12 +1079,12 @@ window.obFinish = function(){
       var sp = (o.j.profiles || [])[0];
       var pid = o.j.profileId ? String(o.j.profileId) : ((sp && sp.id) ? String(sp.id) : String(Date.now()) + Math.floor(Math.random()*999));
       var l = loadProfiles();
-      var p = { id: pid, name: OB.name, photo: window._pfPhoto || '', code: (o.j.profileCode) ? String(o.j.profileCode) : ((sp && sp.code) ? String(sp.code) : genCode()), fav: OB.fav, weak: OB.weak, gender: OB.gender || '', lvl: OB.lvl || 'cm2', created: Date.now() };
+      var p = { id: pid, name: OB.name, photo: window._pfPhoto || '', code: (o.j.profileCode) ? String(o.j.profileCode) : ((sp && sp.code) ? String(sp.code) : genCode()), fav: OB.fav, weak: OB.weak, gender: OB.gender || '', moy: OB.moy || 0, goal: OB.goal || 0, lvl: OB.lvl || 'cm2', created: Date.now() };
       l.push(p); saveProfiles(l); setActive(p.id);
       try { localStorage.setItem(LEVEL_KEY, p.lvl); } catch(e){}
       window._pfPhoto = '';
-      location.hash = '#/profil';
-      route();
+      OB.step = 9;
+      renderOnboarding();
     })
     .catch(function(e){ msg.className = 'fb bad show'; msg.innerHTML = '❌ ' + e.message; });
 };
