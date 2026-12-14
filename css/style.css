@@ -287,3 +287,10 @@ body.quiet .adv-cell{background:#fff !important;color:#000 !important;border:1.5
 .ob-cell.on{outline:3px solid var(--primary);border-color:var(--primary)}
 .auth-apple{background:#000;color:#fff}
 .auth-google{background:#fff;color:#1f2937;border:1.5px solid #d1d5db}
+.ob-grid{gap:.9rem}
+.ob-cell{padding:1rem .6rem}
+section.auth-box{display:flex;flex-direction:column;gap:.7rem}
+section.auth-box .btn{width:100%}
+section.menu-today .ob-grid{grid-template-columns:1fr;gap:.7rem}
+section.menu-today .ob-cell{flex-direction:row;justify-content:flex-start;gap:1rem;padding:1rem 1.2rem;font-size:1rem}
+section.menu-today .ob-ic{font-size:1.7rem}
