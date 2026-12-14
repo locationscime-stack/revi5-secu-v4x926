@@ -294,3 +294,6 @@ section.auth-box .btn{width:100%}
 section.menu-today .ob-grid{grid-template-columns:1fr;gap:.7rem}
 section.menu-today .ob-cell{flex-direction:row;justify-content:flex-start;gap:1rem;padding:1rem 1.2rem;font-size:1rem}
 section.menu-today .ob-ic{font-size:1.7rem}
+.login-screen{background:#000 !important;background-image:none !important}
+.login-screen h1{color:#fff}
+.login-screen .footer-tag,.login-screen .footer-link{color:#fff}
