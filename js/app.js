@@ -623,7 +623,7 @@ function renderProfiles(){
   var connected = !!act; // sections paiement visibles seulement si un profil est actif
   if(!act && !list.length){
     app().innerHTML = '<h1>Bienvenue sur Révi</h1>' +
-      '<section class="exo">' +
+      '<section class="exo auth-box">' +
       '<p class="s" style="text-align:center">Ta progression, tes Révi points et tes lectures, sauvegardés dans le cloud.</p>' +
       '<button class="btn auth-apple" onclick="obAuthMsg()">🍎 Continuer avec Apple</button>' +
       '<button class="btn auth-google" onclick="obAuthMsg()">🌐 Continuer avec Google</button>' +
@@ -1339,7 +1339,7 @@ function home(){
     '<p>Ta nouvelle appli de révisions !!<br>Choisis ta classe ici <svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" aria-hidden=\"true\" style=\"vertical-align:middle\"><circle cx=\"5\" cy=\"5\" r=\"2.2\" fill=\"#fff\"/><circle cx=\"5\" cy=\"12\" r=\"2.2\" fill=\"#fff\"/><circle cx=\"5\" cy=\"19\" r=\"2.2\" fill=\"#fff\"/><path d=\"M10.5 5h10M10.5 12h10M10.5 19h10\" stroke=\"#fff\" stroke-width=\"2.2\" stroke-linecap=\"round\"/></svg><br>1 bonne réponse = 1 min de temps de jeu gagné.</p></section>';
   var _am = getActiveProfile();
   if(_am){
-    h += '<section class="exo"><h2>On fait quoi aujourd\'hui, ' + esc(_am.name) + ' ?</h2>' +
+    h += '<section class="exo menu-today"><h2>On fait quoi aujourd\'hui, ' + esc(_am.name) + ' ?</h2>' +
       '<div class="ob-grid">' +
       '<a class="ob-cell" href="#/monquizz"><span class="ob-ic">🎮</span><span>Faire un quizz</span></a>' +
       '<a class="ob-cell" href="#/mesrevis"><span class="ob-ic">📸</span><span>Mes Révis</span></a>' +
