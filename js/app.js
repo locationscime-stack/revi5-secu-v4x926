@@ -41,16 +41,6 @@ else if(_lvl0 === '6' && window.DATA6){ window.DATA5 = window.DATA; window.DATA 
 else if(_lvl0 === '3' && window.DATA3){ window.DATA5 = window.DATA; window.DATA = window.DATA3; }
 else if(_lvl0 === 'daron' && window.DATAD){ window.DATA5 = window.DATA; window.DATA = window.DATAD; }
 else if(_lvl0 === 'cm2' && window.DATACM2){ window.DATA5 = window.DATA; window.DATA = window.DATACM2; }
-// mode invité : une seule matière et un seul module (avec exercices) par niveau
-window.applyGuestLimits = function(){
-  if(getActiveId() !== 'invite' || !window.DATA) return;
-  var D = window.DATA;
-  if(D.__guestTrimmed) return;
-  var subs = (D.subjects || []).filter(function(s){ return s.ready; });
-  if(subs.length){ D.subjects = [subs[0]]; var m = D.modules[subs[0].id] || []; if(m.length) D.modules[subs[0].id] = [m[0]]; }
-  D.__guestTrimmed = true;
-};
-window.applyGuestLimits();
 /* ---- Fond d'ecran aleatoire : change a chaque chargement de page / changement de niveau ---- */
 window.setBg = function(){
   var pool = window.BG_ALL ? window.BG_ALL() : [];
@@ -174,7 +164,6 @@ function refreshChip(){
   if(!chip) return;
   var p = getActiveProfile();
   if(p){ chip.innerHTML = avatarHtml(p, 26) + '<span>' + esc(p.name) + '</span>'; }
-  else if(getActiveId() === 'invite'){ chip.innerHTML = '<span class="avatar av-txt" style="width:26px;height:26px;line-height:26px;font-size:12px">G</span><span>Invité</span>'; }
   else { chip.innerHTML = '<span class="avatar av-txt" style="width:26px;height:26px;line-height:26px;font-size:16px">+</span><span>Profil</span>'; }
 }
 /* ---------- points (par profil) ---------- */
@@ -632,6 +621,7 @@ function renderProfiles(){
   var act = getActiveProfile();
   var list = loadProfiles();
   var connected = !!act; // sections paiement visibles seulement si un profil est actif
+  if(!act && !list.length){ window.startOnboarding(); return; } // pas de menu ni d'invité : création directe
   if(act){
     var g = { pts: countPoints(''), total: totalMax() };
     h += '<section class="exo prof-card"><h2>Profil actif</h2>' +
@@ -655,7 +645,6 @@ function renderProfiles(){
   }
   if(!connected){
     h += '<p style="text-align:center; margin:.8rem 0 .3rem"><button class="btn" onclick="startOnboarding()" style="width:100%">Créer un compte (email)</button></p>';
-    h += '<p style="text-align:center; margin:.3rem 0 .6rem"><button class="btn" onclick="inviteMode()" style="width:100%">Continuer sans profil (mode invité)</button></p>';
   }
   // Pas de compte de paiement : uniquement l'abonnement et les Révi points (si profil actif)
   if(connected){
@@ -892,7 +881,7 @@ function resizeImage(file, cb){
 /* ---------- onboarding création de profil ---------- */
 var OB = { step: 1, name: '', fav: ['', '', ''], weak: ['', ''], lvl: 'cm2' };
 window.startOnboarding = function(){
-  OB = { step: 1, name: '', fav: ['', '', ''], weak: ['', ''], lvl: OB.lvl || getLevel() || 'cm2' };
+  OB = { step: 1, name: '', gender: '', fav: ['', '', ''], weak: ['', ''], lvl: OB.lvl || getLevel() || 'cm2' };
   window._pfPhoto = '';
   renderOnboarding();
 };
@@ -909,7 +898,7 @@ function obSubjNames(ids){
 }
 function obDots(){
   var h = '<div class="row" style="justify-content:center; margin:.4rem 0">';
-  for(var i=1;i<=3;i++) h += '<span style="width:28px;height:6px;border-radius:3px;background:' + (i <= OB.step ? 'var(--primary)' : '#e2e8f0') + '"></span>';
+  for(var i=1;i<=4;i++) h += '<span style="width:28px;height:6px;border-radius:3px;background:' + (i <= OB.step ? 'var(--primary)' : '#e2e8f0') + '"></span>';
   return h + '</div>';
 }
 function obFullSubjectOptions(sel){
@@ -945,6 +934,16 @@ function renderOnboarding(){
       '</div></div>' +
       '<p style="text-align:center; margin-top:.6rem"><button class="btn" onclick="obNext()" style="width:100%">Continuer</button></p></section>';
   } else if(OB.step === 2){
+    var G = [['f','Féminin','☀️'],['m','Masculin','🌙'],['nb','Non-binaire','❤️'],['x','Préfère ne pas le dire','✖']];
+    h += '<section class="exo"><h2>Tu t\'identifies comment ?</h2>' +
+      '<p class="s">Pour personnaliser ton expérience. Tu peux continuer sans choisir.</p>';
+    for(var gi=0; gi<G.length; gi++){
+      var sel = OB.gender === G[gi][0];
+      h += '<p style="margin:.3rem 0"><button class="btn' + (sel ? '' : ' sec') + '" style="width:100%' + (sel ? ';outline:3px solid var(--primary)' : '') + '" onclick="obGender(\'' + G[gi][0] + '\')">' + G[gi][2] + ' ' + G[gi][1] + (sel ? ' ✅' : '') + '</button></p>';
+    }
+    h += '<p id="pf-msg" class="fb"></p>' +
+      '<div class="row" style="margin-top:.6rem"><button class="btn sec" onclick="obBack()">Retour</button><button class="btn" onclick="obNext()" style="flex:1">Continuer</button></div></section>';
+  } else if(OB.step === 3){
     h += '<section class="exo"><h2>Ta classe et tes matières préférées</h2>' +
       '<p><label class="s" style="font-weight:700; display:block; margin:.5rem 0 .25rem">Ta classe</label>' +
       '<select id="ob-lvl" style="width:100%" onchange="OB.lvl=this.value; renderOnboarding()">' +
@@ -995,7 +994,7 @@ window.obNext = function(){
       }
     }
     OB.name = name;
-  } else if(OB.step === 2){
+  } else if(OB.step === 3){
     if($('ob-lvl')) OB.lvl = $('ob-lvl').value || OB.lvl;
     OB.fav = [$('ob-fav0').value, $('ob-fav1').value];
     var uniq = {}, n = 0;
@@ -1006,6 +1005,7 @@ window.obNext = function(){
   renderOnboarding();
 };
 window.obBack = function(){ if(OB.step > 1) OB.step--; renderOnboarding(); };
+window.obGender = function(g){ OB.gender = g; renderOnboarding(); };
 window.obFinish = function(){
   var msg = $('pf-msg');
   OB.weak = [(($('ob-weak0')||{}).value || ''), (($('ob-weak1')||{}).value || '')];
@@ -1026,7 +1026,7 @@ window.obFinish = function(){
       var sp = (o.j.profiles || [])[0];
       var pid = o.j.profileId ? String(o.j.profileId) : ((sp && sp.id) ? String(sp.id) : String(Date.now()) + Math.floor(Math.random()*999));
       var l = loadProfiles();
-      var p = { id: pid, name: OB.name, photo: window._pfPhoto || '', code: (o.j.profileCode) ? String(o.j.profileCode) : ((sp && sp.code) ? String(sp.code) : genCode()), fav: OB.fav, weak: OB.weak, lvl: OB.lvl || 'cm2', created: Date.now() };
+      var p = { id: pid, name: OB.name, photo: window._pfPhoto || '', code: (o.j.profileCode) ? String(o.j.profileCode) : ((sp && sp.code) ? String(sp.code) : genCode()), fav: OB.fav, weak: OB.weak, gender: OB.gender || '', lvl: OB.lvl || 'cm2', created: Date.now() };
       l.push(p); saveProfiles(l); setActive(p.id);
       try { localStorage.setItem(LEVEL_KEY, p.lvl); } catch(e){}
       window._pfPhoto = '';
@@ -1861,16 +1861,13 @@ function route(){
     modulePage('mesrevis', parts[1]); return;
   }
   if(!getActiveId()){
-    if(parts[0] === 'invite'){ setActive('invite'); }
     renderProfiles();
-    if(getActiveId() === 'invite' && parts[0] === 'invite'){ home(); }
     if(!getActiveId()){ return; }
   }
   if(!parts[0]) { if(getActiveId()){ home(); return; } renderProfiles(); return; }
   if(parts.length === 1){ subject(parts[0]); return; }
   modulePage(parts[0], parts[1]);
 }
-window.inviteMode = function(){ setActive('invite'); location.hash = '#/'; route(); };
 window.addEventListener('hashchange', route);
 window.lvlDrawerClose = function(){
   var dr = document.getElementById('lvl-drawer');
