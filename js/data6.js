@@ -349,3 +349,144 @@ generic: {
   ]}
 }
 };
+
+
+// ===== Ajout : fiches et leçons du cahier de vacances 6e « 6e vers 5e » (Institution Notre-Dame des Anges) =====
+(function(){
+  var push = function(sec, items){
+    Object.keys(items).forEach(function(id){
+      var arr = window.DATA6[sec][id] = window.DATA6[sec][id] || [];
+      items[id].forEach(function(x){ arr.push(x); });
+    });
+  };
+  push('fiches', {
+    grammaire6: [
+      '<h2>Fiche — les fonctions autour du verbe</h2>',
+      '<p><b>COD</b> : verbe + qui/quoi ? (J’annonce une bonne nouvelle.) <b>COI</b> : verbe + à qui/à quoi/de qui ? (Il se plaint de son sort.) Un verbe peut avoir les deux (Tu confies tes pensées à ta sœur).</p>',
+      '<p><b>Compléments circonstanciels</b> : lieu (à la cour), temps (pendant son voyage), manière (avec fougue), moyen (avec son arc).</p>',
+      '<p><b>Types de phrases</b> : déclarative, interrogative, exclamative, injonctive (Tu vas à la gare → Va à la gare !). Négation : ne... pas, ne... jamais, ne... rien, ne... personne.</p>'
+    ],
+    lexique6: [
+      '<h2>Fiche — homophones et lecture</h2>',
+      '<p><b>a</b> (avoir) / <b>à</b> (préposition) ; <b>ou</b> (choix) / <b>où</b> (lieu) ; <b>sur</b> (préposition) / <b>sûr</b> (certain).</p>',
+      '<p><b>Schéma narratif</b> : situation initiale → événement perturbateur → actions → situation finale.</p>',
+      '<p>Dans un récit, repère : les <b>personnages</b> (qui ?), le <b>lieu</b> (où ?), le <b>temps</b> (quand ?), les <b>sentiments</b>.</p>'
+    ],
+    decimaux6: [
+      '<h2>Fiche — calcul avec les décimaux et les fractions</h2>',
+      '<p>Addition/soustraction : les virgules s’alignent. Multiplication posée : on ignore les virgules, puis on compte les chiffres après la virgule des deux nombres (14,53 × 7,2 = 104,616).</p>',
+      '<p>× 10, × 100 : virgule à droite ; × 0,1 : virgule à gauche (45,6 × 0,1 = 4,56).</p>',
+      '<p><b>Priorités</b> : 1) parenthèses ; 2) multiplications et divisions ; 3) additions et soustractions de gauche à droite. 5 + 2 × 6 = 17.</p>',
+      '<p><b>Fractions</b> : 2/3 + 5/3 = 7/3 ; 16/5 = 3 + 1/5 ; 45 % de 20 € = 0,45 × 20 = 9 €.</p>'
+    ],
+    geometrie6: [
+      '<h2>Fiche — angles, aires, volumes, durées</h2>',
+      '<p><b>Angles</b> : droit (90°), aigu (moins de 90°), obtus (plus), plat (180°). Un angle a un <b>sommet</b> et deux <b>côtés</b>.</p>',
+      '<p><b>Périmètre du cercle</b> = 2 × π × rayon ≈ 31,4 cm pour r = 5 cm. <b>Aire du disque</b> = π × r × r ≈ 78,5 cm². <b>Volume du pavé</b> = L × l × h.</p>',
+      '<p><b>Unités</b> : 1 m² = 10 000 cm² ; 1 m³ = 1 000 dm³ = 1 000 L.</p>',
+      '<p><b>Durées</b> : 1 min = 60 s ; 1 h = 60 min = 3 600 s ; 1 jour = 24 h ; 1 semaine = 7 jours. 438 min = 7 h 18 min.</p>'
+    ],
+    tobe6: [
+      '<h2>Fiche — BE, do, can, have got, BE+ING</h2>',
+      '<p><b>BE</b> : I am / you, we, they are / he, she, it is. Pour l’âge : How old are you ? I’m twelve.</p>',
+      '<p><b>Do</b> est l’opérateur des autres verbes : Do you speak English ? I don’t speak Spanish. Yes, I do / No, I don’t. 3e personne : he speaks, Does he...?</p>',
+      '<p><b>Can</b> (capacité) : I can surf but I can’t ride a horse. <b>Have got</b> (possession) : I’ve got two brothers ; he has got.</p>',
+      '<p><b>Présent en BE+ING</b> (action en cours) : I am playing football. What are you doing ? He isn’t listening.</p>'
+    ],
+    classroom6: [
+      '<h2>Fiche — vocabulaire et questions utiles</h2>',
+      '<p><b>Ordres de classe</b> (impératif = verbe seul) : Come in ! Listen ! Stand up ! Sit down ! Open your books ! Be quiet !</p>',
+      '<p><b>Questions</b> : Who ? (personne) ; What’s your name ? ; Where are you from ? (lieu) ; How many brothers have you got ? ; How much is it ? (prix) ; What is this ? It’s a pencil.</p>',
+      '<p><b>Il y a</b> : There is a supermarket / There are two restaurants in my street. next to (à côté), opposite (en face), between (entre).</p>',
+      '<p><b>Prépositions</b> : at + numéro (at 2 Downing Street) ; in + ville, pays, continent (in London, in England).</p>'
+    ],
+    antiquite6: [
+      '<h2>Fiche — chronologie et faits religieux</h2>',
+      '<p><b>Repères</b> : l’an 1 = naissance de Jésus ; avant = av. J.-C. 1 siècle = 100 ans ; 1 millénaire = 10 siècles. Invention de l’écriture : IIIe millénaire av. J.-C. (Mésopotamie) ; Rome fondée 753 av. J.-C. ; démocratie athénienne Ve siècle av. J.-C. ; Empire romain du Ier au Ve siècle.</p>',
+      '<p><b>Polythéisme</b> (plusieurs dieux) : Grecs, Romains, Mésopotamie. <b>Monothéisme</b> (un seul Dieu) : Hébreux, chrétiens. Oracle, mythe, sanctuaire, concile, Messie, arche, prophète.</p>',
+      '<p><b>Christianisme</b> : né à Jérusalem (Ier siècle), diffusé par Paul ; Constantin gagne la bataille du pont Milvius en 312.</p>'
+    ],
+    habiter6: [
+      '<h2>Fiche — se repérer sur Terre, la population mondiale</h2>',
+      '<p><b>Planisphère</b> : continents et océans à connaître. <b>Parallèles</b> = parallèles à l’équateur (latitude 0°) ; <b>méridiens</b> rejoignent les pôles (longitude).</p>',
+      '<p><b>Population mondiale</b> : répartie de façon inégale. Trois foyers majeurs : Asie du Sud, Asie de l’Est, Europe. Les déserts (chauds, froids, humains) sont presque vides.</p>',
+      '<p><b>Lire une carte</b> : un titre, une légende avec des figurés (couleurs, cercles, hachures).</p>'
+    ]
+  });
+  push('lessons', {
+    grammaire6: [
+      '<h2>1. Les classes de mots</h2>',
+      '<p>Nom, verbe, adjectif, déterminant, pronom, <b>préposition</b> (à, de, dans, chez), <b>adverbe</b> (souvent, bien), <b>conjonction de coordination</b> (et, ou, mais, car), <b>conjonction de subordination</b> (que, lorsque, parce que).</p>',
+      '<h2>2. Pronoms</h2>',
+      '<p>Pronoms personnels sujets (je, il, nous) et compléments (le, lui, en, y) : « Les enfants le connaissent » (le = Léo). Pronoms démonstratifs (celui-ci) et possessifs (le mien).</p>',
+      '<h2>3. Propositions</h2>',
+      '<p>Juxtaposées (séparées par une virgule ou un point-virgule), coordonnées (mais, donc, car), subordonnées (lorsque, que : elles dépendent d’une autre proposition).</p>',
+      '<h2>4. Le groupe nominal</h2>',
+      '<p>Nom-noyau + déterminant + adjectif épithète ou complément du nom : une allure princière → une allure de prince ; des tirs précis → des tirs de précision.</p>',
+      '<h2>5. Conjugaison</h2>',
+      '<p><b>Passé simple</b> : actions de premier plan (il se hissa, elle atteignit). <b>Plus-que-parfait</b> : imparfait de l’auxiliaire + participe passé (tu avais suivi, elle était venue, ils étaient partis). Participe passé masculin singulier : remis, conduit, cousu, prédit, enfoui, né.</p>'
+    ],
+    lexique6: [
+      '<h2>1. Le schéma narratif complet</h2>',
+      '<p>Situation initiale (les personnages et le décor) → événement perturbateur → péripéties → élément de résolution → situation finale. Dans « Deux avares » : deux avares veulent apprendre à économiser (initiale), ils partent acheter de quoi déjeuner (perturbateur), et finissent par ne rien acheter (finale).</p>',
+      '<h2>2. Comprendre un texte</h2>',
+      '<p>Repère : qui (personnages, sentiments), où (lieu), quand (temps). Cite toujours le texte entre guillemets pour justifier une réponse.</p>'
+    ],
+    decimaux6: [
+      '<h2>1. Techniques opératoires</h2>',
+      '<p>Addition/soustraction de décimaux : virgules alignées, unités sous unités. Multiplication : on pose sans les virgules, on multiplie, puis on place la virgule d’après le nombre total de chiffres après la virgule.</p>',
+      '<h2>2. Calcul astucieux et priorités</h2>',
+      '<p>On peut changer l’ordre dans une somme ou un produit : 8 + 4,3 + 2 + 5,7 = 20 ; 2 × 3,7 × 5 = 3,7 × 10 = 37. Priorités : parenthèses → × et ÷ → + et − de gauche à droite. 18,5 + 3 × (7 − 4,6) = 25,7.</p>',
+      '<h2>3. Proportionnalité et pourcentages</h2>',
+      '<p>Coefficient de proportionnalité : pour passer d’une ligne à l’autre, on multiplie toujours par le même nombre (mortier : 5 kg de ciment ↔ 18 kg de sable, coefficient 3,6). Une situation n’est pas proportionnelle si le coefficient change (2 tickets 8 €, 5 tickets 15 €).</p>',
+      '<h2>4. Fractions</h2>',
+      '<p>a/b est le quotient de a par b : 20/4 = 5. Additionner des fractions de même dénominateur : 2/3 + 5/3 = 7/3. Décomposer : 16/5 = 3 + 1/5 ; encadrer : 3 &lt; 16/5 &lt; 4. Placer une fraction sur une demi-droite graduée : on partage l’unité selon le dénominateur.</p>'
+    ],
+    geometrie6: [
+      '<h2>1. Conversions de durées</h2>',
+      '<p>5 min 17 s = 317 s ; 7 h 35 min 24 s = 27 324 s. Pour convertir des minutes en heures : division euclidienne par 60 (438 min = 7 h 18 min). Pour des heures en semaines/jours : divisions par 24 puis par 7 (609 h = 3 semaines, 4 jours, 9 h).</p>',
+      '<h2>2. Mesurer et construire un angle</h2>',
+      '<p>Un angle se note avec son sommet au milieu : l’angle OLA a pour sommet L. On le mesure au rapporteur en degrés. Angles complémentaires d’un angle plat ou droit : si xAz est plat (180°) et mesure 137° connue, l’autre vaut 180 − 137 = 43°.</p>',
+      '<h2>3. Périmètres, aires, volumes</h2>',
+      '<p>Périmètre = contour (carré : 4 × côté ; rectangle : 2 × (L + l) ; cercle : 2πr). Aire = surface (rectangle : L × l ; triangle : base × hauteur ÷ 2 ; disque : π × r²). Volume (pavé : L × l × h ; cube : côté³). Conversions : 5,4 m = 540 cm ; 300 dm² = 3 m² ; 3,5 dm³ = 3 500 cm³ ; 135 hL = 13 500 L = 675 verres de 20 cL.</p>'
+    ],
+    tobe6: [
+      '<h2>1. BE, l’opérateur spécial</h2>',
+      '<p>BE fonctionne tout seul : I am English, Are you French ? Yes, I am / No, I’m not. Il sert pour la nationalité, l’origine (I’m from Paris), l’âge (She is two) et la taille (How tall are you ?).</p>',
+      '<h2>2. Do, l’opérateur des autres verbes</h2>',
+      '<p>Question : Do you speak German ? Négation : I don’t speak Spanish. Réponse courte : Yes, I do / No, I don’t. À la 3e personne, le s passe du verbe (he speaks) à l’opérateur (Does he speak Italian ? He doesn’t speak).</p>',
+      '<h2>3. Can et have got</h2>',
+      '<p>Can exprime la capacité : Can you ski ? Yes, I can. Niveau : very well +++ / quite well ++ / a little + / not... at all −. Have got exprime la possession : Have you got a big brother ? James has got blond hair.</p>',
+      '<h2>4. Présent simple ou BE+ING ?</h2>',
+      '<p>Présent simple = généralités (I play tennis on Mondays). BE+ING = action en train de se dérouler (I am playing football now). L’opérateur BE porte la question et la négation : Are you studying ? John isn’t listening.</p>'
+    ],
+    classroom6: [
+      '<h2>1. Les nombres et les couleurs</h2>',
+      '<p>De 13 à 19 : -teen (thirteen, fourteen... teenager). Twenty one, thirty, forty, fifty... one hundred, one thousand. Les adjectifs de couleur sont <b>invariables</b> : a red car, two red cars.</p>',
+      '<h2>2. Se présenter et présenter</h2>',
+      '<p>Hello ! My name is Mary. This is John (proche) and that is Paul (loin). What’s your name ? What’s your nationality ? Where do you live ? I live at 2... in Nice, in France.</p>',
+      '<h2>3. Décrire et demander</h2>',
+      '<p>What is this ? It’s a pencil (singulier) ; What are these ? They’re scissors (pluriel). How much is this ? It’s £2 (pounds, pence). Téléphone : chiffre par chiffre, 33 = double three.</p>',
+      '<h2>4. Like et les pronoms compléments</h2>',
+      '<p>I like chocolate. Do you like it ? Pronoms : him (garçon), her (fille), it (objet), them (plusieurs).</p>'
+    ],
+    antiquite6: [
+      '<h2>1. Se repérer dans le temps</h2>',
+      '<p>Le calendrier prend la naissance de Jésus comme an 1 : avant → av. J.-C., après → apr. J.-C. Millénaire = 1 000 ans ; siècle = 100 ans. Repères : écriture (IIIe millénaire av. J.-C., Mésopotamie), cité d’Ur, démocratie athénienne (Ve s. av. J.-C.), Rome (753 av. J.-C.), Empire (Ier–Ve s.), mort de Jésus (Ier s.).</p>',
+      '<h2>2. Grèce et Rome : repères clés</h2>',
+      '<p>Marathon : victoire athénienne sur les Perses (490 av. J.-C., guerres médiques). L’Iliade et l’Odyssée : poèmes d’Homère (le retour d’Ulysse). SPQR : le Sénat dirige la République romaine. Auguste : premier empereur (27 av. J.-C.–14). Alésia : victoire de César (52 av. J.-C.). Concile de Nicée en 325.</p>',
+      '<h2>3. Polythéismes et monothéismes</h2>',
+      '<p>Polythéisme : mythes grecs (Zeus, Hadès, Apollon), religion romaine (temple de Jupiter), Mésopotamie (ziggourat d’Uruk). Monothéisme : religion hébraïque (la Bible, un Dieu unique, prophètes), christianisme (Jésus = Messie, Paul diffuse la religion, concile = assemblée des évêques).</p>',
+      '<h2>4. Présenter un document</h2>',
+      '<p>Toujours identifier : nature, auteur, date, sujet, contexte. Un document se critique : qui parle, quand, pourquoi ? Lactance (chrétien, vers 318) présente la victoire de Constantin comme une grâce divine ; l’historien Moreau montre qu’il soutient Constantin contre Licinius. La présentation permet de juger la fiabilité.</p>'
+    ],
+    habiter6: [
+      '<h2>1. Latitude et longitude</h2>',
+      '<p>Le quadrillage de la Terre sert à se repérer : les parallèles indiquent la latitude (0° = équateur ; hémisphères Nord et Sud), les méridiens la longitude. Un point se repère par ses deux coordonnées.</p>',
+      '<h2>2. Où vivent les hommes ?</h2>',
+      '<p>7,2 milliards d’habitants, répartis de façon très inégale : grands foyers en Asie du Sud, Asie de l’Est et Europe ; très fortes densités dans les agglomérations (Tokyo, Delhi, São Paulo, Jakarta, delta de la Rivière des Perles). Les déserts (chauds, froids ou de contrainte humaine) sont presque vides.</p>',
+      '<h2>3. Réaliser une carte</h2>',
+      '<p>Un titre qui dit l’idée principale (La population mondiale est inégalement répartie), une légende avec des figurés (couleurs pour les densités, cercles pour les agglomérations), et les noms des espaces importants.</p>'
+    ]
+  });
+})();
