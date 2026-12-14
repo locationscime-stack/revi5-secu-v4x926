@@ -43,6 +43,8 @@ else if(_lvl0 === 'daron' && window.DATAD){ window.DATA5 = window.DATA; window.D
 else if(_lvl0 === 'cm2' && window.DATACM2){ window.DATA5 = window.DATA; window.DATA = window.DATACM2; }
 /* ---- Fond d'ecran aleatoire : change a chaque chargement de page / changement de niveau ---- */
 window.setBg = function(){
+  if(!getActiveProfile()){ try { document.body.classList.add('login-screen'); document.body.style.backgroundImage = 'none'; } catch(e){} return; }
+  try { document.body.classList.remove('login-screen'); } catch(e){}
   var pool = window.BG_ALL ? window.BG_ALL() : [];
   if(!pool.length) return;
   var bg = pool[Math.floor(Math.random() * pool.length)];
@@ -797,6 +799,7 @@ window.acctLogin = function(){
         lp.push(np); saveProfiles(lp);
         if(!getActiveProfile()) setActive(np.id);
       }
+      window.setBg();
       renderProfiles();
     })
     .catch(function(e){ st.className = 'fb bad show'; st.innerHTML = '❌ ' + e.message; });
@@ -1123,6 +1126,7 @@ window.obFinish = function(){
       var l = loadProfiles();
       var p = { id: pid, name: OB.name, photo: window._pfPhoto || '', code: (o.j.profileCode) ? String(o.j.profileCode) : ((sp && sp.code) ? String(sp.code) : genCode()), fav: OB.fav, weak: OB.weak, gender: OB.gender || '', moy: OB.moy || 0, goal: OB.goal || 0, lvl: OB.lvl || 'cm2', created: Date.now() };
       l.push(p); saveProfiles(l); setActive(p.id);
+      window.setBg();
       try { localStorage.setItem(LEVEL_KEY, p.lvl); } catch(e){}
       window._pfPhoto = '';
       OB.step = 9;
@@ -1154,12 +1158,14 @@ function reallyDeleteProfile(id){
 window.selectProfile = function(id){
   setActive(id);
   window.refreshDrawer && window.refreshDrawer();
+  window.setBg && window.setBg();
   var l = loadProfiles(); for(var i=0;i<l.length;i++){ if(l[i].id===id && l[i].lvl){ try{ localStorage.setItem(LEVEL_KEY, l[i].lvl); }catch(e){} break; } }
   location.hash = '#/'; route();
 };
 window.logoutProfile = function(){
   setActive('');
   window.refreshDrawer && window.refreshDrawer();
+  window.setBg && window.setBg();
   refreshChip();
   route();
 };
