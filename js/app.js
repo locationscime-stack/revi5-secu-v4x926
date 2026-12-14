@@ -497,6 +497,7 @@ window.analyzeCreatif = function(){
   var st = $('crea-status');
   st.className = 'fb info show'; st.innerHTML = '⏳ Analyse de ' + nb + ' photo(s) en cours… (via serveur sécurisé)';
   var profId = getActiveId() || '';
+  if(!profId || profId === 'invite'){ st.className = 'fb bad show'; st.innerHTML = '❌ Aucun profil actif sur cet appareil — connecte-toi à ton compte (page Profil), puis réessaie.'; return; }
   Promise.all(window.__creaImgs.map(function(d){ return fetch(d).then(function(r){ return r.blob(); }); })).then(function(blobs){
     var fd = new FormData();
     blobs.forEach(function(b, i){ fd.append('photos', b, 'cours-' + i + '.jpg'); });
