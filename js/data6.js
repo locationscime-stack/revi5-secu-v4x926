@@ -490,7 +490,7 @@ generic: {
     ]
   });
 })();
-/* ===== Ajout : fiches progresschool.fr — 1 module et 1 fiche par matière (les autres chapitres arriveront avec le moteur de recherche) ===== */
+/* ===== Fiches de cours — 1 module et 1 fiche par matière ===== */
 (function(){
   var D = window.DATA6;
   var push = function(sec, items){
@@ -547,7 +547,7 @@ generic: {
   });
 })();
 
-/* ===== Ajout : exercices progresschool.fr — 5 QCM + 5 champs à trous par fiche ===== */
+/* ===== Exercices — 5 QCM + 5 champs à trous par fiche ===== */
 (function(){
   var D = window.DATA6;
   D.generic = D.generic || {};
