@@ -919,84 +919,72 @@ function obSubjectOptions(sel, lvl){
   }
   return h;
 }
+function obMascot(){
+  var OBQ = {1:'Alors, comment je t\'appelle ?', 2:'Tu t\'identifies comment ?', 3:'En quelle classe es-tu ?', 4:'C\'est quoi ta moyenne actuelle ?', 5:'Et ta moyenne cible ?', 6:'Tes matières préférées ?', 7:'Quelles matières veux-tu améliorer ?', 8:'Ton compte parent', 9:'Dernière étape !'};
+  return '<div class="ob-mascot"><img src="logo-robot.svg?v=2" alt="Révi"><div class="ob-bubble">' + (OBQ[OB.step] || '') + '</div></div>';
+}
 function renderOnboarding(){
-  var h = '<h1>Créer mon compte</h1>' + obDots();
+  var h = '<div class="ob-wrap">' + obDots() + obMascot() + '<div class="ob-body">';
+  if(OB.step > 1 && OB.step < 9) h += '<button class="btn sec ob-back" onclick="obBack()">← Retour</button>';
   if(OB.step === 1){
-    h += '<section class="exo"><h2>Bienvenue ! Crée ton profil</h2>' +
-      '<p class="s">Ton compte garde ta progression, tes Révi points et ton temps de jeu, sauvegardés dans le cloud.</p>' +
-      '<div class="prof-line" style="align-items:flex-start"><div id="pf-preview">' +
+    h += '<div class="prof-line" style="align-items:flex-start"><div id="pf-preview">' +
       '<span class="avatar av-txt" style="width:56px;height:56px;line-height:56px;font-size:24px">?</span></div>' +
-      '<div style="flex:1">' +
-      '<p><input type="text" id="pf-name" placeholder="Nom du profil" style="width:100%"></p>' +
+      '<div style="flex:1"><input type="text" id="pf-name" placeholder="Ton prénom ou pseudo" style="width:100%">' +
       '<p><label class="btn sec" style="display:inline-block">Choisir une photo<input type="file" id="pf-file" accept="image/*" style="display:none" onchange="previewPhoto(this)"></label></p>' +
       '<p class="s" id="pf-cap-q"></p>' +
-      '<p><input type="text" id="pf-cap-in" inputmode="numeric" placeholder="Ta réponse" style="width:100%"></p>' +
+      '<input type="text" id="pf-cap-in" inputmode="numeric" placeholder="Ta réponse" style="width:100%"></div></div>' +
       '<p id="pf-msg" class="fb"></p>' +
-      '</div></div>' +
-      '<p style="text-align:center; margin-top:.6rem"><button class="btn" onclick="obNext()" style="width:100%">Continuer</button></p></section>';
+      '<button class="btn ob-go" onclick="obNext()">Continuer</button>';
   } else if(OB.step === 2){
     var G = [['f','Féminin','☀️'],['m','Masculin','🌙'],['nb','Non-binaire','❤️'],['x','Préfère ne pas le dire','✖']];
-    h += '<section class="exo"><h2>Tu t\'identifies comment ?</h2>' +
-      '<p class="s">Pour personnaliser ton expérience. Tu peux continuer sans choisir.</p>';
     for(var gi=0; gi<G.length; gi++){
       var sel = OB.gender === G[gi][0];
-      h += '<p style="margin:.3rem 0"><button class="btn' + (sel ? '' : ' sec') + '" style="width:100%' + (sel ? ';outline:3px solid var(--primary)' : '') + '" onclick="obGender(\'' + G[gi][0] + '\')">' + G[gi][2] + ' ' + G[gi][1] + (sel ? ' ✅' : '') + '</button></p>';
+      h += '<button class="btn' + (sel ? '' : ' sec') + ' ob-opt"' + (sel ? ' style="outline:3px solid var(--primary)"' : '') + ' onclick="obGender(\'' + G[gi][0] + '\')">' + G[gi][2] + ' ' + G[gi][1] + (sel ? ' ✅' : '') + '</button>';
     }
     h += '<p id="pf-msg" class="fb"></p>' +
-      '<div class="row" style="margin-top:.6rem"><button class="btn sec" onclick="obBack()">Retour</button><button class="btn" onclick="obNext()" style="flex:1">Continuer</button></div></section>';
+      '<button class="btn ob-go" onclick="obNext()">Continuer</button>';
   } else if(OB.step === 3){
     var LV = [['cm2','CM2'],['6','6e'],['5','5e'],['4','4e'],['3','3e']];
-    h += '<section class="exo"><h2>En quelle classe es-tu ?</h2>';
     for(var li=0; li<LV.length; li++){
-      h += '<p style="margin:.3rem 0"><button class="btn' + (OB.lvl === LV[li][0] ? '' : ' sec') + '" style="width:100%;padding:.7rem' + (OB.lvl === LV[li][0] ? ';outline:3px solid var(--primary)' : '') + '" onclick="obLvl(\'' + LV[li][0] + '\')">' + LV[li][1] + '</button></p>';
+      h += '<button class="btn' + (OB.lvl === LV[li][0] ? '' : ' sec') + ' ob-opt"' + (OB.lvl === LV[li][0] ? ' style="outline:3px solid var(--primary)"' : '') + ' onclick="obLvl(\'' + LV[li][0] + '\')">' + LV[li][1] + '</button>';
     }
-    h += '<p id="pf-msg" class="fb"></p><p style="text-align:center;margin-top:.6rem"><button class="btn sec" onclick="obBack()">Retour</button></p></section>';
+    h += '<p id="pf-msg" class="fb"></p>';
   } else if(OB.step === 4){
-    h += '<section class="exo"><h2>Ta moyenne actuelle</h2>' +
-      '<p class="s">Ta moyenne générale approximative. Elle sert à mesurer ta progression.</p>' +
-      '<p><select id="ob-moy" style="width:100%">' + obMoyOptions(OB.moy || 12) + '</select></p>' +
+    h += '<select id="ob-moy" class="ob-field" style="width:100%">' + obMoyOptions(OB.moy || 12) + '</select>' +
       '<p id="pf-msg" class="fb"></p>' +
-      '<div class="row" style="margin-top:.6rem"><button class="btn sec" onclick="obBack()">Retour</button><button class="btn" onclick="obNext()" style="flex:1">Continuer</button></div></section>';
+      '<button class="btn ob-go" onclick="obNext()">Continuer</button>';
   } else if(OB.step === 5){
-    h += '<section class="exo"><h2>Ta moyenne cible</h2>' +
-      '<p class="s">Le niveau que tu vises cette année.</p>' +
-      '<p><select id="ob-goal" style="width:100%" onchange="obGoalUpd()">' + obMoyOptions(OB.goal || ((OB.moy || 12) + 2), OB.moy || 12) + '</select></p>' +
-      '<div id="ob-goal-recap" class="fb info show" style="margin:.6rem 0"></div>' +
+    h += '<select id="ob-goal" class="ob-field" style="width:100%" onchange="obGoalUpd()">' + obMoyOptions(OB.goal || ((OB.moy || 12) + 2), OB.moy || 12) + '</select>' +
+      '<div id="ob-goal-recap" class="fb info show"></div>' +
       '<p id="pf-msg" class="fb"></p>' +
-      '<div class="row" style="margin-top:.6rem"><button class="btn sec" onclick="obBack()">Retour</button><button class="btn" onclick="obNext()" style="flex:1">Continuer</button></div></section>';
+      '<button class="btn ob-go" onclick="obNext()">Continuer</button>';
   } else if(OB.step === 6){
-    h += '<section class="exo"><h2>Tes matières préférées</h2>' +
-      '<p class="s">On les mettra en avant sur ton écran d\'accueil.</p>';
     for(var i=0;i<2;i++){
-      h += '<p><label class="s" style="font-weight:700; display:block; margin:.5rem 0 .25rem">Matière préférée n°' + (i+1) + '</label>' +
-        '<select id="ob-fav' + i + '" style="width:100%">' + obFullSubjectOptions(OB.fav[i]) + '</select></p>';
+      h += '<select id="ob-fav' + i + '" class="ob-field" style="width:100%">' + obFullSubjectOptions(OB.fav[i]) + '</select>';
     }
     h += '<p id="pf-msg" class="fb"></p>' +
-      '<div class="row" style="margin-top:.6rem"><button class="btn sec" onclick="obBack()">Retour</button><button class="btn" onclick="obNext()" style="flex:1">Continuer</button></div></section>';
+      '<button class="btn ob-go" onclick="obNext()">Continuer</button>';
   } else if(OB.step === 7){
-    h += '<section class="exo"><h2>Tes matières à améliorer</h2>' +
-      '<p class="s">Ton plan d\'attaque : quizz du jour chaque jour + 1 module par semaine dans ces matières.</p>' +
-      '<p><select id="ob-weak0" style="width:100%" onchange="obPlanUpd()">' + obFullSubjectOptions(OB.weak[0]) + '</select></p>' +
-      '<p><select id="ob-weak1" style="width:100%" onchange="obPlanUpd()">' + obFullSubjectOptions(OB.weak[1]) + '</select></p>' +
-      '<div id="ob-plan" class="fb info show" style="margin:.6rem 0"></div>' +
+    h += '<select id="ob-weak0" class="ob-field" style="width:100%" onchange="obPlanUpd()">' + obFullSubjectOptions(OB.weak[0]) + '</select>' +
+      '<select id="ob-weak1" class="ob-field" style="width:100%" onchange="obPlanUpd()">' + obFullSubjectOptions(OB.weak[1]) + '</select>' +
+      '<div id="ob-plan" class="fb info show"></div>' +
       '<p id="pf-msg" class="fb"></p>' +
-      '<div class="row" style="margin-top:.6rem"><button class="btn sec" onclick="obBack()">Retour</button><button class="btn" onclick="obNext()" style="flex:1">Continuer</button></div></section>';
+      '<button class="btn ob-go" onclick="obNext()">Continuer</button>';
   } else if(OB.step === 8){
-    h += '<section class="exo"><h2>Ton compte parent</h2>' +
-      '<p class="s">Il sauvegarde la progression dans le cloud et permet les achats (Premium, Révi points). Un email = un enfant.</p>' +
-      '<p><input type="email" id="ob-email" placeholder="Email du parent" style="width:100%"></p>' +
-      '<p><input type="password" id="ob-pass" placeholder="Mot de passe (8 caractères minimum)" style="width:100%"></p>' +
-      '<p><input type="password" id="ob-parent" placeholder="Code parental (R5-6667)" style="width:100%"></p>' +
+    h += '<input type="email" id="ob-email" class="ob-field" placeholder="Email du parent" style="width:100%">' +
+      '<input type="password" id="ob-pass" class="ob-field" placeholder="Mot de passe (8 caractères min.)" style="width:100%">' +
+      '<input type="password" id="ob-parent" class="ob-field" placeholder="Code parental (R5-6667)" style="width:100%">' +
+      '<p class="s">Un email = un enfant. Le compte parent sauvegarde la progression et gère les achats.</p>' +
       '<p id="pf-msg" class="fb"></p>' +
-      '<div class="row" style="margin-top:.6rem"><button class="btn sec" onclick="obBack()">Retour</button><button class="btn" onclick="obFinish()" style="flex:1">Créer mon compte</button></div></section>';
+      '<button class="btn ob-go" onclick="obFinish()">Créer mon compte</button>';
   } else {
-    h += '<section class="exo"><h2>⭐ Révi Premium</h2>' +
-      '<p class="s">290 fiches de cours et d\'exercices du CM2 à la 3e, Révi Créatif illimité et Lecture adaptée sans limites.</p>' +
+    h += '<p class="s">290 fiches de cours et d\'exercices du CM2 à la 3e, Révi Créatif illimité et Lecture adaptée sans limites.</p>' +
       '<p class="s"><b>4,99 €/mois</b> — 7 jours d\'essai gratuit, résiliable à tout moment.</p>' +
-      '<div class="row"><button class="btn" onclick="buyPremium()" style="width:100%">Passer Premium — 4,99 €/mois (7 jours d\'essai)</button></div>' +
-      '<p style="text-align:center; margin:.6rem 0"><button class="btn sec" onclick="obDoneFree()" style="width:100%">Continuer gratuitement (3 analyses IA/semaine)</button></p>' +
-      '<p class="s" style="text-align:center">Sans engagement : le Premium s\'active aussi plus tard depuis la page Profil.</p></section>';
+      '<button class="btn ob-go" onclick="buyPremium()">Passer Premium — 4,99 €/mois</button>' +
+      '<button class="btn sec" onclick="obDoneFree()">Continuer gratuitement</button>' +
+      '<p class="s" style="text-align:center">Gratuit : 3 analyses IA par semaine. Sans engagement.</p>';
   }
+  h += '</div></div>';
   app().innerHTML = h;
   if(OB.step === 1) window.newCaptcha();
   if(OB.step === 5) window.obGoalUpd();
