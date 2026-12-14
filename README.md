@@ -10,16 +10,16 @@ Application web de révision (front HTML/CSS/JS vanilla + backend Node/Express s
 L'application contient cinq programmes, sélectionnables sous le logo (le sélecteur mémorise le choix) :
 
 ### Niveau 6e
-Français (sujet et verbe, types de phrases), maths (nombres décimaux, fractions), anglais (to be, présent simple), SVT (le vivant, chaînes alimentaires), histoire-géo (Grèce et Rome antiques). Un module par matière (fiche + cours + QCM + champs à trous).
+Français (sujet et verbe, types de phrases), maths (nombres décimaux, fractions), anglais (to be, présent simple), SVT (le vivant, chaînes alimentaires), histoire-géo (Grèce et Rome antiques). Un module par matière (fiche + cours + QCM + champs à trous). Modules progresschool.fr : français, maths, histoire-géo, anglais, SVT, physique-chimie et EMC, soit 7 matières (fiche + 5 QCM + 5 champs à trous par module).
 
 ### Niveau 5e
-Maths (triangles, unités, angles ; géométrie : droites, notations, constructions, inégalité triangulaire, calculs d’angles), français (discours direct/indirect, passé simple/imparfait), anglais (Thanksgiving), espagnol (couleurs, présent), SVT (volcans, séismes, tectonique des plaques ; phénomènes géologiques : séisme du Myanmar, échelles Richter et MSK, deux types d’éruptions, répartition mondiale).
+Maths (triangles, unités, angles ; géométrie : droites, notations, constructions, inégalité triangulaire, calculs d’angles), français (discours direct/indirect, passé simple/imparfait), anglais (Thanksgiving), espagnol (couleurs, présent), SVT (volcans, séismes, tectonique des plaques ; phénomènes géologiques : séisme du Myanmar, échelles Richter et MSK, deux types d’éruptions, répartition mondiale). Modules progresschool.fr : français, maths, histoire-géo, anglais, SVT, physique-chimie, EMC, espagnol et technologie, soit 9 matières (fiche + 5 QCM + 5 champs à trous par module).
 
 ### Niveau 4e
-Maths (théorème de Pythagore, puissances, fractions), français (propositions subordonnées, figures de style), anglais (London, comparatifs/superlatifs), espagnol (familia, ciudad), SVT (système digestif), histoire-géo (Révolution française).
+Maths (théorème de Pythagore, puissances, fractions), français (propositions subordonnées, figures de style), anglais (London, comparatifs/superlatifs), espagnol (familia, ciudad), SVT (système digestif), histoire-géo (Révolution française). Modules progresschool.fr : français, maths, histoire-géo, anglais, SVT, physique-chimie, EMC, espagnol et technologie, soit 9 matières (fiche + 5 QCM + 5 champs à trous par module).
 
 ### Niveau 3e
-Français (argumentation, connecteurs logiques), maths (Thalès, trigonométrie), anglais (past simple vs present perfect), SVT (génétique, immunité), histoire-géo (les deux guerres mondiales). Un module par matière (fiche + cours + QCM + champs à trous).
+Français (argumentation, connecteurs logiques), maths (Thalès, trigonométrie), anglais (past simple vs present perfect), SVT (génétique, immunité), histoire-géo (les deux guerres mondiales). Un module par matière (fiche + cours + QCM + champs à trous). Modules progresschool.fr : français, maths, histoire-géo, anglais, SVT, physique-chimie, EMC, espagnol et technologie, soit 9 matières (fiche + 5 QCM + 5 champs à trous par module).
 
 ### Mode Daron (masqué)
 Maths financières (intérêts simples/composés, règle de 72, emprunts, TAEG, budget, TVA, inflation), histoire de l'économie (révolutions industrielles, crises de 1929 à 2008, histoire de la monnaie, RGPD et données perso), philosophie (Socrate, Platon, Aristote, stoïciens, Kant, Spinoza, Sartre). Le bouton n'apparaît que si le mode est actif.
@@ -129,7 +129,7 @@ npm run dev
 - Illustration robot intégrée comme logo circulaire (barre supérieure + favicon).
 
 ### v2.0 — Niveau 4e
-- Programme complet 4e : 10 modules toutes matières, y compris histoire-géo (Révolution française).
+- Programme complet 4e : 10 modules toutes matières, y compris histoire-géo (Révolution française). Modules progresschool.fr : français, maths, histoire-géo, anglais, SVT, physique-chimie, EMC, espagnol et technologie, soit 9 matières (fiche + 5 QCM + 5 champs à trous par module).
 - Sélecteur de niveau 5e/4e mémorisé, exercice du jour et bonus distincts par niveau.
 
 ### v2.1 — Mode Daron
