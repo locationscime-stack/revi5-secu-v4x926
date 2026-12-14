@@ -750,3 +750,71 @@ generic: {
     ]
   });
 })();
+/* ===== Ajout : fiches progresschool.fr — 1 module et 1 fiche par matière (les autres chapitres arriveront avec le moteur de recherche) ===== */
+(function(){
+  var D = window.DATA;
+  var push = function(sec, items){
+    Object.keys(items).forEach(function(id){
+      var arr = D[sec][id] = D[sec][id] || [];
+      items[id].forEach(function(x){ if(arr.indexOf(x) === -1) arr.push(x); });
+    });
+  };
+  if(!D.subjects.some(function(s){ return s.id === 'francais'; })) D.subjects.push({id:'francais', name:'Français', color:'#6366f1', ready:true});
+  D.subjects.forEach(function(s){ if(s.id === 'francais') s.ready = true; });
+  D.modules.francais = D.modules.francais || [];
+  if(!D.modules.francais.some(function(mm){ return mm.id === 'prog5francais'; })) D.modules.francais.push({id:'prog5francais', title:'La phrase complexe', desc:'Grammaire : La phrase complexe — coordination et subordination', ic:'F', color:'#6366f1'});
+  if(!D.subjects.some(function(s){ return s.id === 'maths'; })) D.subjects.push({id:'maths', name:'Mathématiques', color:'#f59e0b', ready:true});
+  D.subjects.forEach(function(s){ if(s.id === 'maths') s.ready = true; });
+  D.modules.maths = D.modules.maths || [];
+  if(!D.modules.maths.some(function(mm){ return mm.id === 'prog5maths'; })) D.modules.maths.push({id:'prog5maths', title:'Nombres relatifs', desc:'Nombres relatifs — Addition, soustraction, multiplication', ic:'M', color:'#f59e0b'});
+  if(!D.subjects.some(function(s){ return s.id === 'histgeo'; })) D.subjects.push({id:'histgeo', name:'Histoire-Géographie', color:'#0ea5e9', ready:true});
+  D.subjects.forEach(function(s){ if(s.id === 'histgeo') s.ready = true; });
+  D.modules.histgeo = D.modules.histgeo || [];
+  if(!D.modules.histgeo.some(function(mm){ return mm.id === 'prog5histgeo'; })) D.modules.histgeo.push({id:'prog5histgeo', title:'Le Moyen Âge', desc:'Histoire : Le Moyen Âge — Christianisme et féodalité', ic:'H', color:'#0ea5e9'});
+  if(!D.subjects.some(function(s){ return s.id === 'anglais'; })) D.subjects.push({id:'anglais', name:'Anglais', color:'#10b981', ready:true});
+  D.subjects.forEach(function(s){ if(s.id === 'anglais') s.ready = true; });
+  D.modules.anglais = D.modules.anglais || [];
+  if(!D.modules.anglais.some(function(mm){ return mm.id === 'prog5anglais'; })) D.modules.anglais.push({id:'prog5anglais', title:'Prétérit simple', desc:'Grammaire : Prétérit simple — Réguliers et irréguliers', ic:'A', color:'#10b981'});
+  if(!D.subjects.some(function(s){ return s.id === 'svt'; })) D.subjects.push({id:'svt', name:'SVT', color:'#84cc16', ready:true});
+  D.subjects.forEach(function(s){ if(s.id === 'svt') s.ready = true; });
+  D.modules.svt = D.modules.svt || [];
+  if(!D.modules.svt.some(function(mm){ return mm.id === 'prog5svt'; })) D.modules.svt.push({id:'prog5svt', title:'Tectonique des plaques', desc:'Tectonique des plaques', ic:'S', color:'#84cc16'});
+  if(!D.subjects.some(function(s){ return s.id === 'phychim'; })) D.subjects.push({id:'phychim', name:'Physique-Chimie', color:'#a855f7', ready:true});
+  D.subjects.forEach(function(s){ if(s.id === 'phychim') s.ready = true; });
+  D.modules.phychim = D.modules.phychim || [];
+  if(!D.modules.phychim.some(function(mm){ return mm.id === 'prog5phychim'; })) D.modules.phychim.push({id:'prog5phychim', title:'La matière', desc:'La matière — États et changements d’état', ic:'P', color:'#a855f7'});
+  if(!D.subjects.some(function(s){ return s.id === 'emc'; })) D.subjects.push({id:'emc', name:'EMC', color:'#ec4899', ready:true});
+  D.subjects.forEach(function(s){ if(s.id === 'emc') s.ready = true; });
+  D.modules.emc = D.modules.emc || [];
+  if(!D.modules.emc.some(function(mm){ return mm.id === 'prog5emc'; })) D.modules.emc.push({id:'prog5emc', title:'Égalité et discriminations', desc:'Égalité et discriminations', ic:'E', color:'#ec4899'});
+  if(!D.subjects.some(function(s){ return s.id === 'espagnol'; })) D.subjects.push({id:'espagnol', name:'Espagnol', color:'#ef4444', ready:true});
+  D.subjects.forEach(function(s){ if(s.id === 'espagnol') s.ready = true; });
+  D.modules.espagnol = D.modules.espagnol || [];
+  if(!D.modules.espagnol.some(function(mm){ return mm.id === 'prog5espagnol'; })) D.modules.espagnol.push({id:'prog5espagnol', title:'Présent de l’indicatif', desc:'Présent de l’indicatif — verbes réguliers', ic:'E', color:'#ef4444'});
+  if(!D.subjects.some(function(s){ return s.id === 'techno'; })) D.subjects.push({id:'techno', name:'Technologie', color:'#64748b', ready:true});
+  D.subjects.forEach(function(s){ if(s.id === 'techno') s.ready = true; });
+  D.modules.techno = D.modules.techno || [];
+  if(!D.modules.techno.some(function(mm){ return mm.id === 'prog5techno'; })) D.modules.techno.push({id:'prog5techno', title:'Objets techniques', desc:'Objets techniques — besoin, fonction, évolution', ic:'T', color:'#64748b'});
+  push('fiches', {
+    prog5francais: ['<h2>Fiche — Grammaire : La phrase complexe — coordination et subordination</h2>', '<p>Proposition principale et propositions subordonnées. Subordination relative : qui, que, dont, où — fonctions (épithète, attribut).</p>', '<p>Subordination conjonctive complétive (que + subjonctif ou indicatif). Coordination : conjonctions de coordination (mais, ou, et, donc, or, ni, car).</p>', '<p>Juxtaposition. Analyse syntaxique de phrases complexes.</p>'],
+    prog5maths: ['<h2>Fiche — Nombres relatifs — Addition, soustraction, multiplication</h2>', '<p>Nombres relatifs : opposé, valeur absolue, repérage sur une droite graduée, comparaison. Addition et soustraction de relatifs, rôle des parenthèses.</p>', '<p>Problèmes en contexte (température, altitude, solde).</p>'],
+    prog5histgeo: ['<h2>Fiche — Histoire : Le Moyen Âge — Christianisme et féodalité</h2>', '<p>Chute de l’Empire romain d’Occident (476). Église : pape, cathédrale, croisades, clergé séculier/régulier.</p>', '<p>Féodalité : seigneur, vassal, serf, château fort. Charlemagne et l’Empire carolingien.</p>'],
+    prog5anglais: ['<h2>Fiche — Grammaire : Prétérit simple — Réguliers et irréguliers</h2>', '<p>Formation régulière : V + -ed. Doublement de la consonne finale.</p>', '<p>Irréguliers fréquents (go/went, see/saw, have/had, do/did, come/came). Questions (did + base) et négations (didn’t).</p>', '<p>Marqueurs : yesterday, last week, ago.</p>'],
+    prog5svt: ['<h2>Fiche — Tectonique des plaques</h2>', '<p>Plaques lithosphériques : mouvement (5-10 cm/an). Dorsales (expansion océanique), fosses de subduction, zones de collision.</p>', '<p>Preuve : fossiles, mesures GPS, symétrie magnétique. Formation des chaînes de montagnes (Alpes, Himalayas).</p>'],
+    prog5phychim: ['<h2>Fiche — La matière — États et changements d’état</h2>', '<p>Les trois états de la matière : solide, liquide, gazeux. Changements d’état : fusion, solidification, vaporisation, liquéfaction, sublimation.</p>', '<p>Température de changement d’état (palier). Conservation de la masse.</p>', '<p>Modèle particulaire : arrangement des atomes/molécules.</p>'],
+    prog5emc: ['<h2>Fiche — Égalité et discriminations</h2>', '<p>EMC 5e : égalité en droits, égalité femmes-hommes et parité, discriminations, racisme et antisémitisme, harcèlement scolaire, Défenseur des droits, inclusion.</p>'],
+    prog5espagnol: ['<h2>Fiche — Présent de l’indicatif — verbes réguliers</h2>', '<p>Espagnol 5e : présent des verbes réguliers en -ar, -er, -ir, terminaisons, pronoms sujets, vouvoiement avec usted et ustedes.</p>'],
+    prog5techno: ['<h2>Fiche — Objets techniques — besoin, fonction, évolution</h2>', '<p>Technologie 5e : objet et système technique, besoin, fonction d’usage, principe technique, familles et lignées, invention et innovation, critères de choix, indice de réparabilité.</p>']
+  });
+  push('lessons', {
+    prog5francais: ['<h2>Fiche — Grammaire : La phrase complexe — coordination et subordination</h2>', '<p>Proposition principale et propositions subordonnées. Subordination relative : qui, que, dont, où — fonctions (épithète, attribut).</p>', '<p>Subordination conjonctive complétive (que + subjonctif ou indicatif). Coordination : conjonctions de coordination (mais, ou, et, donc, or, ni, car).</p>', '<p>Juxtaposition. Analyse syntaxique de phrases complexes.</p>'],
+    prog5maths: ['<h2>Fiche — Nombres relatifs — Addition, soustraction, multiplication</h2>', '<p>Nombres relatifs : opposé, valeur absolue, repérage sur une droite graduée, comparaison. Addition et soustraction de relatifs, rôle des parenthèses.</p>', '<p>Problèmes en contexte (température, altitude, solde).</p>'],
+    prog5histgeo: ['<h2>Fiche — Histoire : Le Moyen Âge — Christianisme et féodalité</h2>', '<p>Chute de l’Empire romain d’Occident (476). Église : pape, cathédrale, croisades, clergé séculier/régulier.</p>', '<p>Féodalité : seigneur, vassal, serf, château fort. Charlemagne et l’Empire carolingien.</p>'],
+    prog5anglais: ['<h2>Fiche — Grammaire : Prétérit simple — Réguliers et irréguliers</h2>', '<p>Formation régulière : V + -ed. Doublement de la consonne finale.</p>', '<p>Irréguliers fréquents (go/went, see/saw, have/had, do/did, come/came). Questions (did + base) et négations (didn’t).</p>', '<p>Marqueurs : yesterday, last week, ago.</p>'],
+    prog5svt: ['<h2>Fiche — Tectonique des plaques</h2>', '<p>Plaques lithosphériques : mouvement (5-10 cm/an). Dorsales (expansion océanique), fosses de subduction, zones de collision.</p>', '<p>Preuve : fossiles, mesures GPS, symétrie magnétique. Formation des chaînes de montagnes (Alpes, Himalayas).</p>'],
+    prog5phychim: ['<h2>Fiche — La matière — États et changements d’état</h2>', '<p>Les trois états de la matière : solide, liquide, gazeux. Changements d’état : fusion, solidification, vaporisation, liquéfaction, sublimation.</p>', '<p>Température de changement d’état (palier). Conservation de la masse.</p>', '<p>Modèle particulaire : arrangement des atomes/molécules.</p>'],
+    prog5emc: ['<h2>Fiche — Égalité et discriminations</h2>', '<p>EMC 5e : égalité en droits, égalité femmes-hommes et parité, discriminations, racisme et antisémitisme, harcèlement scolaire, Défenseur des droits, inclusion.</p>'],
+    prog5espagnol: ['<h2>Fiche — Présent de l’indicatif — verbes réguliers</h2>', '<p>Espagnol 5e : présent des verbes réguliers en -ar, -er, -ir, terminaisons, pronoms sujets, vouvoiement avec usted et ustedes.</p>'],
+    prog5techno: ['<h2>Fiche — Objets techniques — besoin, fonction, évolution</h2>', '<p>Technologie 5e : objet et système technique, besoin, fonction d’usage, principe technique, familles et lignées, invention et innovation, critères de choix, indice de réparabilité.</p>']
+  });
+})();
