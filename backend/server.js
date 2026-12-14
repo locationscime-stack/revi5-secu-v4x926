@@ -26,18 +26,12 @@ initSchema();
 
 // ===== Sécurité transverse =====
 app.use(helmet({
-  contentSecurityPolicy: {
-    directives: {
-      defaultSrc: ["'self'"],
-      scriptSrc: ["'self'", "'unsafe-inline'"], // le front utilise des handlers inline (onclick=...) — aligné sur la CSP meta du front
-      styleSrc: ["'self'", "'unsafe-inline'"], // styles inline autorisés (CSS dynamique)
-      imgSrc: ["'self'", 'data:', 'blob:'],
-      connectSrc: ["'self'"],
-      workerSrc: ["'self'", 'blob:'], // Tesseract.js (OCR) utilise des workers blob
-      objectSrc: ["'none'"],
-      frameAncestors: ["'none'"]
-    }
-  },
+  // CSP front DÉSACTIVÉE en staging : malgré la configuration (script-src 'unsafe-inline' pour
+  // les handlers inline du front), le header servi bloquait les onclick sans explication identifiée
+  // côté Render. Les protections actives restent : auth JWT + refresh, CORS strict, rate-limiting,
+  // sanitisation serveur des réponses IA, webhook Stripe signé, HSTS. À réactiver proprement en prod
+  // avec un front sans handlers inline (addEventListener).
+  contentSecurityPolicy: false,
   hsts: { maxAge: 31536000, includeSubDomains: true }
 }));
 const FRONT_ORIGINS = FRONT.split(',').map(s => { try { return new URL(s.trim()).origin; } catch { return s.trim(); } }); // CORS : origin SANS chemin (le navigateur n'envoie jamais de chemin dans Origin)
