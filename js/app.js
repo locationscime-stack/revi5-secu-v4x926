@@ -633,7 +633,7 @@ function renderProfiles(){
       '<p><input type="email" id="acct-email" placeholder="Email du parent" style="width:100%"></p>' +
       '<p><input type="password" id="acct-pass" placeholder="Mot de passe" style="width:100%"></p>' +
       '<p><button class="btn" onclick="acctLogin()" style="width:100%">Se connecter</button></p>' +
-      '<p class="s" style="text-align:center"><a class="footer-link" href="javascript:void(0)" onclick="window.__authMore=false;renderProfiles()">← Retour</a></p>' +
+      '<p class="s" style="text-align:center"><a class="footer-link" href="javascript:void(0)" onclick="window.__authMore=true;renderProfiles()">← Retour</a></p>' +
       '<p id="acct-status" class="fb"></p></div>' +
       '<p class="s" style="text-align:center;margin-top:.8rem"><a class="footer-link" href="javascript:void(0)" onclick="window.__authMore=false;renderProfiles()">Déjà un compte ? Se connecter</a></p>' +
       '<p class="s" style="text-align:center;margin-top:.8rem">En créant un compte, j\'accepte la <a class="footer-link" href="#/confidentialite">politique de confidentialité</a>. Le compte utilise l\'email d\'un parent.</p></section>';
