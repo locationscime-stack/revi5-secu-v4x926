@@ -436,3 +436,931 @@ daily: { bonus: 2, items: [
     prog4techno: ['<h2>Fiche — Chaîne d’énergie — alimenter, convertir</h2>', '<p>Technologie 4e : chaîne d’énergie, fonctions alimenter, distribuer, convertir, transmettre, convertisseurs, rendement, engrenages et rapport de transmission, schéma bloc.</p>']
   });
 })();
+
+/* ===== Ajout : exercices progresschool.fr — 5 QCM + 5 champs à trous par fiche ===== */
+(function(){
+  var D = window.DATA4;
+  D.generic = D.generic || {};
+  var add = function(items){ Object.keys(items).forEach(function(id){ if(!D.generic[id]) D.generic[id] = items[id]; }); };
+  add(
+{
+  "prog4maths": {
+    "lists": [
+      {
+        "type": "choice",
+        "title": "Question de cours",
+        "items": [
+          {
+            "q": "(a+b)(c+d) développé donne :",
+            "opts": [
+              "ac+ad+bc+bd",
+              "ac+bd",
+              "a+b+c+d"
+            ],
+            "a": 0,
+            "e": "Double distributivité."
+          },
+          {
+            "q": "(a+b)² est égal à :",
+            "opts": [
+              "a²+2ab+b²",
+              "a²+b²",
+              "a²+b²+2"
+            ],
+            "a": 0,
+            "e": "Identité remarquable."
+          },
+          {
+            "q": "(a-b)(a+b) est égal à :",
+            "opts": [
+              "a²-b²",
+              "a²+b²",
+              "a²-2ab+b²"
+            ],
+            "a": 0,
+            "e": "Différence de carrés."
+          },
+          {
+            "q": "Factoriser x² + 5x : ",
+            "opts": [
+              "x(x+5)",
+              "(x+5)²",
+              "x²(5x)"
+            ],
+            "a": 0,
+            "e": "Facteur commun x."
+          },
+          {
+            "q": "Factoriser 4x² - 9 : ",
+            "opts": [
+              "(2x-3)(2x+3)",
+              "(4x-9)(4x+9)",
+              "(2x-3)²"
+            ],
+            "a": 0,
+            "e": "a²-b² avec a=2x, b=3."
+          }
+        ]
+      },
+      {
+        "type": "fill",
+        "title": "À retenir",
+        "items": [
+          {
+            "s": "(a+b)² = a² + {} + b².",
+            "a": [
+              "2ab"
+            ],
+            "e": "Le double produit."
+          },
+          {
+            "s": "(a-b)² = a² - 2ab + {}.",
+            "a": [
+              "b²",
+              "b2"
+            ],
+            "e": "Identité remarquable."
+          },
+          {
+            "s": "(a-b)(a+b) = a² - {}.",
+            "a": [
+              "b²",
+              "b2"
+            ],
+            "e": "Différence de deux carrés."
+          },
+          {
+            "s": "Pour factoriser x² + 7x, on cherche le facteur commun {}.",
+            "a": [
+              "x"
+            ],
+            "e": "x(x+7)."
+          },
+          {
+            "s": "Factoriser 9x² - 16 : (3x - {})(3x + 4).",
+            "a": [
+              "4"
+            ],
+            "e": "Car 16 = 4²."
+          }
+        ]
+      }
+    ]
+  },
+  "prog4francais": {
+    "lists": [
+      {
+        "type": "choice",
+        "title": "Question de cours",
+        "items": [
+          {
+            "q": "Le conditionnel exprime notamment :",
+            "opts": [
+              "l'hypothèse, la politesse",
+              "l'ordre direct",
+              "le passé lointain"
+            ],
+            "a": 0,
+            "e": "Valeurs du conditionnel."
+          },
+          {
+            "q": "« Que tu viennes » : « viennes » est au :",
+            "opts": [
+              "subjonctif",
+              "indicatif",
+              "impératif"
+            ],
+            "a": 0,
+            "e": "Subjonctif présent."
+          },
+          {
+            "q": "L'impératif n'a pas :",
+            "opts": [
+              "de sujet exprimé",
+              "de verbe",
+              "de négation possible"
+            ],
+            "a": 0,
+            "e": "Sous-entendu."
+          },
+          {
+            "q": "Le gérondif se forme avec :",
+            "opts": [
+              "en + participe présent",
+              "à + infinitif",
+              "que + subjonctif"
+            ],
+            "a": 0,
+            "e": "En courant."
+          },
+          {
+            "q": "« Il faut que je parte » : subjonctif après :",
+            "opts": [
+              "un verbe de volonté",
+              "une certitude",
+              "un récit au passé"
+            ],
+            "a": 0,
+            "e": "Falloir impose le subjonctif."
+          }
+        ]
+      },
+      {
+        "type": "fill",
+        "title": "À retenir",
+        "items": [
+          {
+            "s": "Le conditionnel sert à exprimer une {} ou un souhait poli.",
+            "a": [
+              "hypothèse"
+            ],
+            "e": "Je voudrais…"
+          },
+          {
+            "s": "Le {} s'emploie après « bien que », « pour que », « il faut que ».",
+            "a": [
+              "subjonctif"
+            ],
+            "e": "Emplois classiques."
+          },
+          {
+            "s": "L'{}, présent donne des ordres : Mange !",
+            "a": [
+              "impératif",
+              "imperatif"
+            ],
+            "e": "Sans sujet."
+          },
+          {
+            "s": "Le participe présent se termine en -{} : « chantant ».",
+            "a": [
+              "ant"
+            ],
+            "e": "En -ant."
+          },
+          {
+            "s": "Le {} présent se forme avec « en » + participe présent.",
+            "a": [
+              "gérondif",
+              "gerondif"
+            ],
+            "e": "En chantant."
+          }
+        ]
+      }
+    ]
+  },
+  "prog4anglais": {
+    "lists": [
+      {
+        "type": "choice",
+        "title": "Question de cours",
+        "items": [
+          {
+            "q": "I ___ never been to London.",
+            "opts": [
+              "have",
+              "has",
+              "am"
+            ],
+            "a": 0,
+            "e": "Have + participe passé."
+          },
+          {
+            "q": "« yet » signifie, dans une question :",
+            "opts": [
+              "déjà / enfin",
+              "jamais",
+              "toujours"
+            ],
+            "a": 0,
+            "e": "Have you finished yet ?"
+          },
+          {
+            "q": "Le present perfect se forme avec :",
+            "opts": [
+              "have/has + participe passé",
+              "did + base verbale",
+              "will + base verbale"
+            ],
+            "a": 0,
+            "e": "Auxiliaire have."
+          },
+          {
+            "q": "« since 2020 » indique :",
+            "opts": [
+              "le point de départ d'une durée",
+              "une durée totale",
+              "le futur"
+            ],
+            "a": 0,
+            "e": "Depuis 2020."
+          },
+          {
+            "q": "Le prétérit s'emploie pour une action :",
+            "opts": [
+              "datée et révolue",
+              "liée au présent",
+              "future"
+            ],
+            "a": 0,
+            "e": "Yesterday, last year."
+          }
+        ]
+      },
+      {
+        "type": "fill",
+        "title": "À retenir",
+        "items": [
+          {
+            "s": "She {} gone to school. (present perfect)",
+            "a": [
+              "has"
+            ],
+            "e": "3e personne : has."
+          },
+          {
+            "s": "{} = jamais (dans « I have never… »).",
+            "a": [
+              "never"
+            ],
+            "e": "Expérience de vie."
+          },
+          {
+            "s": "Have you finished {} ? (pas encore)",
+            "a": [
+              "yet"
+            ],
+            "e": "Enfin, déjà pas."
+          },
+          {
+            "s": "I have lived here {} ten years.",
+            "a": [
+              "for"
+            ],
+            "e": "Durée : for."
+          },
+          {
+            "s": "I have lived here {} 2010.",
+            "a": [
+              "since"
+            ],
+            "e": "Point de départ : since."
+          }
+        ]
+      }
+    ]
+  },
+  "prog4svt": {
+    "lists": [
+      {
+        "type": "choice",
+        "title": "Question de cours",
+        "items": [
+          {
+            "q": "L'ADN a la forme d'une :",
+            "opts": [
+              "double hélice",
+              "simple hélice",
+              "sphère"
+            ],
+            "a": 0,
+            "e": "Découverte de Watson et Crick."
+          },
+          {
+            "q": "Dans l'ADN, A s'apparie avec :",
+            "opts": [
+              "T",
+              "G",
+              "C"
+            ],
+            "a": 0,
+            "e": "Adénine-thymine."
+          },
+          {
+            "q": "L'humain possède {} paires de chromosomes.",
+            "opts": [
+              "23",
+              "46",
+              "12"
+            ],
+            "a": 0,
+            "e": "46 chromosomes = 23 paires."
+          },
+          {
+            "q": "La mitose est une division :",
+            "opts": [
+              "conforme (2 cellules identiques)",
+              "réductive",
+              "sexuée"
+            ],
+            "a": 0,
+            "e": "Copie identique."
+          },
+          {
+            "q": "Un gène est :",
+            "opts": [
+              "une séquence d'ADN qui code une protéine",
+              "une cellule",
+              "un chromosome entier"
+            ],
+            "a": 0,
+            "e": "Portion d'ADN."
+          }
+        ]
+      },
+      {
+        "type": "fill",
+        "title": "À retenir",
+        "items": [
+          {
+            "s": "L'ADN est une molécule en {} hélice.",
+            "a": [
+              "double"
+            ],
+            "e": "Deux brins."
+          },
+          {
+            "s": "Les {} s'apparient : A-T et G-C.",
+            "a": [
+              "bases"
+            ],
+            "e": "Quatre bases azotées."
+          },
+          {
+            "s": "Les chromosomes sont dans le {} de la cellule.",
+            "a": [
+              "noyau"
+            ],
+            "e": "Ils portent l'information génétique."
+          },
+          {
+            "s": "La {} produit deux cellules identiques.",
+            "a": [
+              "mitose"
+            ],
+            "e": "Division cellulaire."
+          },
+          {
+            "s": "L'ensemble des chromosomes d'un individu s'appelle le {}.",
+            "a": [
+              "caryotype"
+            ],
+            "e": "Photo des chromosomes."
+          }
+        ]
+      }
+    ]
+  },
+  "prog4espagnol": {
+    "lists": [
+      {
+        "type": "choice",
+        "title": "Question de cours",
+        "items": [
+          {
+            "q": "« querer » au présent (yo) donne :",
+            "opts": [
+              "quiero",
+              "queremos",
+              "quero"
+            ],
+            "a": 0,
+            "e": "Diphtongue e→ie."
+          },
+          {
+            "q": "« poder » (yo) :",
+            "opts": [
+              "puedo",
+              "podo",
+              "puedos"
+            ],
+            "a": 0,
+            "e": "Diphtongue o→ue."
+          },
+          {
+            "q": "« tener » (yo) :",
+            "opts": [
+              "tengo",
+              "teno",
+              "tiene"
+            ],
+            "a": 0,
+            "e": "1re personne en -go."
+          },
+          {
+            "q": "Les verbes à diphtongue changent :",
+            "opts": [
+              "à la racine",
+              "à la terminaison",
+              "jamais"
+            ],
+            "a": 0,
+            "e": "e→ie, o→ue."
+          },
+          {
+            "q": "« hacer » (yo) :",
+            "opts": [
+              "hago",
+              "haco",
+              "hace"
+            ],
+            "a": 0,
+            "e": "Irrégulier en -go."
+          }
+        ]
+      },
+      {
+        "type": "fill",
+        "title": "À retenir",
+        "items": [
+          {
+            "s": "Quer(o) → qu{} : diphtongue e→ie.",
+            "a": [
+              "iero"
+            ],
+            "e": "Yo quiero."
+          },
+          {
+            "s": "Pod(o) → p{} : diphtongue o→ue.",
+            "a": [
+              "uedo"
+            ],
+            "e": "Yo puedo."
+          },
+          {
+            "s": "Tener → t{} (yo) : 1re personne en -go.",
+            "a": [
+              "engo"
+            ],
+            "e": "Yo tengo."
+          },
+          {
+            "s": "Hacer → h{} : irrégulier en -go.",
+            "a": [
+              "ago"
+            ],
+            "e": "Yo hago."
+          },
+          {
+            "s": "Les verbes en -{} du type « conocer » font « conozco ».",
+            "a": [
+              "cer"
+            ],
+            "e": "Première personne en -zco."
+          }
+        ]
+      }
+    ]
+  },
+  "prog4histgeo": {
+    "lists": [
+      {
+        "type": "choice",
+        "title": "Question de cours",
+        "items": [
+          {
+            "q": "Montesquieu défend :",
+            "opts": [
+              "la séparation des pouvoirs",
+              "la monarchie absolue",
+              "l'esclavage"
+            ],
+            "a": 0,
+            "e": "Exécutif, législatif, judiciaire."
+          },
+          {
+            "q": "La DDHC est adoptée en :",
+            "opts": [
+              "1789",
+              "1799",
+              "1776"
+            ],
+            "a": 0,
+            "e": "26 août 1789."
+          },
+          {
+            "q": "« Contrat social » est écrit par :",
+            "opts": [
+              "Rousseau",
+              "Voltaire",
+              "Diderot"
+            ],
+            "a": 0,
+            "e": "Souveraineté du peuple."
+          },
+          {
+            "q": "La Révolution américaine commence en :",
+            "opts": [
+              "1775",
+              "1789",
+              "1815"
+            ],
+            "a": 0,
+            "e": "Indépendance en 1783."
+          },
+          {
+            "q": "Le Code civil est l'œuvre de :",
+            "opts": [
+              "Napoléon",
+              "Louis XIV",
+              "Robespierre"
+            ],
+            "a": 0,
+            "e": "1804."
+          }
+        ]
+      },
+      {
+        "type": "fill",
+        "title": "À retenir",
+        "items": [
+          {
+            "s": "Les philosophes des {} critiquent l'absolutisme.",
+            "a": [
+              "Lumières",
+              "Lumieres"
+            ],
+            "e": "XVIIIe siècle."
+          },
+          {
+            "s": "La Déclaration des droits de l'homme et du citoyen date de {}.",
+            "a": [
+              "1789"
+            ],
+            "e": "Base de la citoyenneté moderne."
+          },
+          {
+            "s": "Rousseau écrit Du contrat {}.",
+            "a": [
+              "social"
+            ],
+            "e": "Le peuple est souverain."
+          },
+          {
+            "s": "En 1776, les colonies américaines déclarent leur {}.",
+            "a": [
+              "indépendance",
+              "independance"
+            ],
+            "e": "Face à l'Angleterre."
+          },
+          {
+            "s": "Napoléon fait rédiger le Code {} en 1804.",
+            "a": [
+              "civil"
+            ],
+            "e": "Égalité civile."
+          }
+        ]
+      }
+    ]
+  },
+  "prog4phychim": {
+    "lists": [
+      {
+        "type": "choice",
+        "title": "Question de cours",
+        "items": [
+          {
+            "q": "Le noyau d'un atome contient :",
+            "opts": [
+              "des protons et des neutrons",
+              "des électrons",
+              "des ions"
+            ],
+            "a": 0,
+            "e": "Nucléons."
+          },
+          {
+            "q": "Le numéro atomique Z correspond :",
+            "opts": [
+              "au nombre de protons",
+              "au nombre de neutrons",
+              "à la masse"
+            ],
+            "a": 0,
+            "e": "Il définit l'élément."
+          },
+          {
+            "q": "Un ion positif est :",
+            "opts": [
+              "un cation",
+              "un anion",
+              "un neutron"
+            ],
+            "a": 0,
+            "e": "Perte d'électrons."
+          },
+          {
+            "q": "Les électrons se trouvent :",
+            "opts": [
+              "autour du noyau",
+              "dans le noyau",
+              "nulle part"
+            ],
+            "a": 0,
+            "e": "Sur des couches."
+          },
+          {
+            "q": "La formule H₂O est :",
+            "opts": [
+              "une formule brute",
+              "une formule développée"
+            ],
+            "a": 0,
+            "e": "Symboles et indices."
+          }
+        ]
+      },
+      {
+        "type": "fill",
+        "title": "À retenir",
+        "items": [
+          {
+            "s": "L'atome est fait d'un {} et d'électrons.",
+            "a": [
+              "noyau"
+            ],
+            "e": "Protons et neutrons dedans."
+          },
+          {
+            "s": "Un ion négatif s'appelle un {}.",
+            "a": [
+              "anion"
+            ],
+            "e": "Gain d'électrons."
+          },
+          {
+            "s": "Un ion positif s'appelle un {}.",
+            "a": [
+              "cation"
+            ],
+            "e": "Perte d'électrons."
+          },
+          {
+            "s": "La formule {} représente l'eau.",
+            "a": [
+              "H₂O",
+              "H2O"
+            ],
+            "e": "Deux H, un O."
+          },
+          {
+            "s": "Les électrons se répartissent sur des {} (K, L, M).",
+            "a": [
+              "couches"
+            ],
+            "e": "Structure électronique."
+          }
+        ]
+      }
+    ]
+  },
+  "prog4emc": {
+    "lists": [
+      {
+        "type": "choice",
+        "title": "Question de cours",
+        "items": [
+          {
+            "q": "Un État de droit signifie :",
+            "opts": [
+              "tous sont soumis à la loi, y compris l'État",
+              "l'État est au-dessus des lois",
+              "les juges élus gouvernent"
+            ],
+            "a": 0,
+            "e": "Pouvoirs limités par le droit."
+          },
+          {
+            "q": "Au sommet de la hiérarchie des normes se trouve :",
+            "opts": [
+              "la Constitution",
+              "le règlement du collège",
+              "un arrêté municipal"
+            ],
+            "a": 0,
+            "e": "Bloc de constitutionnalité."
+          },
+          {
+            "q": "Le Conseil constitutionnel :",
+            "opts": [
+              "vérifie la conformité des lois à la Constitution",
+              "juge les vols",
+              "gouverne le pays"
+            ],
+            "a": 0,
+            "e": "Contrôle a posteriori (QPC)."
+          },
+          {
+            "q": "La CEDH protège :",
+            "opts": [
+              "les droits de l'homme en Europe",
+              "le commerce",
+              "l'environnement"
+            ],
+            "a": 0,
+            "e": "Cour européenne des droits de l'homme."
+          },
+          {
+            "q": "Une liberté peut être limitée :",
+            "opts": [
+              "par la loi, pour l'ordre public",
+              "par un particulier",
+              "jamais"
+            ],
+            "a": 0,
+            "e": "Limites légales."
+          }
+        ]
+      },
+      {
+        "type": "fill",
+        "title": "À retenir",
+        "items": [
+          {
+            "s": "Dans un État de {}, même l'État obéit à la loi.",
+            "a": [
+              "droit"
+            ],
+            "e": "Primauté du droit."
+          },
+          {
+            "s": "La {} est au sommet de la hiérarchie des normes.",
+            "a": [
+              "Constitution",
+              "constitution"
+            ],
+            "e": "Texte suprême."
+          },
+          {
+            "s": "Le Conseil {} vérifie les lois.",
+            "a": [
+              "constitutionnel"
+            ],
+            "e": "Saisine par QPC."
+          },
+          {
+            "s": "Les {} individuelles sont garanties (aller, venir, s'exprimer).",
+            "a": [
+              "libertés",
+              "libertes"
+            ],
+            "e": "Sous réserve de la loi."
+          },
+          {
+            "s": "La CEDH siège à {}.",
+            "a": [
+              "Strasbourg"
+            ],
+            "e": "Cour européenne."
+          }
+        ]
+      }
+    ]
+  },
+  "prog4techno": {
+    "lists": [
+      {
+        "type": "choice",
+        "title": "Question de cours",
+        "items": [
+          {
+            "q": "La chaîne d'énergie commence par la fonction :",
+            "opts": [
+              "alimenter",
+              "distribuer",
+              "communiquer"
+            ],
+            "a": 0,
+            "e": "Source d'énergie."
+          },
+          {
+            "q": "La fonction « convertir » transforme :",
+            "opts": [
+              "l'énergie en une autre forme",
+              "l'information en énergie",
+              "rien"
+            ],
+            "a": 0,
+            "e": "Ex : moteur."
+          },
+          {
+            "q": "Le rendement d'un convertisseur est :",
+            "opts": [
+              "l'énergie utile / énergie absorbée",
+              "l'énergie perdue",
+              "la puissance"
+            ],
+            "a": 0,
+            "e": "Toujours < 1."
+          },
+          {
+            "q": "Un engrenage sert à :",
+            "opts": [
+              "transmettre et transformer un mouvement",
+              "stocker l'énergie",
+              "acquérir une information"
+            ],
+            "a": 0,
+            "e": "Transmission."
+          },
+          {
+            "q": "La chaîne d'information n'est pas :",
+            "opts": [
+              "alimenter",
+              "acquérir",
+              "communiquer"
+            ],
+            "a": 0,
+            "e": "Alimenter appartient à la chaîne d'énergie."
+          }
+        ]
+      },
+      {
+        "type": "fill",
+        "title": "À retenir",
+        "items": [
+          {
+            "s": "Les fonctions de la chaîne d'énergie : alimenter, distribuer, {}, transmettre.",
+            "a": [
+              "convertir"
+            ],
+            "e": "Transformation."
+          },
+          {
+            "s": "Le {} = énergie utile / énergie absorbée.",
+            "a": [
+              "rendement"
+            ],
+            "e": "Toujours inférieur à 1."
+          },
+          {
+            "s": "Les engrenages font partie de la fonction {}.",
+            "a": [
+              "transmettre"
+            ],
+            "e": "Transmission du mouvement."
+          },
+          {
+            "s": "La chaîne d'information : acquérir, {}, communiquer.",
+            "a": [
+              "traiter"
+            ],
+            "e": "Le microcontrôleur traite."
+          },
+          {
+            "s": "Dans un schéma bloc, chaque fonction est représentée par un {}.",
+            "a": [
+              "rectangle"
+            ],
+            "e": "Blocs reliés."
+          }
+        ]
+      }
+    ]
+  }
+}
+  );
+})();
