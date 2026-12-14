@@ -15,6 +15,21 @@ const FRONT = String(process.env.FRONT_ORIGIN || 'http://localhost:8080').split(
 // l'application : sur GitHub Pages il faut donc rajouter le chemin du site.
 const FRONT_APP = FRONT.indexOf('github.io') !== -1 ? FRONT + '/revi5-secu-v4x926' : FRONT;
 
+// Base de redirection : l'origine d'où part réellement le paiement (en-tête Origin),
+// si elle figure dans FRONT_ORIGIN ; sinon l'adresse officielle. Ainsi un paiement lancé
+// depuis onrender ramène sur onrender (session conservée), un paiement depuis GitHub
+// Pages ramène sur le bon chemin du site.
+function redirectBase(req) {
+  try {
+    var origin = String(req.headers.origin || '').replace(/\/$/, '');
+    var allowed = String(process.env.FRONT_ORIGIN || '').split(',').map(function (s) { return s.trim(); }).filter(Boolean);
+    if (origin && allowed.indexOf(origin) !== -1) {
+      return origin.indexOf('github.io') !== -1 ? origin + '/revi5-secu-v4x926' : origin;
+    }
+  } catch (e) {}
+  return FRONT_APP;
+}
+
 // POST /api/payment/checkout  { priceId } → abonnement OU { type:'points', amountEur, enseigne } → achat de points (1 € = 100 pts, commission 20 % intégrée au montant)
 router.post('/checkout', requireAuth, async (req, res) => {
   try {
@@ -32,8 +47,8 @@ router.post('/checkout', requireAuth, async (req, res) => {
       const session = await stripe.checkout.sessions.create({
         mode: 'payment',
         line_items: [{ price_data: { currency: 'eur', unit_amount: total, product_data: { name: 'Révi — ' + points + ' Révi points (' + (body.enseigne || 'crédit gaming') + ')' } }, quantity: 1 }],
-        success_url: FRONT_APP + '/?payment=success',
-        cancel_url: FRONT_APP + '/?payment=cancel',
+        success_url: redirectBase(req) + '/?payment=success',
+        cancel_url: redirectBase(req) + '/?payment=cancel',
         client_reference_id: req.userId,
         metadata: { kind: 'points', points: String(points), enseigne: String(body.enseigne || ''), niveau: String(body.niveau || '') }
       });
@@ -45,8 +60,8 @@ router.post('/checkout', requireAuth, async (req, res) => {
     const session = await stripe.checkout.sessions.create({
       mode: 'subscription',
       line_items: [{ price: priceId, quantity: 1 }],
-      success_url: FRONT_APP + '/?payment=success',
-      cancel_url: FRONT_APP + '/?payment=cancel',
+      success_url: redirectBase(req) + '/?payment=success',
+      cancel_url: redirectBase(req) + '/?payment=cancel',
       client_reference_id: req.userId,
       subscription_data: { trial_period_days: 7 }
     });
