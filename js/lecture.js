@@ -9,7 +9,7 @@ function $(id){ return document.getElementById(id); }
 function app(){ return $('app'); }
 function esc(s){ return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
 
-var LECT = { img: null, texte: '', niveau: 1, taille: 20, interligne: 1.8, lu: 0, ficheDebloquee: false, fiche: null, tts: null, motEnCours: -1 };
+var LECT = { id: '', img: null, texte: '', niveau: 1, taille: 20, interligne: 1.8, lu: 0, ficheDebloquee: false, fiche: null, tts: null, motEnCours: -1 };
 
 window.renderLecture = function () {
   var h = '<h1>📖 Lecture adaptée</h1>' +
@@ -19,9 +19,11 @@ window.renderLecture = function () {
     '</div>' +
     '<div id="lect-previews" style="display:flex;gap:.4rem;flex-wrap:wrap"></div>' +
     '<div class="fb" id="lect-status"></div>' +
-    '<div id="lect-zone"></div>';
+    '<div id="lect-zone"></div>' +
+    '<div id="lect-saved"></div>';
   app().innerHTML = h;
   renderLectZone();
+  lectRenderSaved();
 };
 
 function isQuiet() { try { return localStorage.getItem('revi5-quiet-v1') === '1'; } catch (e) { return false; } }
@@ -74,6 +76,8 @@ function lectureUpload(st) {
   }).then(function (d) {
     LECT.texte = String(d.texte || '').trim();
     LECT.lu = 0; LECT.ficheDebloquee = false; LECT.fiche = null;
+    LECT.id = 'L' + Date.now().toString(36);
+    lectSaveCloud();
     st.className = 'fb ok show';
     st.innerHTML = '✅ Texte extrait (' + LECT.texte.length + ' car.)' +
       (d.avertissements && d.avertissements.length ? ' — ⚠️ ' + esc(d.avertissements.join(' · ')) : '') +
@@ -155,8 +159,63 @@ window.lectFiche = function () {
     if (r.status === 401) throw new Error('Connecte-toi d’abord (compte requis).');
     if (!r.ok) return r.json().catch(function () { return {}; }).then(function (j) { throw new Error(j.error || 'Erreur serveur'); });
     return r.json();
-  }).then(function (f) { LECT.fiche = f; if (el) el.innerHTML = lectFicheHtml(f); })
+  }).then(function (f) { LECT.fiche = f; if (el) el.innerHTML = lectFicheHtml(f); lectSaveCloud(); })
     .catch(function (e) { if (el) el.innerHTML = '❌ ' + String(e.message || e); });
+};
+
+// ---- Sauvegarde des lectures dans le compte (cloud, par profil) ----
+function lectCloud(method, body){
+  var profId = ''; try { profId = localStorage.getItem('revi5-active-v1') || ''; } catch (e) {}
+  if (!profId || profId === 'invite') return Promise.reject(new Error('Compte requis'));
+  var url = (window.API_BASE || '') + '/api/sync/lectures' + (method === 'GET' ? '?profileId=' + encodeURIComponent(profId) : '');
+  return fetch(url, { method: method, credentials: 'include', headers: { 'Content-Type': 'application/json' },
+    body: body ? JSON.stringify(Object.assign({ profileId: profId }, body)) : null });
+}
+function lectSaveCloud(){
+  if (!LECT.id || !LECT.texte) return;
+  lectCloud('POST', { lectId: LECT.id, title: (LECT.texte.slice(0, 60) + (LECT.texte.length > 60 ? '…' : '')), data: { texte: LECT.texte, fiche: LECT.fiche || null } })
+    .then(function (r) { if (!r.ok) throw 0; return r.json(); })
+    .then(function () { var st = $('lect-status'); if (st) { st.innerHTML += ' — 💾 sauvegardée dans ton compte.'; } })
+    .catch(function () {});
+}
+function lectRenderSaved(){
+  var box = $('lect-saved'); if (!box) return;
+  lectCloud('GET', null).then(function (r) { if (!r.ok) throw 0; return r.json(); })
+    .then(function (list) {
+      if (!list || !list.length) { box.innerHTML = ''; return; }
+      var h2 = '<section class="exo"><h2>💾 Mes lectures sauvegardées (compte)</h2>';
+      list.forEach(function (it) {
+        h2 += '<div class="prof-line"><div style="flex:1"><b>' + esc(it.title || 'Lecture') + '</b><br><span class="s">' +
+          (it.updated_at ? new Date(it.updated_at).toLocaleDateString('fr-FR') : '') + ((it.data && it.data.fiche) ? ' — fiche incluse' : '') + '</span></div>' +
+          '<button class="btn sec" data-lid="' + esc(it.lectId) + '" onclick="lectOpen(this.dataset.lid)">Ouvrir</button> ' +
+          '<button class="btn sec" data-lid="' + esc(it.lectId) + '" onclick="lectDel(this.dataset.lid)">Supprimer</button></div>';
+      });
+      box.innerHTML = h2 + '</section>';
+    })
+    .catch(function () { box.innerHTML = ''; });
+}
+window.lectOpen = function (lid) {
+  lectCloud('GET', null).then(function (r) { if (!r.ok) throw 0; return r.json(); })
+    .then(function (list) {
+      for (var i = 0; i < list.length; i++) {
+        if (list[i].lectId === lid) {
+          LECT.id = lid;
+          LECT.texte = String((list[i].data || {}).texte || '');
+          LECT.fiche = (list[i].data || {}).fiche || null;
+          LECT.ficheDebloquee = !!LECT.fiche;
+          LECT.lu = 0; LECT.imgs = [];
+          renderLectZone();
+          var st = $('lect-status'); if (st) { st.className = 'fb ok show'; st.innerHTML = '✅ Lecture rouverte depuis ton compte.'; }
+          return;
+        }
+      }
+    })
+    .catch(function () {});
+};
+window.lectDel = function (lid) {
+  lectCloud('DELETE', { lectId: lid }).then(function (r) { if (!r.ok) throw 0; return r.json(); })
+    .then(function () { lectRenderSaved(); })
+    .catch(function () { alert('Suppression impossible.'); });
 };
 
 // init au chargement : départ TOUJOURS en mode normal (le Mode Zen/Révi Boost se réactive manuellement)
