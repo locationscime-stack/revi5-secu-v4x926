@@ -1352,26 +1352,8 @@ function home(){
   }
   h += '<section class="exo"><h2>Ma progression</h2>' +
     '<div class="pbar"><span style="width:' + pct + '%"></span></div>' +
-    '<p class="score">' + g.pts + ' / ' + g.total + ' Révi points' +
-    (g.pts ? ' — note globale : <b>' + g.note + ' / 20</b> — <b>' + minutesLeft() + ' min</b> de jeu utilisables' : ' — commence à réviser pour gagner du temps de jeu !') +
-    '</p>' +
-    (function(){
-      var bought = 0;
-      try { bought = parseInt(localStorage.getItem('revi5-bought-' + getLevel()) || '0', 10) || 0; } catch(e){}
-      return (getActiveId() && getActiveId() !== 'invite' && bought > 0)
-        ? '<p class="rw-banner">🎁 <b>' + bought + ' Révi points</b> achetés = <b>' + (bought / 100).toFixed(2) + ' €</b> de crédit <b id="home-monnaie">' + esc(getRewardEnseigne()) + '</b> (niveau ' + ({cm2:'CM2','6':'6e','5':'5e','4':'4e','3':'3e'}[getLevel()] || getLevel()) + ') — <a href="#/profil">acheter des points</a></p>'
-        : '';
-    })() +
-    '<div class="medals">' + badgesHtml(g.pts) + '</div>' + xpBarHtml(g.pts) +
-    '<p style="font-size:.8rem; color:var(--muted); margin:.2rem 0 0">' + (function(){
-    var det = [];
-    var SS = window.DATA.subjects;
-    for(var d=0; d<SS.length; d++){
-      var sp = countPoints('g.' + SS[d].id + '.') + (SS[d].id === 'francais' ? countPoints('fr.') : 0);
-      if(sp > 0) det.push(SS[d].name + ' : ' + sp);
-    }
-    return det.length ? 'Révi points par matière — ' + det.join(' · ') : 'Des points à gagner dans toutes les matières';
-  })() + '</p></section>';
+    (function(){ var L = levelInfo(g.pts); return '<p class="score"><b>Niveau ' + L.level + ' — ' + L.rank.t + '</b> · ' + g.pts + ' / ' + g.total + ' Révi points</p>'; })() +
+    '<p style="text-align:center; margin:.3rem 0 0"><a class="footer-link" href="#/certificat">🎓 Certificat d\'Études — tous les détails</a></p></section>';
   var _now = new Date();
   var _adLog = window.adventDone ? window.adventDone() : null;
   var _advPlayed = !!loadScore()['bonus' + getLevel() + '.' + todayStr()] || (!!_adLog && !!_adLog[todayStr()]);
