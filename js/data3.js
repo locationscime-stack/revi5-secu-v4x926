@@ -348,3 +348,71 @@ generic: {
   ]}
 }
 };
+/* ===== Ajout : fiches progresschool.fr — 1 module et 1 fiche par matière (les autres chapitres arriveront avec le moteur de recherche) ===== */
+(function(){
+  var D = window.DATA3;
+  var push = function(sec, items){
+    Object.keys(items).forEach(function(id){
+      var arr = D[sec][id] = D[sec][id] || [];
+      items[id].forEach(function(x){ if(arr.indexOf(x) === -1) arr.push(x); });
+    });
+  };
+  if(!D.subjects.some(function(s){ return s.id === 'francais'; })) D.subjects.push({id:'francais', name:'Français', color:'#6366f1', ready:true});
+  D.subjects.forEach(function(s){ if(s.id === 'francais') s.ready = true; });
+  D.modules.francais = D.modules.francais || [];
+  if(!D.modules.francais.some(function(mm){ return mm.id === 'prog3francais'; })) D.modules.francais.push({id:'prog3francais', title:'Révision complète pour le Brevet', desc:'Grammaire : Révision complète pour le Brevet', ic:'F', color:'#6366f1'});
+  if(!D.subjects.some(function(s){ return s.id === 'maths'; })) D.subjects.push({id:'maths', name:'Mathématiques', color:'#f59e0b', ready:true});
+  D.subjects.forEach(function(s){ if(s.id === 'maths') s.ready = true; });
+  D.modules.maths = D.modules.maths || [];
+  if(!D.modules.maths.some(function(mm){ return mm.id === 'prog3maths'; })) D.modules.maths.push({id:'prog3maths', title:'Transformations du plan', desc:'Transformations du plan', ic:'M', color:'#f59e0b'});
+  if(!D.subjects.some(function(s){ return s.id === 'histgeo'; })) D.subjects.push({id:'histgeo', name:'Histoire-Géographie', color:'#0ea5e9', ready:true});
+  D.subjects.forEach(function(s){ if(s.id === 'histgeo') s.ready = true; });
+  D.modules.histgeo = D.modules.histgeo || [];
+  if(!D.modules.histgeo.some(function(mm){ return mm.id === 'prog3histgeo'; })) D.modules.histgeo.push({id:'prog3histgeo', title:'Les deux guerres mondiales', desc:'Histoire : Les deux guerres mondiales', ic:'H', color:'#0ea5e9'});
+  if(!D.subjects.some(function(s){ return s.id === 'anglais'; })) D.subjects.push({id:'anglais', name:'Anglais', color:'#10b981', ready:true});
+  D.subjects.forEach(function(s){ if(s.id === 'anglais') s.ready = true; });
+  D.modules.anglais = D.modules.anglais || [];
+  if(!D.modules.anglais.some(function(mm){ return mm.id === 'prog3anglais'; })) D.modules.anglais.push({id:'prog3anglais', title:'Present Perfect vs Prétérit simple', desc:'Grammaire : Present Perfect vs Prétérit simple', ic:'A', color:'#10b981'});
+  if(!D.subjects.some(function(s){ return s.id === 'svt'; })) D.subjects.push({id:'svt', name:'SVT', color:'#84cc16', ready:true});
+  D.subjects.forEach(function(s){ if(s.id === 'svt') s.ready = true; });
+  D.modules.svt = D.modules.svt || [];
+  if(!D.modules.svt.some(function(mm){ return mm.id === 'prog3svt'; })) D.modules.svt.push({id:'prog3svt', title:'Génétique', desc:'Génétique — Transmission héréditaire', ic:'S', color:'#84cc16'});
+  if(!D.subjects.some(function(s){ return s.id === 'phychim'; })) D.subjects.push({id:'phychim', name:'Physique-Chimie', color:'#a855f7', ready:true});
+  D.subjects.forEach(function(s){ if(s.id === 'phychim') s.ready = true; });
+  D.modules.phychim = D.modules.phychim || [];
+  if(!D.modules.phychim.some(function(mm){ return mm.id === 'prog3phychim'; })) D.modules.phychim.push({id:'prog3phychim', title:'Piles, électrolyse et énergie chimique', desc:'Piles, électrolyse et énergie chimique', ic:'P', color:'#a855f7'});
+  if(!D.subjects.some(function(s){ return s.id === 'emc'; })) D.subjects.push({id:'emc', name:'EMC', color:'#ec4899', ready:true});
+  D.subjects.forEach(function(s){ if(s.id === 'emc') s.ready = true; });
+  D.modules.emc = D.modules.emc || [];
+  if(!D.modules.emc.some(function(mm){ return mm.id === 'prog3emc'; })) D.modules.emc.push({id:'prog3emc', title:'Règles démocratiques', desc:'Règles démocratiques — Constitution et pouvoirs', ic:'E', color:'#ec4899'});
+  if(!D.subjects.some(function(s){ return s.id === 'espagnol'; })) D.subjects.push({id:'espagnol', name:'Espagnol', color:'#ef4444', ready:true});
+  D.subjects.forEach(function(s){ if(s.id === 'espagnol') s.ready = true; });
+  D.modules.espagnol = D.modules.espagnol || [];
+  if(!D.modules.espagnol.some(function(mm){ return mm.id === 'prog3espagnol'; })) D.modules.espagnol.push({id:'prog3espagnol', title:'Pretérito indefinido', desc:'Pretérito indefinido — passé simple', ic:'E', color:'#ef4444'});
+  if(!D.subjects.some(function(s){ return s.id === 'techno'; })) D.subjects.push({id:'techno', name:'Technologie', color:'#64748b', ready:true});
+  D.subjects.forEach(function(s){ if(s.id === 'techno') s.ready = true; });
+  D.modules.techno = D.modules.techno || [];
+  if(!D.modules.techno.some(function(mm){ return mm.id === 'prog3techno'; })) D.modules.techno.push({id:'prog3techno', title:'Programmation', desc:'Programmation — algorithmes et code', ic:'T', color:'#64748b'});
+  push('fiches', {
+    prog3francais: ['<h2>Fiche — Grammaire : Révision complète pour le Brevet</h2>', '<p>Révision exhaustive : classes grammaticales, fonctions, analyse de phrase complexe. Transformation de phrases : voix active/passive (formation, agent, valeurs).</p>', '<p>Discours direct / indirect / indirect libre : verbes introducteurs, concordance des temps, transpositions. Nominalisations.</p>', '<p>Modalisation : adverbes, périphrases verbales, conditionnel de doute. Types de questions Brevet : analyse grammaticale guidée, réécriture (transposition).</p>'],
+    prog3maths: ['<h2>Fiche — Transformations du plan</h2>', '<p>Reconnaître et nommer une transformation avec ses éléments : symétrie axiale ou centrale, translation, rotation, homothétie. L’homothétie en propre — le rapport s’applique à la distance au centre — et l’effet d’un agrandissement sur les longueurs, les aires et les volumes.</p>'],
+    prog3histgeo: ['<h2>Fiche — Histoire : Les deux guerres mondiales</h2>', '<p>1ère GM (1914-1918) : causes, front de l’Ouest, guerre des tranchées, traité de Versailles. 2e GM (1939-1945) : nazisme, Blitzkrieg, Shoah (6 millions de juifs), D-Day, capitulation.</p>', '<p>Sociétés dans la guerre : femmes, civils, résistance.</p>'],
+    prog3anglais: ['<h2>Fiche — Grammaire : Present Perfect vs Prétérit simple</h2>', '<p>Le Present Perfect (have/has + V-en) exprime une action passée avec lien au présent. Le Prétérit simple : action passée révolue à un moment précis.</p>', '<p>Marqueurs : for, since, just, already, yet, ago, last year, yesterday.</p>'],
+    prog3svt: ['<h2>Fiche — Génétique — Transmission héréditaire</h2>', '<p>Méïose : formation des gamètes haploides (n=23 chromosomes). Lois de Mendel : dominance, ségrégation, assortiment indépendant.</p>', '<p>Tableau de croisement (échiquier de Punnett). Génotype vs phénotype.</p>', '<p>Mutations et variabilité génétique.</p>'],
+    prog3phychim: ['<h2>Fiche — Piles, électrolyse et énergie chimique</h2>', '<p>Pile électrochimique : transformation énergie chimique → électrique. Électrodes, électrolyte, pont salin.</p>', '<p>Électrolyse : sens inverse (énergie électrique → chimique). Oxydation et réduction (introduction).</p>', '<p>Applications : batteries.</p>'],
+    prog3emc: ['<h2>Fiche — Règles démocratiques — Constitution et pouvoirs</h2>', '<p>EMC 3e : Constitution de la Ve République, bloc de constitutionnalité, séparation des pouvoirs, Parlement, président, Conseil constitutionnel, QPC, institutions européennes.</p>'],
+    prog3espagnol: ['<h2>Fiche — Pretérito indefinido — passé simple</h2>', '<p>Espagnol 3e : pretérito indefinido des verbes réguliers et irréguliers (fui, tuve, hice, dije), accents écrits, emploi pour une action terminée dans un passé révolu.</p>'],
+    prog3techno: ['<h2>Fiche — Programmation — algorithmes et code</h2>', '<p>Technologie 3e : algorithme et algorigramme, programme par blocs et en Python, variables, conditionnelles, boucles, opérateurs logiques, événements, sous-programmes, tests.</p>']
+  });
+  push('lessons', {
+    prog3francais: ['<h2>Fiche — Grammaire : Révision complète pour le Brevet</h2>', '<p>Révision exhaustive : classes grammaticales, fonctions, analyse de phrase complexe. Transformation de phrases : voix active/passive (formation, agent, valeurs).</p>', '<p>Discours direct / indirect / indirect libre : verbes introducteurs, concordance des temps, transpositions. Nominalisations.</p>', '<p>Modalisation : adverbes, périphrases verbales, conditionnel de doute. Types de questions Brevet : analyse grammaticale guidée, réécriture (transposition).</p>'],
+    prog3maths: ['<h2>Fiche — Transformations du plan</h2>', '<p>Reconnaître et nommer une transformation avec ses éléments : symétrie axiale ou centrale, translation, rotation, homothétie. L’homothétie en propre — le rapport s’applique à la distance au centre — et l’effet d’un agrandissement sur les longueurs, les aires et les volumes.</p>'],
+    prog3histgeo: ['<h2>Fiche — Histoire : Les deux guerres mondiales</h2>', '<p>1ère GM (1914-1918) : causes, front de l’Ouest, guerre des tranchées, traité de Versailles. 2e GM (1939-1945) : nazisme, Blitzkrieg, Shoah (6 millions de juifs), D-Day, capitulation.</p>', '<p>Sociétés dans la guerre : femmes, civils, résistance.</p>'],
+    prog3anglais: ['<h2>Fiche — Grammaire : Present Perfect vs Prétérit simple</h2>', '<p>Le Present Perfect (have/has + V-en) exprime une action passée avec lien au présent. Le Prétérit simple : action passée révolue à un moment précis.</p>', '<p>Marqueurs : for, since, just, already, yet, ago, last year, yesterday.</p>'],
+    prog3svt: ['<h2>Fiche — Génétique — Transmission héréditaire</h2>', '<p>Méïose : formation des gamètes haploides (n=23 chromosomes). Lois de Mendel : dominance, ségrégation, assortiment indépendant.</p>', '<p>Tableau de croisement (échiquier de Punnett). Génotype vs phénotype.</p>', '<p>Mutations et variabilité génétique.</p>'],
+    prog3phychim: ['<h2>Fiche — Piles, électrolyse et énergie chimique</h2>', '<p>Pile électrochimique : transformation énergie chimique → électrique. Électrodes, électrolyte, pont salin.</p>', '<p>Électrolyse : sens inverse (énergie électrique → chimique). Oxydation et réduction (introduction).</p>', '<p>Applications : batteries.</p>'],
+    prog3emc: ['<h2>Fiche — Règles démocratiques — Constitution et pouvoirs</h2>', '<p>EMC 3e : Constitution de la Ve République, bloc de constitutionnalité, séparation des pouvoirs, Parlement, président, Conseil constitutionnel, QPC, institutions européennes.</p>'],
+    prog3espagnol: ['<h2>Fiche — Pretérito indefinido — passé simple</h2>', '<p>Espagnol 3e : pretérito indefinido des verbes réguliers et irréguliers (fui, tuve, hice, dije), accents écrits, emploi pour une action terminée dans un passé révolu.</p>'],
+    prog3techno: ['<h2>Fiche — Programmation — algorithmes et code</h2>', '<p>Technologie 3e : algorithme et algorigramme, programme par blocs et en Python, variables, conditionnelles, boucles, opérateurs logiques, événements, sous-programmes, tests.</p>']
+  });
+})();
