@@ -8,6 +8,10 @@ const { requireAuth } = require('../auth');
 const router = express.Router();
 const stripe = Stripe(process.env.STRIPE_SECRET_KEY);
 
+// FRONT_ORIGIN peut être une liste d'origines (CORS, séparées par des virgules).
+// Pour les redirections Stripe on utilise UNIQUEMENT la première (adresse officielle).
+const FRONT = String(process.env.FRONT_ORIGIN || 'http://localhost:8080').split(',')[0].trim();
+
 // POST /api/payment/checkout  { priceId } → abonnement OU { type:'points', amountEur, enseigne } → achat de points (1 € = 100 pts, commission 20 % intégrée au montant)
 router.post('/checkout', requireAuth, async (req, res) => {
   try {
@@ -25,8 +29,8 @@ router.post('/checkout', requireAuth, async (req, res) => {
       const session = await stripe.checkout.sessions.create({
         mode: 'payment',
         line_items: [{ price_data: { currency: 'eur', unit_amount: total, product_data: { name: 'Révi — ' + points + ' Révi points (' + (body.enseigne || 'crédit gaming') + ')' } }, quantity: 1 }],
-        success_url: (process.env.FRONT_ORIGIN || 'http://localhost:8080') + '/?payment=success',
-        cancel_url: (process.env.FRONT_ORIGIN || 'http://localhost:8080') + '/?payment=cancel',
+        success_url: FRONT + '/?payment=success',
+        cancel_url: FRONT + '/?payment=cancel',
         client_reference_id: req.userId,
         metadata: { kind: 'points', points: String(points), enseigne: String(body.enseigne || ''), niveau: String(body.niveau || '') }
       });
@@ -38,8 +42,8 @@ router.post('/checkout', requireAuth, async (req, res) => {
     const session = await stripe.checkout.sessions.create({
       mode: 'subscription',
       line_items: [{ price: priceId, quantity: 1 }],
-      success_url: (process.env.FRONT_ORIGIN || 'http://localhost:8080') + '/?payment=success',
-      cancel_url: (process.env.FRONT_ORIGIN || 'http://localhost:8080') + '/?payment=cancel',
+      success_url: FRONT + '/?payment=success',
+      cancel_url: FRONT + '/?payment=cancel',
       client_reference_id: req.userId,
       subscription_data: { trial_period_days: 7 }
     });
