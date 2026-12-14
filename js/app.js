@@ -621,7 +621,22 @@ function renderProfiles(){
   var act = getActiveProfile();
   var list = loadProfiles();
   var connected = !!act; // sections paiement visibles seulement si un profil est actif
-  if(!act && !list.length){ window.startOnboarding(); return; } // pas de menu ni d'invité : création directe
+  if(!act && !list.length){
+    app().innerHTML = '<h1>Bienvenue sur Révi</h1>' +
+      '<section class="exo">' +
+      '<p class="s" style="text-align:center">Ta progression, tes Révi points et tes lectures, sauvegardés dans le cloud.</p>' +
+      '<button class="btn auth-apple" onclick="obAuthMsg()">🍎 Continuer avec Apple</button>' +
+      '<button class="btn auth-google" onclick="obAuthMsg()">🌐 Continuer avec Google</button>' +
+      '<button class="btn sec" onclick="window.__authMore=!window.__authMore;renderProfiles()">Autres méthodes (email)</button>' +
+      '<div style="display:' + (window.__authMore ? 'block' : 'none') + ';margin-top:.8rem">' +
+      '<p><input type="email" id="acct-email" placeholder="Email du parent" style="width:100%"></p>' +
+      '<p><input type="password" id="acct-pass" placeholder="Mot de passe" style="width:100%"></p>' +
+      '<p><button class="btn" onclick="acctLogin()" style="width:100%">Se connecter</button></p>' +
+      '<p style="text-align:center"><button class="btn sec" onclick="startOnboarding()" style="width:100%">Créer un compte (email)</button></p>' +
+      '<p id="acct-status" class="fb"></p></div>' +
+      '<p class="s" style="text-align:center;margin-top:.8rem">En créant un compte, j\'accepte la <a class="footer-link" href="#/confidentialite">politique de confidentialité</a>. Le compte utilise l\'email d\'un parent.</p></section>';
+    return;
+  }
   if(act){
     var g = { pts: countPoints(''), total: totalMax() };
     h += '<section class="exo prof-card"><h2>Profil actif</h2>' +
@@ -959,15 +974,12 @@ function renderOnboarding(){
       '<p id="pf-msg" class="fb"></p>' +
       '<button class="btn ob-go" onclick="obNext()">Continuer</button>';
   } else if(OB.step === 6){
-    for(var i=0;i<2;i++){
-      h += '<select id="ob-fav' + i + '" class="ob-field" style="width:100%">' + obFullSubjectOptions(OB.fav[i]) + '</select>';
-    }
+    h += '<div class="ob-grid">' + obSubjGrid(OB.fav || [], 'Fav') + '</div>';
     h += '<p id="pf-msg" class="fb"></p>' +
       '<button class="btn ob-go" onclick="obNext()">Continuer</button>';
   } else if(OB.step === 7){
-    h += '<select id="ob-weak0" class="ob-field" style="width:100%" onchange="obPlanUpd()">' + obFullSubjectOptions(OB.weak[0]) + '</select>' +
-      '<select id="ob-weak1" class="ob-field" style="width:100%" onchange="obPlanUpd()">' + obFullSubjectOptions(OB.weak[1]) + '</select>' +
-      '<div id="ob-plan" class="fb info show"></div>' +
+    h += '<div class="ob-grid">' + obSubjGrid(OB.weak || [], 'Weak') + '</div>';
+    h += '<div id="ob-plan" class="fb info show"></div>' +
       '<p id="pf-msg" class="fb"></p>' +
       '<button class="btn ob-go" onclick="obNext()">Continuer</button>';
   } else if(OB.step === 8){
@@ -1017,13 +1029,12 @@ window.obNext = function(){
     OB.goal = parseInt(($('ob-goal')||{}).value || '0', 10);
     if(OB.goal < (OB.moy || 12)){ msg.className = 'fb bad show'; msg.innerHTML = 'Ta cible doit être au moins égale à ta moyenne actuelle.'; return; }
   } else if(OB.step === 6){
-    OB.fav = [$('ob-fav0').value, $('ob-fav1').value];
-    var uniq = {}, n = 0;
-    for(var f=0;f<2;f++){ if(OB.fav[f] && !uniq[OB.fav[f]]){ uniq[OB.fav[f]] = 1; n++; } }
-    if(n === 0){ msg.className = 'fb bad show'; msg.innerHTML = 'Choisis au moins une matière préférée.'; return; }
+    var uniq6 = {}, n6 = 0;
+    for(var f=0; f<OB.fav.length; f++){ if(OB.fav[f] && !uniq6[OB.fav[f]]){ uniq6[OB.fav[f]] = 1; n6++; } }
+    if(n6 === 0){ msg.className = 'fb bad show'; msg.innerHTML = 'Choisis au moins une matière préférée.'; return; }
   } else if(OB.step === 7){
-    OB.weak = [(($('ob-weak0')||{}).value || ''), (($('ob-weak1')||{}).value || '')];
-    if(!OB.weak[0] && !OB.weak[1]){ msg.className = 'fb bad show'; msg.innerHTML = 'Choisis au moins une matière à améliorer.'; return; }
+    var w7 = (OB.weak || []).filter(function(x){ return x; });
+    if(!w7.length){ msg.className = 'fb bad show'; msg.innerHTML = 'Choisis au moins une matière à améliorer.'; return; }
   }
   OB.step++;
   renderOnboarding();
@@ -1037,6 +1048,46 @@ function obMoyOptions(sel, min){
   for(var v=(min || 5); v<=20; v++) h += '<option value="' + v + '"' + (v === sel ? ' selected' : '') + '>' + v + ' / 20</option>';
   return h;
 }
+var OB_ICONS = {francais:'✍️', maths:'🧮', histgeo:'🏛️', svt:'🧬', pc:'⚗️', anglais:'🇬🇧', espagnol:'🇪🇸', all:'🇩🇪', lat:'📜'};
+function obSubjGrid(sel, kind){
+  var S = [['francais','Français'],['maths','Mathématiques'],['histgeo','Histoire-géo'],['svt','SVT'],['pc','Physique-chimie'],['anglais','Anglais'],['espagnol','Espagnol'],['all','Allemand'],['lat','Latin']];
+  var h = '';
+  for(var i=0;i<S.length;i++){
+    var on = sel.indexOf(S[i][0]) !== -1;
+    h += '<button class="ob-cell' + (on ? ' on' : '') + '" onclick="obSubjToggle(\'' + kind + '\',\'' + S[i][0] + '\')"><span class="ob-ic">' + (OB_ICONS[S[i][0]] || '📘') + '</span><span>' + S[i][1] + '</span></button>';
+  }
+  return h;
+}
+window.obSubjToggle = function(kind, id){
+  var arr = (kind === 'Fav') ? OB.fav : OB.weak;
+  var idx = arr.indexOf(id);
+  if(idx === -1){ arr.push(id); if(arr.length > 2) arr.shift(); }
+  else arr.splice(idx, 1);
+  renderOnboarding();
+};
+window.obAuthMsg = function(){
+  alert('La connexion Apple / Google arrive bientôt. En attendant, utilise « Autres méthodes » : crée ton compte avec l\'email d\'un parent.');
+};
+function renderEval(){
+  var h = '<h1>Préparer une éval</h1><p class="s" style="text-align:center">Ton prochain contrôle, c\'est dans quelle matière ?</p><div class="ob-grid">';
+  var S = window.DATA.subjects;
+  for(var i=0;i<S.length;i++){
+    if(!S[i].ready) continue;
+    h += '<a class="ob-cell" href="#/eval/' + S[i].id + '"><span class="ob-ic">' + (OB_ICONS[S[i].id] || '📘') + '</span><span>' + esc(S[i].name) + '</span></a>';
+  }
+  h += '</div>';
+  app().innerHTML = h;
+}
+function renderEvalSubj(sid){
+  var M = window.DATA.modules && window.DATA.modules[sid];
+  var h = '<a class="back" href="#/eval">← Changer de matière</a><h1>Préparer une éval</h1><p class="s" style="text-align:center">Choisis le sujet :</p>';
+  if(M && M.length){
+    for(var i=0;i<M.length;i++){
+      h += '<a class="mod" href="#/' + sid + '/' + M[i].id + '" onclick="window.__eval=1"><span class="ic" style="background:' + M[i].color + '">' + M[i].ic + '</span><span><span class="mt">' + M[i].title + '</span><br><span class="md">' + M[i].desc + '</span></span></a>';
+    }
+  } else { h += '<p class="s" style="text-align:center">Aucun sujet disponible dans cette matière pour l\'instant.</p>'; }
+  app().innerHTML = h;
+}
 window.obGoalUpd = function(){
   var moy = OB.moy || 12, goal = parseInt(($('ob-goal')||{}).value || moy, 10);
   var gap = goal - moy, el = $('ob-goal-recap'); if(!el) return;
@@ -1045,7 +1096,7 @@ window.obGoalUpd = function(){
 };
 window.obPlanUpd = function(){
   var el = $('ob-plan'); if(!el) return;
-  var w = [(($('ob-weak0')||{}).value || ''), (($('ob-weak1')||{}).value || '')].filter(function(x){ return x; });
+  var w = (OB.weak || []).filter(function(x){ return x; });
   var moy = OB.moy || 12, goal = OB.goal || (moy + 2);
   el.innerHTML = '🎯 De <b>' + moy + '</b> à <b>' + goal + '/20</b> : quizz du jour chaque jour + 1 module par semaine en <b>' + (w.length ? obSubjNames(w) : 'tes matières à améliorer') + '</b>.';
 };
@@ -1286,6 +1337,15 @@ function home(){
   var p = getActiveProfile();
   var h = '<section class="hero"><span class="hero-tag">PRÉQUELL — NOUVELLES QUÊTES</span><h1>Bienvenue sur Révi</h1>' +
     '<p>Ta nouvelle appli de révisions !!<br>Choisis ta classe ici <svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" aria-hidden=\"true\" style=\"vertical-align:middle\"><circle cx=\"5\" cy=\"5\" r=\"2.2\" fill=\"#fff\"/><circle cx=\"5\" cy=\"12\" r=\"2.2\" fill=\"#fff\"/><circle cx=\"5\" cy=\"19\" r=\"2.2\" fill=\"#fff\"/><path d=\"M10.5 5h10M10.5 12h10M10.5 19h10\" stroke=\"#fff\" stroke-width=\"2.2\" stroke-linecap=\"round\"/></svg><br>1 bonne réponse = 1 min de temps de jeu gagné.</p></section>';
+  var _am = getActiveProfile();
+  if(_am){
+    h += '<section class="exo"><h2>On fait quoi aujourd\'hui, ' + esc(_am.name) + ' ?</h2>' +
+      '<div class="ob-grid">' +
+      '<a class="ob-cell" href="#/monquizz"><span class="ob-ic">🎮</span><span>Faire un quizz</span></a>' +
+      '<a class="ob-cell" href="#/mesrevis"><span class="ob-ic">📸</span><span>Mes Révis</span></a>' +
+      '<a class="ob-cell" href="#/eval"><span class="ob-ic">📅</span><span>Préparer une éval</span></a>' +
+      '</div></section>';
+  }
   var _pq = getActiveProfile();
   if(_pq && (((_pq.fav || []).filter(Boolean).length) || ((_pq.weak || []).filter(Boolean).length))){
     h += '<p style="text-align:center; margin:.6rem 0"><a class="btn" href="#/monquizz" style="display:inline-block; text-decoration:none; width:100%; background:#fff; color:var(--primary-dark); border:1.5px solid var(--primary)">🎯 Mon quizz du jour — tes matières' + (window.mqDone() ? ' (déjà gagné aujourd’hui)' : '') + '</a></p>';
@@ -1419,6 +1479,7 @@ function modulePage(subj, modId){
     window.DATA.lessons[modId].join('') +
     '</div></details></section>';
   renderExos(subj, modId);
+  if(window.__eval){ window.__eval = false; window.showTab('exos'); }
 }
 window.showTab = function(t){
   $('tab-cours').className = t==='cours' ? 'act' : '';
@@ -1892,6 +1953,11 @@ function route(){
   if(parts[0] === 'lecture'){
     if(!getActiveProfile()){ renderProfiles(); return; } // indisponible en mode invité
     window.renderLecture(); return;
+  }
+  if(parts[0] === 'eval'){
+    if(!getActiveId()){ renderProfiles(); return; }
+    if(parts.length > 1){ renderEvalSubj(parts[1]); return; }
+    renderEval(); return;
   }
   if(parts[0] === 'avent'){ renderAdvent(); return; }
   if(parts[0] === 'monquizz'){
