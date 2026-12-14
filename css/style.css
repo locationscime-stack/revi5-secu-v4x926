@@ -281,3 +281,9 @@ body.quiet .adv-cell{background:#fff !important;color:#000 !important;border:1.5
 .ob-go{font-weight:900}
 .ob-field{padding:.8rem .9rem;font-size:1rem;border-radius:12px;border:1.5px solid #cbd5e1}
 .ob-sell{font-size:1.05rem;font-weight:700;margin:.2rem 0}
+.ob-grid{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
+.ob-cell{display:flex;flex-direction:column;align-items:center;gap:.35rem;padding:.85rem .5rem;background:#fff;color:#1e293b;font-weight:800;border:1.5px solid #e2e8f0;border-radius:14px;text-decoration:none;font-size:.88rem;cursor:pointer}
+.ob-cell .ob-ic{font-size:1.9rem;line-height:1}
+.ob-cell.on{outline:3px solid var(--primary);border-color:var(--primary)}
+.auth-apple{background:#000;color:#fff}
+.auth-google{background:#fff;color:#1f2937;border:1.5px solid #d1d5db}
