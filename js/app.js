@@ -689,11 +689,16 @@ function renderProfiles(){
   window.newCaptcha();
   window.loadStats();
   // détecte une session compte existante (cookie JWT) pour afficher les sections paiement
+  var prevAcct = window.__acctOK;
   window.revi5Refresh().then(function(){
     return fetch(API_BASE + '/api/auth/profiles', { credentials: 'include' });
   })
     .then(function(r){ if(!r.ok) throw 0; return r.json(); })
-    .then(function(){ window.__acctOK = true; if(window.location.hash === '#/profil' || !location.hash) renderProfiles(); })
+    .then(function(){
+      window.__acctOK = true;
+      window.loadPremium(); // APRÈS le refresh : cookie frais, le statut Premium se vérifie toujours
+      if(!prevAcct && (window.location.hash === '#/profil' || !location.hash)) renderProfiles();
+    })
     .catch(function(){ window.__acctOK = false; });
   if(window.__acctOK){ window.loadPremium(); }
   var ra = $('rw-amount'), re = $('rw-enseigne'), rn = $('rw-niveau');
