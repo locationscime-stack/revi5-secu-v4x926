@@ -654,9 +654,9 @@ function renderProfiles(){
   // Pas de compte de paiement : uniquement l'abonnement et les Révi points (si profil actif)
   if(connected){
   h += '<section class="exo" id="premium-box"><h2>⭐ Révi Premium</h2>' +
-    '<p class="s">Sauvegarde cloud, multi-appareils et Révi Créatif illimité.</p>' +
+    '<p class="s">Révi Créatif illimité et Lecture adaptée sans limites.</p>' +
     '<p class="fb info show" id="premium-status">Vérification du statut…</p>' +
-    '<div class="row"><button class="btn" onclick="buyPremium()">Passer Premium — 4,99 €/mois (7 jours d’essai gratuit)</button></div></section>';
+    '<div class="row"><button class="btn" id="premium-buy" onclick="buyPremium()">Passer Premium — 4,99 €/mois (7 jours d’essai gratuit)</button></div></section>';
   h += '<section class="exo" id="rewards-box"><h2>🎁 Révi points → crédit gaming</h2>' +
     '<div class="row" style="flex-wrap:wrap;gap:.4rem">' +
     '<select id="rw-enseigne"><option value="PlayStation">PlayStation</option><option value="Nintendo eShop">Nintendo eShop</option><option value="Xbox">Xbox</option><option value="V-Bucks">V-Bucks</option><option value="Steam">Steam</option></select>' +
@@ -688,7 +688,9 @@ function renderProfiles(){
   window.newCaptcha();
   window.loadStats();
   // détecte une session compte existante (cookie JWT) pour afficher les sections paiement
-  fetch(API_BASE + '/api/auth/profiles', { credentials: 'include' })
+  window.revi5Refresh().then(function(){
+    return fetch(API_BASE + '/api/auth/profiles', { credentials: 'include' });
+  })
     .then(function(r){ if(!r.ok) throw 0; return r.json(); })
     .then(function(){ window.__acctOK = true; if(window.location.hash === '#/profil' || !location.hash) renderProfiles(); })
     .catch(function(){ window.__acctOK = false; });
@@ -812,8 +814,10 @@ window.loadPremium = function(){
     .then(function(j){
       el.className = 'fb ' + (j.premium ? 'ok' : 'info') + ' show';
       el.innerHTML = j.premium
-        ? '✅ Premium actif' + (j.expires_at ? ' (jusqu’au ' + new Date(j.expires_at).toLocaleDateString('fr-FR') + ')' : '') + ' — analyses IA illimitées.'
+        ? '✅ Abonnement actif' + (j.expires_at ? ' (jusqu’au ' + new Date(j.expires_at).toLocaleDateString('fr-FR') + ')' : '') + ' — Révi Créatif et Lecture adaptée sans limites.'
         : 'Compte gratuit — 3 analyses IA par semaine.';
+      var bb = document.getElementById('premium-buy');
+      if (bb) bb.style.display = j.premium ? 'none' : '';
     })
     .catch(function(){ el.className = 'fb bad show'; el.innerHTML = 'Connecte-toi à ton compte pour voir ton statut Premium.'; });
 };
@@ -881,11 +885,12 @@ window.startOnboarding = function(){
   renderOnboarding();
 };
 function obSubjNames(ids){
+  var FULL = { fr:'Français', maths:'Mathématiques', hg:'Histoire-géo', svt:'SVT', pc:'Physique-chimie', ang:'Anglais', esp:'Espagnol', all:'Allemand', lat:'Latin' };
   var S = window.DATA.subjects, out = [];
   for(var i=0;i<ids.length;i++){
     if(!ids[i]) continue;
-    var nm = ids[i];
-    for(var j=0;j<S.length;j++){ if(S[j].id === ids[i]){ nm = S[j].name; break; } }
+    var nm = FULL[ids[i]] || ids[i];
+    for(var j=0;j<S.length;j++){ if(S[j].id === ids[i] && FULL[ids[i]] === undefined){ nm = S[j].name; break; } }
     if(out.indexOf(nm) === -1) out.push(nm);
   }
   return out.length ? out.join(', ') : '—';
@@ -1006,8 +1011,10 @@ window.obFinish = function(){
       if(!o.ok) throw new Error(o.j.error || 'Erreur');
       if(o.j.refreshToken) localStorage.setItem('revi5-refresh', o.j.refreshToken);
       window.__acctOK = true;
+      var sp = (o.j.profiles || [])[0];
+      var pid = (sp && sp.id) ? String(sp.id) : String(Date.now()) + Math.floor(Math.random()*999);
       var l = loadProfiles();
-      var p = { id: String(Date.now()) + Math.floor(Math.random()*999), name: OB.name, photo: window._pfPhoto || '', code: genCode(), fav: OB.fav, weak: OB.weak, lvl: OB.lvl || 'cm2', created: Date.now() };
+      var p = { id: pid, name: OB.name, photo: window._pfPhoto || '', code: (sp && sp.code) ? String(sp.code) : genCode(), fav: OB.fav, weak: OB.weak, lvl: OB.lvl || 'cm2', created: Date.now() };
       l.push(p); saveProfiles(l); setActive(p.id);
       try { localStorage.setItem(LEVEL_KEY, p.lvl); } catch(e){}
       window._pfPhoto = '';
