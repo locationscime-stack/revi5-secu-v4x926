@@ -26,8 +26,8 @@ window.renderLecture = function () {
 
 function isQuiet() { try { return localStorage.getItem('revi5-quiet-v1') === '1'; } catch (e) { return false; } }
 window.toggleQuiet = function () {
-  var aid = null; try { aid = JSON.parse(localStorage.getItem('revi5-active-v1') || 'null'); } catch (e) {}
-  if (!aid) { alert('Crée un profil pour utiliser le Mode Révi Boost (indisponible en mode invité).'); return; }
+  var aid = null; try { aid = localStorage.getItem('revi5-active-v1') || null; } catch (e) {}
+  if (!aid || aid === 'invite') { alert('Crée un profil pour utiliser le Mode Révi Boost (indisponible en mode invité).'); return; }
   var on = !isQuiet();
   try { localStorage.setItem('revi5-quiet-v1', on ? '1' : '0'); } catch (e) {}
   document.body.classList.toggle('quiet', on);
@@ -64,7 +64,7 @@ function lectureUpload(st) {
   Promise.all(LECT.imgs.map(function (d) { return fetch(d).then(function (r) { return r.blob(); }); })).then(function (blobs) {
     var fd = new FormData();
     blobs.forEach(function (b, i) { fd.append('photos', b, 'page-' + i + '.jpg'); });
-    var profId = ''; try { profId = JSON.parse(localStorage.getItem('revi5-active-v1') || '""') || ''; } catch (e) {}
+    var profId = ''; try { profId = localStorage.getItem('revi5-active-v1') || '""' || ''; } catch (e) {}
     fd.append('profileId', profId);
     return fetch((window.API_BASE || '') + '/api/lecture/ocr', { method: 'POST', credentials: 'include', body: fd });
   }).then(function (r) {
@@ -147,7 +147,7 @@ window.lectStop = function () { window.speechSynthesis && speechSynthesis.cancel
 
 window.lectFiche = function () {
   var el = $('lect-fiche'); if (el) el.innerHTML = '⏳ Génération de la fiche…';
-  var profId = ''; try { profId = JSON.parse(localStorage.getItem('revi5-active-v1') || '""') || ''; } catch (e) {}
+  var profId = ''; try { profId = localStorage.getItem('revi5-active-v1') || '""' || ''; } catch (e) {}
   fetch((window.API_BASE || '') + '/api/lecture/fiche', {
     method: 'POST', credentials: 'include', headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ profileId: profId, texte: LECT.texte })
