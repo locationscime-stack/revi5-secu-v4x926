@@ -627,13 +627,15 @@ function renderProfiles(){
       '<p class="s" style="text-align:center">Ta progression, tes Révi points et tes lectures, sauvegardés dans le cloud.</p>' +
       '<button class="btn auth-apple" onclick="obAuthMsg()">🍎 Continuer avec Apple</button>' +
       '<button class="btn auth-google" onclick="obAuthMsg()">🌐 Continuer avec Google</button>' +
-      '<button class="btn sec" onclick="window.__authMore=!window.__authMore;renderProfiles()">Autres méthodes (email)</button>' +
-      '<div style="display:' + (window.__authMore ? 'block' : 'none') + ';margin-top:.8rem">' +
+      '<button class="btn sec" onclick="startOnboarding()">Créer un compte avec un email</button>' +
+      '<div style="display:' + (window.__authMore === false ? 'block' : 'none') + ';margin-top:.8rem">' +
+      '<p class="s" style="text-align:center"><b>Déjà un compte ?</b></p>' +
       '<p><input type="email" id="acct-email" placeholder="Email du parent" style="width:100%"></p>' +
       '<p><input type="password" id="acct-pass" placeholder="Mot de passe" style="width:100%"></p>' +
       '<p><button class="btn" onclick="acctLogin()" style="width:100%">Se connecter</button></p>' +
-      '<p style="text-align:center"><button class="btn sec" onclick="startOnboarding()" style="width:100%">Créer un compte (email)</button></p>' +
+      '<p class="s" style="text-align:center"><a class="footer-link" href="javascript:void(0)" onclick="window.__authMore=false;renderProfiles()">← Retour</a></p>' +
       '<p id="acct-status" class="fb"></p></div>' +
+      '<p class="s" style="text-align:center;margin-top:.8rem"><a class="footer-link" href="javascript:void(0)" onclick="window.__authMore=false;renderProfiles()">Déjà un compte ? Se connecter</a></p>' +
       '<p class="s" style="text-align:center;margin-top:.8rem">En créant un compte, j\'accepte la <a class="footer-link" href="#/confidentialite">politique de confidentialité</a>. Le compte utilise l\'email d\'un parent.</p></section>';
     return;
   }
