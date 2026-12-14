@@ -660,7 +660,7 @@ function renderProfiles(){
   // Pas de compte de paiement : uniquement l'abonnement et les Révi points (si profil actif)
   if(connected){
   h += '<section class="exo" id="premium-box"><h2>⭐ Révi Premium</h2>' +
-    '<p class="s">Plus de 500 fiches de cours et d'exercices disponibles, Révi Créatif illimité et Lecture adaptée sans limites.</p>' +
+    '<p class="s">563 fiches de cours et d'exercices, du CM2 à la Terminale, Révi Créatif illimité et Lecture adaptée sans limites.</p>' +
     '<p class="fb info show" id="premium-status">Vérification du statut…</p>' +
     '<div class="row"><button class="btn" id="premium-buy" onclick="buyPremium()">Passer Premium — 4,99 €/mois (7 jours d’essai gratuit)</button></div></section>';
   h += '<section class="exo" id="rewards-box"><h2>🎁 Révi points → crédit gaming</h2>' +
