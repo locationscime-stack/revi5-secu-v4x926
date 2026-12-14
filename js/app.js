@@ -1100,11 +1100,13 @@ function reallyDeleteProfile(id){
 };
 window.selectProfile = function(id){
   setActive(id);
+  window.refreshDrawer && window.refreshDrawer();
   var l = loadProfiles(); for(var i=0;i<l.length;i++){ if(l[i].id===id && l[i].lvl){ try{ localStorage.setItem(LEVEL_KEY, l[i].lvl); }catch(e){} break; } }
   location.hash = '#/'; route();
 };
 window.logoutProfile = function(){
   setActive('');
+  window.refreshDrawer && window.refreshDrawer();
   refreshChip();
   route();
 };
@@ -1983,3 +1985,22 @@ try {
   }
 } catch(e){}
 })();
+
+/* ---- Menu deroulant : dynamique selon le profil actif ---- */
+window.refreshDrawer = function(){
+  var dyn = document.getElementById('drawer-dyn'); if(!dyn) return;
+  var h = '';
+  var p = getActiveProfile();
+  var lvl = getLevel();
+  var names = {cm2:'CM2','6':'6e','5':'5e','4':'4e','3':'3e',daron:'Daron'};
+  if(p || lvl === 'daron'){
+    h += '<button class="on" data-lvl="' + lvl + '" style="pointer-events:none">' + (names[lvl] || lvl) + '</button>';
+    if(p){
+      h += '<a href="#/lecture" onclick="lvlDrawerClose()">📖 Lecture adaptée</a>';
+      h += '<a href="#/mesrevis" onclick="lvlDrawerClose()">📸 Mes Révis</a>';
+      h += '<button id="bar-zen" title="Révi Boost" onclick="toggleQuiet()">🧘 Révi Boost</button>';
+    }
+  }
+  dyn.innerHTML = h;
+};
+window.refreshDrawer();
