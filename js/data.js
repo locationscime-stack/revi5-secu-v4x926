@@ -818,3 +818,936 @@ generic: {
     prog5techno: ['<h2>Fiche — Objets techniques — besoin, fonction, évolution</h2>', '<p>Technologie 5e : objet et système technique, besoin, fonction d’usage, principe technique, familles et lignées, invention et innovation, critères de choix, indice de réparabilité.</p>']
   });
 })();
+
+/* ===== Ajout : exercices progresschool.fr — 5 QCM + 5 champs à trous par fiche ===== */
+(function(){
+  var D = window.DATA;
+  D.generic = D.generic || {};
+  var add = function(items){ Object.keys(items).forEach(function(id){ if(!D.generic[id]) D.generic[id] = items[id]; }); };
+  add(
+{
+  "prog5maths": {
+    "lists": [
+      {
+        "type": "choice",
+        "title": "Question de cours",
+        "items": [
+          {
+            "q": "L'opposé de +7 est :",
+            "opts": [
+              "-7",
+              "7",
+              "1/7"
+            ],
+            "a": 0,
+            "e": "Même distance à zéro, signe contraire."
+          },
+          {
+            "q": "(+3) + (-8) = ?",
+            "opts": [
+              "-5",
+              "+5",
+              "-11"
+            ],
+            "a": 0,
+            "e": "Le plus fort l'emporte : 8 - 3 = 5, signe -."
+          },
+          {
+            "q": "(-4) + (-6) = ?",
+            "opts": [
+              "-10",
+              "+10",
+              "-2"
+            ],
+            "a": 0,
+            "e": "Deux négatifs : on ajoute les distances."
+          },
+          {
+            "q": "(-5) - (-3) = ?",
+            "opts": [
+              "-2",
+              "-8",
+              "+2"
+            ],
+            "a": 0,
+            "e": "Soustraire, c'est additionner l'opposé : -5 + 3."
+          },
+          {
+            "q": "La température passe de 2 °C à -3 °C : elle a :",
+            "opts": [
+              "baissé de 5 °C",
+              "baissé de 3 °C",
+              "monté de 5 °C"
+            ],
+            "a": 0,
+            "e": "2 - (-3) = 5 degrés d'écart."
+          }
+        ]
+      },
+      {
+        "type": "fill",
+        "title": "À retenir",
+        "items": [
+          {
+            "s": "L'{} de +7 est -7.",
+            "a": [
+              "opposé",
+              "oppose"
+            ],
+            "e": "Même valeur absolue."
+          },
+          {
+            "s": "(+3) + (-8) = {}.",
+            "a": [
+              "-5"
+            ],
+            "e": "Différence 8 - 3, signe du plus fort."
+          },
+          {
+            "s": "Soustraire un nombre, c'est ajouter son {} : (-5) - (-3) = -5 + 3.",
+            "a": [
+              "opposé",
+              "oppose"
+            ],
+            "e": "Règle de la soustraction."
+          },
+          {
+            "s": "La {} absolue de -9 est 9.",
+            "a": [
+              "valeur"
+            ],
+            "e": "Distance à zéro."
+          },
+          {
+            "s": "Un solde de -15 € signifie une {} de 15 €.",
+            "a": [
+              "dette"
+            ],
+            "e": "Le compte est négatif."
+          }
+        ]
+      }
+    ]
+  },
+  "prog5francais": {
+    "lists": [
+      {
+        "type": "choice",
+        "title": "Question de cours",
+        "items": [
+          {
+            "q": "« Le livre que je lis » : « que » introduit une subordonnée :",
+            "opts": [
+              "relative",
+              "complétive",
+              "circonstancielle"
+            ],
+            "a": 0,
+            "e": "Elle complète « livre » (antécédent)."
+          },
+          {
+            "q": "« Je crois que tu as raison » : « que » introduit :",
+            "opts": [
+              "une complétive",
+              "une relative",
+              "une question"
+            ],
+            "a": 0,
+            "e": "Complète le verbe « crois »."
+          },
+          {
+            "q": "Mais, ou, et, donc, or, ni, car sont :",
+            "opts": [
+              "des conjonctions de coordination",
+              "des pronoms relatifs",
+              "des adverbes"
+            ],
+            "a": 0,
+            "e": "Elles relient des mots de même nature."
+          },
+          {
+            "q": "« Il pleut, donc je reste » : phrase",
+            "opts": [
+              "complexe par coordination",
+              "simple",
+              "complexe par juxtaposition"
+            ],
+            "a": 0,
+            "e": "Deux propositions reliées par « donc »."
+          },
+          {
+            "q": "« qui », « que », « dont », « où » sont :",
+            "opts": [
+              "des pronoms relatifs",
+              "des conjonctions",
+              "des déterminants"
+            ],
+            "a": 0,
+            "e": "Ils introduisent des relatives."
+          }
+        ]
+      },
+      {
+        "type": "fill",
+        "title": "À retenir",
+        "items": [
+          {
+            "s": "Une phrase {} contient plusieurs propositions.",
+            "a": [
+              "complexe"
+            ],
+            "e": "Au moins deux verbes conjugués."
+          },
+          {
+            "s": "Les conjonctions de coordination : mais, {}, et, donc, or, ni, car.",
+            "a": [
+              "ou"
+            ],
+            "e": "Mnemonic « Mais où est donc Ornicar »."
+          },
+          {
+            "s": "« Je pense {} tu as raison » : complétive avec « que ».",
+            "a": [
+              "que"
+            ],
+            "e": "Après les verbes d'opinion."
+          },
+          {
+            "s": "« dont » remplace un complément introduit par « {} ».",
+            "a": [
+              "de"
+            ],
+            "e": "Le livre dont je parle = je parle du livre."
+          },
+          {
+            "s": "Deux phrases simply séparées par une virgule sont {}.",
+            "a": [
+              "juxtaposées",
+              "juxtaposees"
+            ],
+            "e": "Sans mot de liaison."
+          }
+        ]
+      }
+    ]
+  },
+  "prog5anglais": {
+    "lists": [
+      {
+        "type": "choice",
+        "title": "Question de cours",
+        "items": [
+          {
+            "q": "Le prétérit de « go » est :",
+            "opts": [
+              "went",
+              "goed",
+              "gone"
+            ],
+            "a": 0,
+            "e": "Verbe irrégulier."
+          },
+          {
+            "q": "La forme régulière du prétérit se termine par :",
+            "opts": [
+              "-ed",
+              "-ing",
+              "-s"
+            ],
+            "a": 0,
+            "e": "I played."
+          },
+          {
+            "q": "La question au prétérit utilise :",
+            "opts": [
+              "Did + base verbale",
+              "Do + base verbale",
+              "Will + base verbale"
+            ],
+            "a": 0,
+            "e": "Did you go ?"
+          },
+          {
+            "q": "La négation : « I ___ go ».",
+            "opts": [
+              "didn't",
+              "don't",
+              "not"
+            ],
+            "a": 0,
+            "e": "I didn't go."
+          },
+          {
+            "q": "« last week » signifie :",
+            "opts": [
+              "la semaine dernière",
+              "la semaine prochaine",
+              "cette semaine"
+            ],
+            "a": 0,
+            "e": "Marqueur de temps passé."
+          }
+        ]
+      },
+      {
+        "type": "fill",
+        "title": "À retenir",
+        "items": [
+          {
+            "s": "Le marqueur {} week = la semaine dernière (avec le prétérit).",
+            "a": [
+              "last"
+            ],
+            "e": "Last year, last month."
+          },
+          {
+            "s": "Question : {} you see the film ? — Yes, I did.",
+            "a": [
+              "did"
+            ],
+            "e": "Auxiliaire du prétérit."
+          },
+          {
+            "s": "Négation : I {} like the film.",
+            "a": [
+              "didn't",
+              "didnt",
+              "did not"
+            ],
+            "e": "Did + not + base verbale."
+          },
+          {
+            "s": "See → {}, have → had, come → came.",
+            "a": [
+              "saw"
+            ],
+            "e": "Trois irréguliers fréquents."
+          },
+          {
+            "s": "{} = il y a (durée écoulée) : two days ago.",
+            "a": [
+              "ago"
+            ],
+            "e": "Ily a deux jours."
+          }
+        ]
+      }
+    ]
+  },
+  "prog5svt": {
+    "lists": [
+      {
+        "type": "choice",
+        "title": "Question de cours",
+        "items": [
+          {
+            "q": "Les plaques lithosphériques se déplacent de :",
+            "opts": [
+              "quelques cm par an",
+              "quelques km par an",
+              "elles ne bougent pas"
+            ],
+            "a": 0,
+            "e": "5 à 10 cm/an."
+          },
+          {
+            "q": "Une dorsale océanique est une zone de :",
+            "opts": [
+              "expansion (création de croûte)",
+              "subduction",
+              "collision"
+            ],
+            "a": 0,
+            "e": "Le plancher océanique s'écarte."
+          },
+          {
+            "q": "L'Himalaya résulte d'une :",
+            "opts": [
+              "collision entre deux continents",
+              "dorsale",
+              "fosse"
+            ],
+            "a": 0,
+            "e": "Inde contre Asie."
+          },
+          {
+            "q": "Les fosses de subduction se trouvent :",
+            "opts": [
+              "en bordure de plaque, l'une plonge sous l'autre",
+              "au centre des continents",
+              "dans le manteau"
+            ],
+            "a": 0,
+            "e": "Une plaque s'enfonce."
+          },
+          {
+            "q": "Les mesures GPS prouvent :",
+            "opts": [
+              "le déplacement actuel des plaques",
+              "que les plaques sont fixes",
+              "l'existence des dinosaures"
+            ],
+            "a": 0,
+            "e": "Déplacement mesuré en direct."
+          }
+        ]
+      },
+      {
+        "type": "fill",
+        "title": "À retenir",
+        "items": [
+          {
+            "s": "La {} est la théorie qui explique les mouvements des plaques.",
+            "a": [
+              "tectonique"
+            ],
+            "e": "Des plaques rigides sur le manteau."
+          },
+          {
+            "s": "Les plaques avancent de 5 à 10 {} par an.",
+            "a": [
+              "cm",
+              "centimètres",
+              "centimetres"
+            ],
+            "e": "Vitesse lente mais constante."
+          },
+          {
+            "s": "À la dorsale, du magma remonte : c'est l'{} océanique.",
+            "a": [
+              "expansion"
+            ],
+            "e": "La croûte se crée."
+          },
+          {
+            "s": "Les chaînes de montagnes comme les {} résultent de collisions.",
+            "a": [
+              "Alpes"
+            ],
+            "e": "Collision Inde-Asie pour l'Himalaya."
+          },
+          {
+            "s": "Les {} GPS confirment le mouvement des plaques.",
+            "a": [
+              "mesures"
+            ],
+            "e": "Position précise année après année."
+          }
+        ]
+      }
+    ]
+  },
+  "prog5phychim": {
+    "lists": [
+      {
+        "type": "choice",
+        "title": "Question de cours",
+        "items": [
+          {
+            "q": "Le passage solide → liquide s'appelle :",
+            "opts": [
+              "la fusion",
+              "la solidification",
+              "la condensation"
+            ],
+            "a": 0,
+            "e": "Le beurre fond."
+          },
+          {
+            "q": "Le passage liquide → solide s'appelle :",
+            "opts": [
+              "la solidification",
+              "la fusion",
+              "la sublimation"
+            ],
+            "a": 0,
+            "e": "L'eau gèle."
+          },
+          {
+            "q": "Pendant le changement d'état, la température :",
+            "opts": [
+              "reste constante (palier)",
+              "augmente",
+              "diminue"
+            ],
+            "a": 0,
+            "e": "Toute l'énergie sert au changement d'état."
+          },
+          {
+            "q": "La masse lors d'un changement d'état :",
+            "opts": [
+              "se conserve",
+              "double",
+              "disparaît"
+            ],
+            "a": 0,
+            "e": "Loi de conservation."
+          },
+          {
+            "q": "Dans un gaz, les particules sont :",
+            "opts": [
+              "libres et éloignées",
+              "immobiles",
+              "rangées et serrées"
+            ],
+            "a": 0,
+            "e": "Elles se déplacent dans tout le volume."
+          }
+        ]
+      },
+      {
+        "type": "fill",
+        "title": "À retenir",
+        "items": [
+          {
+            "s": "Vaporisation : liquide → {}.",
+            "a": [
+              "gaz",
+              "gazeux"
+            ],
+            "e": "L'eau bout et devient vapeur."
+          },
+          {
+            "s": "Solidification : liquide → {}.",
+            "a": [
+              "solide"
+            ],
+            "e": "L'eau devient glace."
+          },
+          {
+            "s": "Sublimation : solide → {} directement.",
+            "a": [
+              "gaz",
+              "gazeux"
+            ],
+            "e": "Sans passer par le liquide (neige carbonique)."
+          },
+          {
+            "s": "Pendant le palier de changement d'état, la {} ne change pas.",
+            "a": [
+              "température",
+              "temperature"
+            ],
+            "e": "Elle reste constante."
+          },
+          {
+            "s": "La {} se conserve lors d'un changement d'état.",
+            "a": [
+              "masse"
+            ],
+            "e": "Rien ne se perd, rien ne se crée."
+          }
+        ]
+      }
+    ]
+  },
+  "prog5emc": {
+    "lists": [
+      {
+        "type": "choice",
+        "title": "Question de cours",
+        "items": [
+          {
+            "q": "La parité femmes-hommes vise :",
+            "opts": [
+              "une représentation équilibrée",
+              "l'égalité des salaires uniquement",
+              "à supprimer les élections"
+            ],
+            "a": 0,
+            "e": "Autant de femmes que d'hommes."
+          },
+          {
+            "q": "Le Défenseur des droits protège les victimes de :",
+            "opts": [
+              "discriminations",
+              "fautes d'orthographe",
+              "accidents"
+            ],
+            "a": 0,
+            "e": "Institution française."
+          },
+          {
+            "q": "Racisme et antisémitisme sont :",
+            "opts": [
+              "des délits punis par la loi",
+              "des opinions normales",
+              "des blagues"
+            ],
+            "a": 0,
+            "e": "La loi les punit."
+          },
+          {
+            "q": "Le harcèlement scolaire est :",
+            "opts": [
+              "punissable par la loi",
+              "une obligation",
+              "toléré"
+            ],
+            "a": 0,
+            "e": "C'est un délit."
+          },
+          {
+            "q": "L'égalité en droits signifie :",
+            "opts": [
+              "les mêmes droits pour tous",
+              "des droits selon la richesse",
+              "des droits pour certains"
+            ],
+            "a": 0,
+            "e": "Base de la République."
+          }
+        ]
+      },
+      {
+        "type": "fill",
+        "title": "À retenir",
+        "items": [
+          {
+            "s": "Traiter différemment quelqu'un à cause de son origine, c'est une {}.",
+            "a": [
+              "discrimination"
+            ],
+            "e": "Punie par la loi."
+          },
+          {
+            "s": "Le Défenseur des {} aide les victimes de discriminations.",
+            "a": [
+              "droits"
+            ],
+            "e": "Institution indépendante."
+          },
+          {
+            "s": "La {} femmes-hommes s'applique aussi aux élections.",
+            "a": [
+              "parité"
+            ],
+            "e": "Représentation équilibrée."
+          },
+          {
+            "s": "Le harcèlement {} se signale (3018).",
+            "a": [
+              "scolaire"
+            ],
+            "e": "Inscription pénale."
+          },
+          {
+            "s": "L'égalité en {} est un principe de la République.",
+            "a": [
+              "droits"
+            ],
+            "e": "Mêmes droits pour tous."
+          }
+        ]
+      }
+    ]
+  },
+  "prog5espagnol": {
+    "lists": [
+      {
+        "type": "choice",
+        "title": "Question de cours",
+        "items": [
+          {
+            "q": "« hablar » : je parle se dit :",
+            "opts": [
+              "hablo",
+              "hablas",
+              "habla"
+            ],
+            "a": 0,
+            "e": "Terminaison -o pour yo."
+          },
+          {
+            "q": "La 2e personne (tú) des verbes en -ar se termine par :",
+            "opts": [
+              "-as",
+              "-es",
+              "-os"
+            ],
+            "a": 0,
+            "e": "Tú hablas."
+          },
+          {
+            "q": "« usted » est une forme :",
+            "opts": [
+              "de vouvoiement",
+              "familiaire",
+              "plurielle"
+            ],
+            "a": 0,
+            "e": "Politesse."
+          },
+          {
+            "q": "Les verbes réguliers espagnols appartiennent à {} groupes.",
+            "opts": [
+              "3",
+              "2",
+              "4"
+            ],
+            "a": 0,
+            "e": "-ar, -er, -ir."
+          },
+          {
+            "q": "« comemos » signifie :",
+            "opts": [
+              "nous mangeons",
+              "je mange",
+              "vous mangez"
+            ],
+            "a": 0,
+            "e": "Nosotros comemos."
+          }
+        ]
+      },
+      {
+        "type": "fill",
+        "title": "À retenir",
+        "items": [
+          {
+            "s": "Les trois groupes de verbes : -ar, {} et -ir.",
+            "a": [
+              "-er"
+            ],
+            "e": "Tres conjugaciones."
+          },
+          {
+            "s": "Yo hablo, tú {}, él habla.",
+            "a": [
+              "hablas"
+            ],
+            "e": "2e personne du singulier."
+          },
+          {
+            "s": "Pour vouvoyer, on utilise {} (singulier).",
+            "a": [
+              "usted"
+            ],
+            "e": "Forma de cortesía."
+          },
+          {
+            "s": "Nosotros : terminaison -{} pour les verbes en -ar.",
+            "a": [
+              "amos"
+            ],
+            "e": "Hablar → hablamos."
+          },
+          {
+            "s": "Vosotros : terminaison -{} pour les verbes en -er.",
+            "a": [
+              "éis",
+              "eis"
+            ],
+            "e": "Comer → coméis."
+          }
+        ]
+      }
+    ]
+  },
+  "prog5techno": {
+    "lists": [
+      {
+        "type": "choice",
+        "title": "Question de cours",
+        "items": [
+          {
+            "q": "Le besoin exprime :",
+            "opts": [
+              "ce à quoi sert l'objet",
+              "le prix de l'objet",
+              "sa couleur"
+            ],
+            "a": 0,
+            "e": "Fonction d'usage."
+          },
+          {
+            "q": "Une innovation, c'est :",
+            "opts": [
+              "une amélioration d'un objet existant",
+              "toujours une invention",
+              "une panne"
+            ],
+            "a": 0,
+            "e": "Existant modifié ou amélioré."
+          },
+          {
+            "q": "Une lignée d'objets regroupe :",
+            "opts": [
+              "des objets qui répondent au même besoin au fil du temps",
+              "des objets de la même couleur",
+              "des objets cassés"
+            ],
+            "a": 0,
+            "e": "Évolution technique."
+          },
+          {
+            "q": "L'indice de réparabilité mesure :",
+            "opts": [
+              "la facilité à réparer",
+              "la vitesse",
+              "le poids"
+            ],
+            "a": 0,
+            "e": "Note de 1 à 10 en France."
+          },
+          {
+            "q": "Le principe technique, c'est :",
+            "opts": [
+              "la solution retenue pour réaliser la fonction",
+              "le prix",
+              "le design"
+            ],
+            "a": 0,
+            "e": "Comment ça marche."
+          }
+        ]
+      },
+      {
+        "type": "fill",
+        "title": "À retenir",
+        "items": [
+          {
+            "s": "La fonction d'{} décrit à quoi sert l'objet.",
+            "a": [
+              "usage"
+            ],
+            "e": "Satisfaire un besoin."
+          },
+          {
+            "s": "Une {} améliore un objet qui existe déjà.",
+            "a": [
+              "innovation"
+            ],
+            "e": "Pas une création ex nihilo."
+          },
+          {
+            "s": "Les familles et {} retracent l'évolution des objets techniques.",
+            "a": [
+              "lignées",
+              "lignees"
+            ],
+            "e": "Du besoin ancien au moderne."
+          },
+          {
+            "s": "L'indice de {} va de 1 à 10.",
+            "a": [
+              "réparabilité",
+              "reparabilite"
+            ],
+            "e": "Note française obligatoire."
+          },
+          {
+            "s": "Invention et {} font avancer la technique.",
+            "a": [
+              "innovation"
+            ],
+            "e": "Deux moteurs du progrès."
+          }
+        ]
+      }
+    ]
+  },
+  "prog5histgeo": {
+    "lists": [
+      {
+        "type": "choice",
+        "title": "Question de cours",
+        "items": [
+          {
+            "q": "L'Empire romain d'Occident tombe en :",
+            "opts": [
+              "476",
+              "1453",
+              "800"
+            ],
+            "a": 0,
+            "e": "Fin de l'Antiquité."
+          },
+          {
+            "q": "La société féodale repose sur les liens :",
+            "opts": [
+              "vassaliques (seigneur/vassal)",
+              "commerciaux",
+              "familiaux uniquement"
+            ],
+            "a": 0,
+            "e": "Foi et hommage."
+          },
+          {
+            "q": "Charlemagne est couronné empereur en :",
+            "opts": [
+              "800",
+              "1066",
+              "1515"
+            ],
+            "a": 0,
+            "e": "À Rome, par le pape."
+          },
+          {
+            "q": "Les paysans dépendants du seigneur sont :",
+            "opts": [
+              "les serfs",
+              "les bourgeois",
+              "les chevaliers"
+            ],
+            "a": 0,
+            "e": "Attachés à la terre."
+          },
+          {
+            "q": "Le clergé régulier vit :",
+            "opts": [
+              "dans des monastères",
+              "parmi les fidèles",
+              "au château"
+            ],
+            "a": 0,
+            "e": "Moines, règle."
+          }
+        ]
+      },
+      {
+        "type": "fill",
+        "title": "À retenir",
+        "items": [
+          {
+            "s": "L'Église est dirigée par le {}.",
+            "a": [
+              "pape"
+            ],
+            "e": "Chef de la chrétienté."
+          },
+          {
+            "s": "Dans la féodalité, le {} accorde une terre à son vassal contre fidélité.",
+            "a": [
+              "seigneur"
+            ],
+            "e": "Contract vassalique."
+          },
+          {
+            "s": "Le château {} est la demeure du seigneur et un symbole de pouvoir.",
+            "a": [
+              "fort"
+            ],
+            "e": "Protection et domination."
+          },
+          {
+            "s": "Charlemagne fonde l'Empire {} en 800.",
+            "a": [
+              "carolingien"
+            ],
+            "e": "Renouveau de l'Empire d'Occident."
+          },
+          {
+            "s": "Les {} cultivent la terre du seigneur.",
+            "a": [
+              "serfs"
+            ],
+            "e": "Paysans non libres."
+          }
+        ]
+      }
+    ]
+  }
+}
+  );
+})();
