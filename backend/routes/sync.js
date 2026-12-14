@@ -44,4 +44,28 @@ router.delete('/mesrevis', requireAuth, requireProfile, (req, res) => {
   res.json({ ok: true });
 });
 
+// POST /api/sync/lectures  { profileId, lectId, title, data } — sauvegarde une lecture adaptée
+router.post('/lectures', requireAuth, requireProfile, (req, res) => {
+  const { lectId, title, data } = req.body || {};
+  if (!lectId || !data) return res.status(400).json({ error: 'lectId et data requis' });
+  const now = new Date().toISOString();
+  db.run('INSERT INTO lectures(profile_id, lect_id, title, data, updated_at) VALUES (?,?,?,?,?) ON CONFLICT(profile_id,lect_id) DO UPDATE SET title=excluded.title, data=excluded.data, updated_at=excluded.updated_at',
+    [req.profileId, String(lectId).slice(0, 40), String(title || '').slice(0, 80), JSON.stringify(data), now]);
+  res.json({ ok: true, updated_at: now });
+});
+
+// GET /api/sync/lectures?profileId=... → liste des lectures du compte
+router.get('/lectures', requireAuth, requireProfile, (req, res) => {
+  const rows = db.all('SELECT lect_id, title, data, updated_at FROM lectures WHERE profile_id = ? ORDER BY updated_at DESC', [req.profileId]);
+  res.json(rows.map(r => ({ lectId: r.lect_id, title: r.title, data: JSON.parse(r.data), updated_at: r.updated_at })));
+});
+
+// DELETE /api/sync/lectures  { profileId, lectId }
+router.delete('/lectures', requireAuth, requireProfile, (req, res) => {
+  const { lectId } = req.body || {};
+  if (!lectId) return res.status(400).json({ error: 'lectId requis' });
+  db.run('DELETE FROM lectures WHERE profile_id = ? AND lect_id = ?', [req.profileId, String(lectId)]);
+  res.json({ ok: true });
+});
+
 module.exports = router;
