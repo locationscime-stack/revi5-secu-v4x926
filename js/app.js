@@ -888,6 +888,12 @@ function obDots(){
   for(var i=1;i<=3;i++) h += '<span style="width:28px;height:6px;border-radius:3px;background:' + (i <= OB.step ? 'var(--primary)' : '#e2e8f0') + '"></span>';
   return h + '</div>';
 }
+function obFullSubjectOptions(sel){
+  var S = [['fr','Français'],['maths','Mathématiques'],['hg','Histoire-géo'],['svt','SVT'],['pc','Physique-chimie'],['ang','Anglais'],['esp','Espagnol'],['all','Allemand'],['lat','Latin']];
+  var h = '';
+  for(var i=0;i<S.length;i++){ h += '<option value="' + S[i][0] + '"' + (sel === S[i][0] ? ' selected' : '') + '>' + S[i][1] + '</option>'; }
+  return h;
+}
 function obSubjectOptions(sel, lvl){
   var DS = {cm2: window.DATACM2, '6': window.DATA6, '5': window.DATA, '4': window.DATA4, '3': window.DATA3};
   var D = DS[lvl || getLevel()] || window.DATA;
@@ -924,15 +930,18 @@ function renderOnboarding(){
       '<option value="4"' + (OB.lvl==='4'?' selected':'') + '>4e</option>' +
       '<option value="3"' + (OB.lvl==='3'?' selected':'') + '>3e</option></select></p>' +
       '<p class="s">Choisis tes matières préférées. On les mettra en avant sur ton écran d’accueil.</p>';
-    for(var i=0;i<3;i++){
+    for(var i=0;i<2;i++){
       h += '<p><label class="s" style="font-weight:700; display:block; margin:.5rem 0 .25rem">Matière préférée n°' + (i+1) + '</label>' +
-        '<select id="ob-fav' + i + '" style="width:100%">' + obSubjectOptions(OB.fav[i], OB.lvl) + '</select></p>';
+        '<select id="ob-fav' + i + '" style="width:100%">' + obFullSubjectOptions(OB.fav[i]) + '</select></p>';
     }
     h += '<p id="pf-msg" class="fb"></p>' +
       '<div class="row" style="margin-top:.6rem"><button class="btn sec" onclick="obBack()">Retour</button><button class="btn" onclick="obNext()" style="flex:1">Continuer</button></div></section>';
   } else {
     h += '<section class="exo"><h2>Ton compte parent</h2>' +
       '<p class="s">Dernière étape : le compte parent. Il sauvegarde la progression dans le cloud et permet les achats (Premium, Révi points). Un email = un enfant.</p>' +
+      '<p class="s" style="font-weight:700; margin:.5rem 0 .25rem">Matières à améliorer</p>' +
+      '<p><select id="ob-weak0" style="width:100%">' + obFullSubjectOptions(OB.weak[0]) + '</select></p>' +
+      '<p><select id="ob-weak1" style="width:100%">' + obFullSubjectOptions(OB.weak[1]) + '</select></p>' +
       '<p><input type="email" id="ob-email" placeholder="Email du parent" style="width:100%"></p>' +
       '<p><input type="password" id="ob-pass" placeholder="Mot de passe (8 caractères minimum)" style="width:100%"></p>' +
       '<p><input type="password" id="ob-parent" placeholder="Code parental (R5-6667)" style="width:100%"></p>' +
@@ -964,9 +973,9 @@ window.obNext = function(){
     OB.name = name;
   } else if(OB.step === 2){
     if($('ob-lvl')) OB.lvl = $('ob-lvl').value || OB.lvl;
-    OB.fav = [$('ob-fav0').value, $('ob-fav1').value, $('ob-fav2').value];
+    OB.fav = [$('ob-fav0').value, $('ob-fav1').value];
     var uniq = {}, n = 0;
-    for(var f=0;f<3;f++){ if(OB.fav[f] && !uniq[OB.fav[f]]){ uniq[OB.fav[f]] = 1; n++; } }
+    for(var f=0;f<2;f++){ if(OB.fav[f] && !uniq[OB.fav[f]]){ uniq[OB.fav[f]] = 1; n++; } }
     if(n === 0){ msg.className = 'fb bad show'; msg.innerHTML = 'Choisis au moins une matière préférée.'; return; }
   }
   OB.step++;
@@ -975,6 +984,7 @@ window.obNext = function(){
 window.obBack = function(){ if(OB.step > 1) OB.step--; renderOnboarding(); };
 window.obFinish = function(){
   var msg = $('pf-msg');
+  OB.weak = [(($('ob-weak0')||{}).value || ''), (($('ob-weak1')||{}).value || '')];
   var email = (($('ob-email')||{}).value || '').trim();
   var pass = ($('ob-pass')||{}).value || '';
   var pc = ($('ob-parent')||{}).value || '';
@@ -990,7 +1000,7 @@ window.obFinish = function(){
       if(o.j.refreshToken) localStorage.setItem('revi5-refresh', o.j.refreshToken);
       window.__acctOK = true;
       var l = loadProfiles();
-      var p = { id: String(Date.now()) + Math.floor(Math.random()*999), name: OB.name, photo: window._pfPhoto || '', code: genCode(), fav: OB.fav, weak: [], lvl: OB.lvl || 'cm2', created: Date.now() };
+      var p = { id: String(Date.now()) + Math.floor(Math.random()*999), name: OB.name, photo: window._pfPhoto || '', code: genCode(), fav: OB.fav, weak: OB.weak, lvl: OB.lvl || 'cm2', created: Date.now() };
       l.push(p); saveProfiles(l); setActive(p.id);
       try { localStorage.setItem(LEVEL_KEY, p.lvl); } catch(e){}
       window._pfPhoto = '';
