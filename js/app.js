@@ -561,11 +561,12 @@ function renderPrivacy(){
     '<p>L’hébergement (GitHub Pages) ne reçoit aucune donnée personnelle de l’application ; il journalise uniquement les adresses IP des visites, en qualité d’hébergeur.</p></section>' +
     '<section class="exo"><h2>Réinitialiser mes données</h2>' +
     '<p>Efface profils, progression, points et réglages de cet appareil. Action irréversible.</p>' +
+    '<p class="fb bad show">⚠️ Attention paiements : effacer tes données ou supprimer ton compte entraîne la perte de tes achats (abonnement Premium en cours, solde de Révi points), <b>sans remboursement</b> et sans transfert vers un autre compte.</p>' +
     '<button class="btn" onclick="wipeData()">Tout effacer</button></section>';
   document.getElementById('app').innerHTML = h;
 }
 window.wipeData = function(){
-  if(!confirm('Effacer toutes tes données Révi sur cet appareil ? Action irréversible.')) return;
+  if(!confirm('Effacer toutes tes données Révi sur cet appareil ? ⚠️ Tes achats (Premium, Révi points) ne seront plus visibles et ne sont pas remboursables. Action irréversible.')) return;
   try {
     var kill = [];
     for(var i=0;i<localStorage.length;i++){ var k = localStorage.key(i); if(k.indexOf('revi5-') === 0) kill.push(k); }
@@ -665,6 +666,11 @@ function renderProfiles(){
     '<p class="s" id="rw-recap"></p></section>';
   }
   // Compte parent (backend) — le code parental est SAISI par le parent, jamais écrit en dur dans le code
+  if(window.__acctOK){
+    h += '<section class="exo" id="acct-box"><h2>👤 Ton compte</h2>' +
+    '<p class="fb ok show">✅ Connecté.</p>' +
+    '<button class="btn sec" onclick="acctLogout()">Se déconnecter</button></section>';
+  } else {
   h += '<section class="exo" id="acct-box"><h2>👤 Ton compte</h2>' +
     '<p class="fb info show" id="acct-status"></p>' +
     '<p class="s">Déjà un compte ? Connecte-toi : ton profil et ta progression reviennent automatiquement.</p>' +
@@ -677,6 +683,7 @@ function renderProfiles(){
     '<button class="btn sec" onclick="acctLogout()">Se déconnecter</button>' +
     '</div>' +
     '<p class="s" id="acct-stats"></p></section>';
+  }
   app().innerHTML = h;
   window.newCaptcha();
   window.loadStats();
