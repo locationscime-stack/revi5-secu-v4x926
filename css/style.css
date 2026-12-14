@@ -297,3 +297,9 @@ section.menu-today .ob-ic{font-size:1.7rem}
 .login-screen{background:#000 !important;background-image:none !important}
 .login-screen h1{color:#fff}
 .login-screen .footer-tag,.login-screen .footer-link{color:#fff}
+.linklike{background:none;border:none;color:#475569;font-weight:700;font-size:.85rem;cursor:pointer;text-decoration:underline;padding:0}
+.login-screen .ob-wrap{color:#e2e8f0}
+.login-screen .ob-wrap .s{color:#cbd5e1}
+.login-screen .ob-wrap .ob-field{color:#1e293b}
+.ob-bubble{color:var(--ink)}
+.login-screen .footer .footer-link{color:#fff}
