@@ -1198,7 +1198,8 @@ window.qzStart = function(){
 };
 function renderQuizzRun(){
   var items = window.QZ.items || [];
-  var h = '<a class="back" href="#/quizz">← Nouveau quizz</a><h1 class="banner">Quizz ' + esc(subjName(window.QZ.subj)) + '</h1>';
+  var h = '<button class="btn" style="width:100%" onclick="quizzNext()">Quizz suivant</button>';
+  window.quizzNext = function(){ location.hash = '#/quizz'; route(); };
   h += '<section class="exo"><p class="s">Difficulté ' + window.QZ.diff + '/10 — ' + items.length + ' questions. Première bonne réponse du jour dans cette matière : +2 Révi points.</p></section>';
   for(var i=0;i<items.length;i++){
     var it = items[i];
