@@ -1110,13 +1110,19 @@ function renderEval(){
     }
     h += '<p style="text-align:center"><button class="linklike" onclick="evalDel(' + plans[p].id + ')">Supprimer cette éval</button></p></section>';
   }
-  h += '<p class="s" style="text-align:center">' + (plans.length ? 'Nouvelle éval : ' : 'Ton prochain contrôle, c\'est dans quelle matière ?') + '</p><div class="ob-grid">';
   var S = window.DATA.subjects;
-  for(var i=0;i<S.length;i++){
-    if(!S[i].ready) continue;
-    h += '<a class="ob-cell" href="#/eval/' + S[i].id + '"><span class="ob-ic">' + (OB_ICONS[S[i].id] || '📘') + '</span><span>' + esc(S[i].name) + '</span></a>';
+  if(plans.length){
+    var subj = plans[0].subj;
+    h += '<p class="s" style="text-align:center">Nouvelle éval</p><div class="ob-grid">' +
+      '<a class="ob-cell" href="#/eval/' + subj + '"><span class="ob-ic">' + (OB_ICONS[subj] || '📘') + '</span><span>' + esc(subjName(subj)) + '</span></a></div>';
+  } else {
+    h += '<p class="s" style="text-align:center">Ton prochain contrôle, c\'est dans quelle matière ?</p><div class="ob-grid">';
+    for(var i=0;i<S.length;i++){
+      if(!S[i].ready) continue;
+      h += '<a class="ob-cell" href="#/eval/' + S[i].id + '"><span class="ob-ic">' + (OB_ICONS[S[i].id] || '📘') + '</span><span>' + esc(S[i].name) + '</span></a>';
+    }
+    h += '</div>';
   }
-  h += '</div>';
   app().innerHTML = h;
 }
 function renderEvalSubj(sid){
