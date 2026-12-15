@@ -519,7 +519,7 @@ window.analyzeCreatif = function(){
   var nb = window.__creaImgs ? window.__creaImgs.length : 0;
   if(!nb){ $('crea-status').className = 'fb bad show'; $('crea-status').innerHTML = 'Prends d’abord une (des) photo(s) de ton cours.'; return; }
   var st = $('crea-status');
-  st.className = 'fb info show'; st.innerHTML = '⏳ Analyse de ' + nb + ' photo(s) en cours… (via serveur sécurisé)';
+  st.className = 'fb info show'; st.innerHTML = '<img src="logo-robot.svg?v=2" alt="Révi" style="width:18px;height:18px;border-radius:50%;vertical-align:-3px"> Révi compose ta fiche (' + nb + ' photo' + (nb > 1 ? 's' : '') + ')…';
   var profId = getActiveId() || '';
   if(!profId || profId === 'invite'){ st.className = 'fb bad show'; st.innerHTML = '❌ Aucun profil actif sur cet appareil — connecte-toi à ton compte (page Profil), puis réessaie.'; return; }
   if(window.freeBlock('mr', st)) return;
@@ -850,7 +850,7 @@ setInterval(window.revi5Refresh, 10 * 60 * 1000); // renouvellement toutes les 1
 document.addEventListener('visibilitychange', function(){ try { if(document.visibilityState === 'visible') window.revi5Refresh(); } catch(e){} }); // iOS : le timer est gele en arriere-plan, on renouvelle a la reprise
 window.acctLogin = function(){
   window.__lvlAtLogin = getLevel();
-  var st = $('acct-status'); st.className = 'fb info show'; st.innerHTML = '⏳ Connexion…';
+  var st = $('acct-status'); st.className = 'fb info show'; st.innerHTML = '<img src="logo-robot.svg?v=2" alt="Révi" style="width:18px;height:18px;border-radius:50%;vertical-align:-3px"> Révi ouvre ta session…';
   fetch(API_BASE + '/api/auth/login', { method: 'POST', credentials: 'include', headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ email: $('acct-email').value, password: $('acct-pass').value }) })
     .then(function(r){ return r.json().then(function(j){ return { ok: r.ok, j: j }; }); })
@@ -887,7 +887,7 @@ window.acctLogout = function(){
   fetch(API_BASE + '/api/auth/logout', { method: 'POST', credentials: 'include', headers: { 'Content-Type': 'application/json' }, body: '{}' }).catch(function(){});
 };
 window.acctRegister = function(){
-  var st = $('acct-status'); st.className = 'fb info show'; st.innerHTML = '⏳ Création du compte…';
+  var st = $('acct-status'); st.className = 'fb info show'; st.innerHTML = '<img src="logo-robot.svg?v=2" alt="Révi" style="width:18px;height:18px;border-radius:50%;vertical-align:-3px"> Révi crée ton compte…';
   var p = getActiveProfile();
   var pc = ($('acct-parent') && $('acct-parent').value) || '';
   if(!pc){ st.className = 'fb bad show'; st.innerHTML = '❌ Saisis le code parental pour créer le compte.'; return; }
@@ -1520,7 +1520,7 @@ window.obFinish = function(){
   if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){ msg.className = 'fb bad show'; msg.innerHTML = 'Email invalide.'; return; }
   if(pass.length < 8){ msg.className = 'fb bad show'; msg.innerHTML = 'Mot de passe : 8 caractères minimum.'; return; }
   if(!pc){ msg.className = 'fb bad show'; msg.innerHTML = 'Saisis le code parental.'; return; }
-  msg.className = 'fb info show'; msg.innerHTML = '⏳ Création du compte…';
+  msg.className = 'fb info show'; msg.innerHTML = '<img src="logo-robot.svg?v=2" alt="Révi" style="width:18px;height:18px;border-radius:50%;vertical-align:-3px"> Révi crée ton compte…';
   fetch(API_BASE + '/api/auth/register', { method: 'POST', credentials: 'include', headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ email: email, password: pass, parentCode: pc, profileName: OB.name }) })
     .then(function(r){ return r.json().then(function(j){ return { ok: r.ok, j: j }; }); })
