@@ -791,11 +791,14 @@ window.buyPoints = function(){
   // Garde-fou achat : code parental demandé (vérifié aussi côté serveur)
   var pc = (($('acct-parent') && $('acct-parent').value) || prompt('Code parental requis pour tout achat :') || '').trim();
   if(!pc){ return; }
+  /* Renouvelle la session (cookie access 15 min) avant l'achat : evite le 401 "Non authentifie" */
+  window.revi5Refresh().then(function(){
   fetch(API_BASE + '/api/payment/checkout', { method: 'POST', credentials: 'include', headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ type: 'points', amountEur: eur, enseigne: ens, niveau: niv, parentCode: pc }) })
     .then(function(r){ return r.json(); })
     .then(function(j){ if(j.url) location.href = j.url; else alert(j.error || 'Erreur Stripe'); })
     .catch(function(){ alert('Erreur réseau — réessaie.'); });
+  });
 };
 // ---- Compte backend (login / register) ----
 // Renouvelle la session (cookie access 15 min) via le refreshToken stocké
@@ -884,10 +887,12 @@ window.loadPremium = function(){
 };
 window.buyPremium = function(plan){
   plan = plan || 'monthly';
+  window.revi5Refresh().then(function(){
   fetch(API_BASE + '/api/payment/checkout', { method: 'POST', credentials: 'include', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ plan: plan }) })
     .then(function(r){ return r.json(); })
     .then(function(j){ if(j.url) location.href = j.url; else alert(j.error || 'Erreur Stripe'); })
     .catch(function(){ alert('Erreur réseau — réessaie.'); });
+  });
 };
 // Retour de Stripe Checkout
 (function(){
