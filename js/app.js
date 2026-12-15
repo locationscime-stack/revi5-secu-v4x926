@@ -2158,8 +2158,7 @@ function route(){
   }
   if(parts[0] === 'profil'){ renderProfiles(); return; }
   if(parts[0] === 'lecture'){
-    if(!getActiveProfile()){ renderProfiles(); return; } // indisponible en mode invité
-    window.renderLecture(); return;
+    home(); return; // Lecture adaptée : non proposée pour l'instant (activation future)
   }
   if(parts[0] === 'quizz'){
     if(!getActiveId()){ renderProfiles(); return; }
@@ -2275,9 +2274,8 @@ window.refreshDrawer = function(){
   if(p || lvl === 'daron'){
     h += '<button class="on" data-lvl="' + lvl + '" style="pointer-events:none">' + (names[lvl] || lvl) + '</button>';
     if(p){
-      h += '<a href="#/lecture" onclick="lvlDrawerClose()">📖 Lecture adaptée</a>';
+      // Lecture adaptée et Révi Boost : masquées pour l'instant (réactivation prévue plus tard).
       h += '<a href="#/mesrevis" onclick="lvlDrawerClose()">📸 Mes Révis</a>';
-      h += '<button id="bar-zen" title="Révi Boost" onclick="toggleQuiet()">🧘 Révi Boost</button>';
     }
   }
   dyn.innerHTML = h;
