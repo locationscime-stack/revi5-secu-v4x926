@@ -43,6 +43,7 @@ function initSchema() {
       fav TEXT DEFAULT '[]',
       weak TEXT DEFAULT '[]',
       reward TEXT DEFAULT '',
+      lvl TEXT DEFAULT '',
       created_at TEXT NOT NULL
     );
     CREATE TABLE IF NOT EXISTS sessions (
@@ -104,6 +105,8 @@ function initSchema() {
   `);
   // migration : colonne reward sur les profils existants
   try { db.exec("ALTER TABLE profiles ADD COLUMN reward TEXT DEFAULT ''"); } catch (e) {}
+  // migration : colonne lvl (niveau scolaire du profil) sur les profils existants
+  try { db.exec("ALTER TABLE profiles ADD COLUMN lvl TEXT DEFAULT ''"); } catch (e) {}
 }
 
 module.exports = { db, initSchema, isPg };
