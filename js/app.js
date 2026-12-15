@@ -686,15 +686,14 @@ function renderProfiles(){
   h += '<section class="exo" id="premium-box"><h2>⭐ Révi Premium</h2>' +
     '<p class="s">290 fiches de cours et d\'exercices, du CM2 à la 3e, Révi Créatif illimité et Lecture adaptée sans limites.</p>' +
     '<p class="fb info show" id="premium-status">Vérification du statut…</p>' +
-    '<div class="row"><button class="btn" id="premium-buy" onclick="buyPremium()">Passer Premium — 4,99 €/mois (7 jours d’essai gratuit)</button></div></section>';
+    '<div class="row"><button class="btn" id="premium-buy" onclick="buyPremium()">Passer Premium — 4,99 €/mois</button></div></section>';
   h += '<section class="exo" id="rewards-box"><h2>🎁 Révi points → crédit gaming</h2>' +
     '<div class="row" style="flex-wrap:wrap;gap:.4rem">' +
     '<select id="rw-enseigne"><option value="PlayStation">PlayStation</option><option value="Nintendo eShop">Nintendo eShop</option><option value="Xbox">Xbox</option><option value="V-Bucks">V-Bucks</option><option value="Steam">Steam</option></select>' +
     '<select id="rw-amount"><option value="5">5 €</option><option value="8">8 €</option><option value="10">10 €</option><option value="20">20 €</option></select>' +
     '' +
     '<button class="btn" onclick="buyPoints()">Acheter</button></div>' +
-    '<p class="s">🎁 Déjà achetés : <b id="rw-bought">' + window.boughtPoints((act && act.lvl) || getLevel()) + ' Révi points</b> pour <b>' + esc(getRewardEnseigne()) + '</b></p>' +
-    '<p class="s" id="rw-recap"></p></section>';
+    '<p class="fb ok show" style="text-align:left">✅ Déjà achetés : <b id="rw-bought">' + window.boughtPoints((act && act.lvl) || getLevel()) + ' Révi points</b> pour <b>' + esc(getRewardEnseigne()) + '</b></p></section>';
   }
   // Compte parent (backend) — le code parental est SAISI par le parent, jamais écrit en dur dans le code
   if(window.__acctOK){
@@ -731,17 +730,8 @@ function renderProfiles(){
     })
     .catch(function(){ window.__acctOK = false; });
   if(window.__acctOK){ window.loadPremium(); }
-  var ra = $('rw-amount'), re = $('rw-enseigne'), rn = $('rw-niveau');
-  if(ra) ra.onchange = updateRecap; if(re) re.onchange = updateRecap; if(rn) rn.onchange = updateRecap;
-  updateRecap();
+  var ra = $('rw-amount'), re = $('rw-enseigne');
 }
-// ---- Récompenses : achat de Révi points (1 € = 100 pts, commission 20 % affichée) ----
-window.updateRecap = function(){
-  var el = $('rw-recap'); if(!el) return;
-  var eur = parseInt(($('rw-amount')||{}).value || '10', 10);
-  var total = Math.round(eur * 1.2 * 100) / 100;
-  el.innerHTML = '<b>' + total.toFixed(2) + ' € prélevés</b> → <b>' + (eur * 100) + ' Révi points</b>.';
-};
 window.loadWallet = function(){
   fetch(API_BASE + '/api/payment/wallet', { credentials: 'include' })
     .then(function(r){ if(!r.ok) throw 0; return r.json(); })
@@ -882,7 +872,7 @@ window.buyPremium = function(){
         localStorage.removeItem('revi5-pending');
         setTimeout(function(){ alert('🎉 ' + pend.points + ' Révi points crédités !'); }, 300);
       } else {
-        setTimeout(function(){ alert('🎉 Merci pour ton abonnement Premium ! Ton essai de 7 jours démarre.'); }, 300);
+        setTimeout(function(){ alert('🎉 Merci pour ton abonnement Premium !'); }, 300);
       }
     } catch(e){}
     history.replaceState(null, '', location.pathname + location.hash);
@@ -1018,7 +1008,7 @@ function renderOnboarding(){
   } else {
     h += '<div class="ob-sell">290 fiches de cours et d\'exercices du CM2 à la 3e.</div>' +
       '<div class="ob-sell">Révi Créatif illimité et Lecture adaptée sans limites.</div>' +
-      '<div class="ob-sell" style="color:var(--primary)"><b>4,99 €/mois</b> — 7 jours d\'essai gratuit, résiliable à tout moment.</div>' +
+      '<div class="ob-sell" style="color:var(--primary)"><b>4,99 €/mois</b>, résiliable à tout moment.</div>' +
       '<button class="btn ob-go" onclick="buyPremium()">Passer Premium — 4,99 €/mois</button>' +
       '<button class="btn sec" onclick="obDoneFree()">Continuer gratuitement</button>' +
       '<p class="s" style="text-align:center">Gratuit : 3 analyses IA par semaine. Sans engagement.</p>';
