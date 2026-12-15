@@ -737,6 +737,11 @@ function renderProfiles(){
     '</div>' +
     '<p class="s" id="acct-stats"></p></section>';
   }
+  h += '<section class="exo" id="share-box"><h2>🔗 Partager Révi</h2>' +
+  '<button class="btn sec" onclick="toggleShare()">Afficher le QR code</button>' +
+  '<div id="share-qr" style="display:none;text-align:center;margin-top:.6rem">' +
+  '<img src="assets/qr-revi.svg?v=1" alt="Créer un compte Révi" style="width:220px;height:220px;background:#fff;border-radius:var(--radius)">' +
+  '<p class="s">Scanne le code pour créer un compte Révi</p></div></section>';
   app().innerHTML = h;
   window.newCaptcha();
   window.loadStats();
@@ -755,6 +760,11 @@ function renderProfiles(){
   if(window.__acctOK){ window.loadPremium(); }
   var ra = $('rw-amount'), re = $('rw-enseigne');
 }
+window.toggleShare = function(){
+  var d = document.getElementById('share-qr');
+  if(!d) return;
+  d.style.display = (d.style.display === 'none') ? 'block' : 'none';
+};
 window.loadWallet = function(){
   fetch(API_BASE + '/api/payment/wallet', { credentials: 'include' })
     .then(function(r){ if(!r.ok) throw 0; return r.json(); })
@@ -986,7 +996,7 @@ function obSubjectOptions(sel, lvl){
   return h;
 }
 function obMascot(){
-  var OBQ = {1:'Comment t\'appelles-tu ?', 2:'Tu t\'identifies comment ?', 3:'En quelle classe es-tu ?', 4:'C\'est quoi ta moyenne actuelle ?', 5:'Et ta moyenne cible ?', 6:'Tes matières préférées ?', 7:'Quelles matières veux-tu améliorer ?', 8:'Ton compte parent', 9:'Dernière étape !'};
+  var OBQ = {1:'Comment t\'appelles-tu ?', 2:'Tu t\'identifies comment ?', 3:'En quelle classe es-tu ?', 4:'C\'est quoi ta moyenne actuelle ?', 5:'Et ta moyenne cible ?', 6:'Tes 2 matières préférées ?', 7:'Les 2 matières à améliorer ?', 8:'Ton compte parent', 9:'Dernière étape !'};
   return '<div class="ob-mascot"><img src="logo-robot.svg?v=2" alt="Révi"><div class="ob-bubble">' + (OBQ[OB.step] || '') + '</div></div>';
 }
 function renderOnboarding(){
