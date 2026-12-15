@@ -676,8 +676,9 @@ function renderProfiles(){
     '<div class="row" style="flex-wrap:wrap;gap:.4rem">' +
     '<select id="rw-enseigne"><option value="PlayStation">PlayStation</option><option value="Nintendo eShop">Nintendo eShop</option><option value="Xbox">Xbox</option><option value="V-Bucks">V-Bucks</option><option value="Steam">Steam</option></select>' +
     '<select id="rw-amount"><option value="5">5 €</option><option value="8">8 €</option><option value="10">10 €</option><option value="20">20 €</option></select>' +
-    '<select id="rw-niveau">' + [['cm2','CM2'],['6','6e'],['5','5e'],['4','4e'],['3','3e']].map(function(o){ return '<option value="' + o[0] + '"' + ((act && act.lvl === o[0]) ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select>' +
+    '' +
     '<button class="btn" onclick="buyPoints()">Acheter</button></div>' +
+    '<p class="s">🎁 Déjà achetés : <b id="rw-bought">' + window.boughtPoints((act && act.lvl) || getLevel()) + ' Révi points</b> pour <b>' + esc(getRewardEnseigne()) + '</b></p>' +
     '<p class="s" id="rw-recap"></p></section>';
   }
   // Compte parent (backend) — le code parental est SAISI par le parent, jamais écrit en dur dans le code
@@ -723,10 +724,8 @@ function renderProfiles(){
 window.updateRecap = function(){
   var el = $('rw-recap'); if(!el) return;
   var eur = parseInt(($('rw-amount')||{}).value || '10', 10);
-  var niv = String((($('rw-niveau')||{}).value || '5'));
-  var nivTxt = {cm2:'CM2', '6':'6e', '5':'5e', '4':'4e', '3':'3e'}[niv] || niv;
   var total = Math.round(eur * 1.2 * 100) / 100;
-  el.innerHTML = '<b>' + total.toFixed(2) + ' € prélevés</b> → <b>' + (eur * 100) + ' Révi points</b> attribués au niveau <b>' + nivTxt + '</b>.';
+  el.innerHTML = '<b>' + total.toFixed(2) + ' € prélevés</b> → <b>' + (eur * 100) + ' Révi points</b>.';
 };
 window.loadWallet = function(){
   fetch(API_BASE + '/api/payment/wallet', { credentials: 'include' })
@@ -752,7 +751,7 @@ window.setRewardEnseigne = function(e){ try { localStorage.setItem('revi5-reward
 window.buyPoints = function(){
   var eur = parseInt(($('rw-amount')||{}).value || '10', 10);
   var ens = String((($('rw-enseigne')||{}).value || ''));
-  var niv = String((($('rw-niveau')||{}).value || '5'));
+  var niv = String(((getActiveProfile()||{}).lvl) || getLevel());
   try { localStorage.setItem('revi5-reward-enseigne', ens.split(' (')[0]); } catch(e) {}
   // enregistre la monnaie choisie sur le profil du compte connecté
   var pid = getActiveId();
@@ -1260,7 +1259,15 @@ window.evalPreview = function(){
   var dv = (($('ev-date') || {}).value || '');
   var sess = evalSessions(dv);
   var h = '';
-  for(var i=0;i<sess.length;i++){ h += '<p class="s">▫️ ' + sess[i].d + ' — quizz difficulté ' + sess[i].diff + '/10</p>'; }
+  var emo = ['🌱','🌿','⭐','🚀','🔥','💪','🏆'];
+  for(var i=0;i<sess.length;i++){
+    var stars = '';
+    for(var s=0;s<sess[i].diff;s++){ stars += '⭐'; }
+    h += '<div style="display:flex;align-items:center;gap:.6rem;background:linear-gradient(90deg,#fffbeb,#fff);border:2px solid #f59e0b;border-radius:14px;padding:.5rem .8rem;margin:.35rem 0">' +
+      '<span style="font-size:1.7rem">' + emo[Math.min(i, emo.length - 1)] + '</span>' +
+      '<div><b>' + sess[i].d + '</b><br><span style="font-size:.85rem">Quizz ' + stars + ' (' + sess[i].diff + '/10)</span></div></div>';
+  }
+  if(sess.length) h += '<div style="text-align:center;font-size:1.15rem;margin:.5rem 0">🎯 Jour J : ' + dv + ' — tu seras prêt(e) ! 🎉</div>';
   el.innerHTML = h || '<p class="s">Choisis une date après aujourd\'hui.</p>';
 };
 window.evalSave = function(sid, modId){
