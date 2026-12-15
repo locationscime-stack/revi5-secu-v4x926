@@ -794,8 +794,9 @@ window.acctLogin = function(){
       var deja = false;
       for(var q=0;q<lp.length;q++){ if(sp && lp[q].name.toLowerCase() === String(sp.name).toLowerCase()) deja = true; }
       if(sp && sp.name && !deja){
-        var np = { id: String(sp.id || Date.now()), name: String(sp.name), photo: '', code: String(sp.code || genCode()), fav: [], weak: [], lvl: (getLevel() || 'cm2'), created: Date.now() };
+        var np = { id: String(sp.id || Date.now()), name: String(sp.name), photo: '', code: String(sp.code || genCode()), fav: [], weak: [], lvl: (sp.lvl || getLevel() || 'cm2'), created: Date.now() };
         lp.push(np); saveProfiles(lp);
+        try { localStorage.setItem(LEVEL_KEY, np.lvl); } catch(e){}
         if(!getActiveProfile()) setActive(np.id);
       }
       window.setBg();
