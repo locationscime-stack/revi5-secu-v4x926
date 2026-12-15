@@ -1105,34 +1105,25 @@ function evalSessions(dv){
 }
 function evalUpcoming(){ var l = loadEvals(), up = []; for(var i=0;i<l.length;i++){ if(new Date(l[i].date + 'T23:59:59') >= new Date()) up.push(l[i]); } return up; }
 function renderEval(){
-  var h = '<h1>Préparer une éval</h1>';
+  var h = '<h1>Mes évals</h1>' +
+    '<p style="margin:.3rem 0"><a class="btn" href="#/eval/new" style="display:inline-block;text-decoration:none;width:100%">➕ Créer une éval</a></p>';
   var plans = evalUpcoming();
+  if(!plans.length) h += '<section class="exo"><p class="s" style="text-align:center">Aucune éval pour l\'instant. Crée ta première éval !</p></section>';
   for(var p=0;p<plans.length;p++){
-    var done = 0, nextS = -1;
-    for(var s=0;s<plans[p].sessions.length;s++){ if(plans[p].sessions[s].done) done++; else if(nextS < 0) nextS = s; }
-    h += '<section class="exo"><h2>' + esc(plans[p].title) + ' — ' + esc(subjName(plans[p].subj)) + '</h2>' +
-      '<div class="pbar"><span style="width:' + (plans[p].sessions.length ? Math.round(done / plans[p].sessions.length * 100) : 0) + '%"></span></div>' +
-      '<p class="s">' + done + ' / ' + plans[p].sessions.length + ' étapes faites</p>';
-    var STPT = ['📚 Découverte du cours', '✏️ Première révision', '🧠 Entraînement', '💪 Consolidation', '🚀 Approfondissement', '🎮 Mise en situation', '📝 Épreuve blanche', '🏁 Dernière révision'];
-    h += '<div style="border-left:3px dashed #cbd5e1;margin:.6rem 0 .6rem 22px;padding-left:20px">';
-    for(var s2=0; s2<plans[p].sessions.length; s2++){
-      var ss = plans[p].sessions[s2];
-      var cur = (s2 === nextS);
-      var circle = ss.done ? '✅' : (cur ? '🎯' : '🔒');
-      var op = (ss.done || cur) ? '' : 'opacity:.5;';
-      h += '<div style="display:flex;align-items:center;gap:.8rem;margin:.7rem 0;' + op + '">' +
-        '<span style="width:44px;height:44px;border-radius:50%;background:' + (ss.done ? '#dcfce7' : (cur ? '#dbeafe' : '#f3f4f6')) + ';display:inline-flex;align-items:center;justify-content:center;font-size:1.25rem;flex:0 0 44px">' + circle + '</span>' +
-        '<div style="flex:1"><b>Étape ' + (s2 + 1) + ' — ' + STPT[Math.min(s2, STPT.length - 1)] + '</b><br><span class="s" style="font-size:.85rem">' + (ss.done ? 'Réussie ✨' : (cur ? 'À faire maintenant' : '🔒 Termine l\'étape ' + s2 + ' d\'abord')) + '</span></div>' +
-        (cur ? '<button class="btn" onclick="evalSession(' + plans[p].id + ',' + s2 + ')">' + (s2 === 0 ? 'Commence ici' : 'Passer à cette étape') + '</button>' : '') +
-        '</div>';
-    }
-    h += '</div>';
-    if(nextS < 0) h += '<p class="fb ok show">✅ Éval terminée !</p>';
-    h += '<p style="text-align:center"><button class="linklike" onclick="evalDel(' + plans[p].id + ')">Supprimer cette éval</button></p></section>';
+    var done = 0;
+    for(var s=0;s<plans[p].sessions.length;s++){ if(plans[p].sessions[s].done) done++; }
+    var badge = (done >= plans[p].sessions.length) ? 'Terminée ✅' : (done + '/' + plans[p].sessions.length + ' étapes');
+    h += '<a class="mod" href="#/eval/view/' + plans[p].id + '" style="text-decoration:none">' +
+      '<span class="ic" style="background:#f59e0b">📚</span><span><span class="mt">' + esc(plans[p].title) + '</span><br><span class="md">' + esc(subjName(plans[p].subj)) + ' · ' + plans[p].date + '</span></span>' +
+      '<span style="margin-left:auto;align-self:center;background:#f59e0b;color:#fff;border-radius:999px;padding:.2rem .6rem;font-size:.8rem;white-space:nowrap">' + badge + '</span></a>';
   }
-  // Ordre imposé : 1) Date  2) Matière  3) Thème
-  h += '<section class="exo"><h2>📅 Nouvelle éval</h2>';
+  h += '<p style="margin:.6rem 0"><a class="btn" href="#/eval/new" style="display:inline-block;text-decoration:none;width:100%">➕ Créer une éval</a></p>';
+  app().innerHTML = h;
+}
+function renderEvalNew(){
   window.EV = window.EV || {};
+  var h = '<a class="back" href="#/eval">← Mes évals</a><h1>Créer une éval</h1>' +
+    '<section class="exo"><h2>📅 Nouvelle éval</h2>';
   if(!window.EV.date){
     h += '<p class="s" style="text-align:center">Étape 1/3 — C\'est pour quand ?</p>' +
       '<p><input type="date" id="ev-date" class="ob-field" style="width:100%" onchange="evalPreview()"></p>' +
@@ -1147,9 +1138,37 @@ function renderEval(){
       h += '<a class="ob-cell" href="#/eval/' + S[i].id + '"><span class="ob-ic">' + (OB_ICONS[S[i].id] || '📘') + '</span><span>' + esc(S[i].name) + '</span></a>';
     }
     h += '</div>' +
-      '<p style="text-align:center"><button class="linklike" onclick="window.EV = {}; renderEval();">← Changer la date</button></p>';
+      '<p style="text-align:center"><button class="linklike" onclick="window.EV = {}; renderEvalNew();">← Changer la date</button></p>';
   }
   h += '</section>';
+  app().innerHTML = h;
+  if(!window.EV.date){ var d = $('ev-date'); if(d) d.min = isoLocal(Date.now()); }
+}
+function renderEvalView(id){
+  var l = loadEvals(), pl = null;
+  for(var i=0;i<l.length;i++){ if(String(l[i].id) === String(id)) pl = l[i]; }
+  if(!pl){ renderEval(); return; }
+  var done = 0, nextS = -1;
+  for(var s=0;s<pl.sessions.length;s++){ if(pl.sessions[s].done) done++; else if(nextS < 0) nextS = s; }
+  var h = '<a class="back" href="#/eval">← Mes évals</a><h1>' + esc(pl.title) + '</h1>' +
+    '<div class="pbar"><span style="width:' + (pl.sessions.length ? Math.round(done / pl.sessions.length * 100) : 0) + '%"></span></div>' +
+    '<p class="s">' + done + ' / ' + pl.sessions.length + ' étapes faites</p>';
+  var STPT = ['📚 Découverte du cours', '✏️ Première révision', '🧠 Entraînement', '💪 Consolidation', '🚀 Approfondissement', '🎮 Mise en situation', '📝 Épreuve blanche', '🏁 Dernière révision'];
+  h += '<div style="border-left:3px dashed #cbd5e1;margin:.6rem 0 .6rem 22px;padding-left:20px">';
+  for(var s2=0; s2<pl.sessions.length; s2++){
+    var ss = pl.sessions[s2];
+    var cur = (s2 === nextS);
+    var circle = ss.done ? '✅' : (cur ? '🎯' : '🔒');
+    var op = (ss.done || cur) ? '' : 'opacity:.5;';
+    h += '<div style="display:flex;align-items:center;gap:.8rem;margin:.7rem 0;' + op + '">' +
+      '<span style="width:44px;height:44px;border-radius:50%;background:' + (ss.done ? '#dcfce7' : (cur ? '#dbeafe' : '#f3f4f6')) + ';display:inline-flex;align-items:center;justify-content:center;font-size:1.25rem;flex:0 0 44px">' + circle + '</span>' +
+      '<div style="flex:1"><b>Étape ' + (s2 + 1) + ' — ' + STPT[Math.min(s2, STPT.length - 1)] + '</b><br><span class="s" style="font-size:.85rem">' + (ss.done ? 'Réussie ✨' : (cur ? 'À faire maintenant' : '🔒 Termine l\'étape ' + s2 + ' d\'abord')) + '</span></div>' +
+      (cur ? '<button class="btn" onclick="evalSession(' + pl.id + ',' + s2 + ')">' + (s2 === 0 ? 'Commence ici' : 'Passer à cette étape') + '</button>' : '') +
+      '</div>';
+  }
+  h += '</div>';
+  if(nextS < 0) h += '<p class="fb ok show">✅ Éval terminée !</p>';
+  h += '<p style="text-align:center"><button class="linklike" onclick="evalDel(' + pl.id + ')">Supprimer cette éval</button></p>';
   app().innerHTML = h;
 }
 function renderEvalSubj(sid){
@@ -1318,7 +1337,7 @@ window.evalDateNext = function(){
   var msg = $('ev-msg');
   if(!dv){ if(msg){ msg.className = 'fb bad show'; msg.innerHTML = 'Choisis une date.'; } return; }
   window.EV = { date: dv };
-  renderEval();
+  renderEvalNew();
 };
 window.evalPreview = function(){
   var el = $('ev-preview'); if(!el) return;
@@ -1347,7 +1366,7 @@ window.evalSave = function(sid, modId){
   l.push({ id: Date.now(), subj: sid, mod: modId, title: m ? m.title : modId, date: dv, sessions: sess, created: Date.now() });
   saveEvals(l);
   window.EV = {};
-  renderEval();
+  if(location.hash !== '#/eval'){ location.hash = '#/eval'; } else { renderEval(); }
 };
 window.evalSession = function(pid, idx){
   var l = loadEvals(), pl = null;
@@ -2228,6 +2247,8 @@ function route(){
   }
   if(parts[0] === 'eval'){
     if(!getActiveId()){ renderProfiles(); return; }
+    if(parts[1] === 'new'){ renderEvalNew(); return; }
+    if(parts[1] === 'view'){ renderEvalView(parts[2]); return; }
     if(parts.length > 2){ renderEvalPlan(parts[1], parts[2]); return; }
     if(parts.length > 1){ renderEvalSubj(parts[1]); return; }
     renderEval(); return;
