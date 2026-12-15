@@ -19,7 +19,11 @@ body.quiet .brand-word{display:none}
 body.quiet .brand-word-boost{display:inline}
 .brand-sub{display:block; font-size:.7rem; font-weight:500; opacity:.9; letter-spacing:.5px}
 .container{max-width:720px; margin:0 auto; padding:1rem}
-.footer{text-align:center; color:var(--muted); font-size:.8rem; padding:1.5rem 0}
+.footer{display:flex; flex-wrap:nowrap; justify-content:center; align-items:center; gap:.55rem; text-align:center; color:var(--muted); font-size:.78rem; padding:1.5rem .8rem; overflow:hidden}
+.footer-tag{margin:0; white-space:nowrap}
+.footer .footer-link{white-space:nowrap; flex:0 0 auto}
+.footer .footer-tag + .footer-link{margin-left:auto}
+.footer .footer-link + .footer-link{margin-left:auto}
 h1{font-size:1.95rem; font-weight:900; letter-spacing:-.02em; margin:.6rem 0} h2{font-size:1.4rem; font-weight:800; letter-spacing:-.01em; margin:1.3rem 0 .5rem}
 h3{font-size:1.1rem; font-weight:700; margin:1rem 0 .3rem}
 p{margin:.4rem 0}
@@ -307,7 +311,7 @@ section.menu-today .ob-ic{font-size:1.7rem}
 .login-screen .ob-wrap .s{color:#cbd5e1}
 .login-screen .ob-wrap .ob-field{color:#1e293b}
 .ob-bubble{color:var(--ink)}
-.login-screen .footer .footer-link{color:#fff}
+.login-screen .footer .footer-link{color:#fff; background:#000 !important; border-color:#fff !important; border:1px solid #fff}
 .login-screen .topbar{background:#000;box-shadow:none}
 .auth-ic{width:18px;height:18px;fill:#fff;vertical-align:-3px;margin-right:.45rem}
 .auth-ic-g{width:18px;height:18px;vertical-align:-3px;margin-right:.45rem}
