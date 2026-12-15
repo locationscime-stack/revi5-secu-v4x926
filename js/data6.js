@@ -484,7 +484,7 @@ generic: {
       '<h2>1. Latitude et longitude</h2>',
       '<p>Le quadrillage de la Terre sert à se repérer : les parallèles indiquent la latitude (0° = équateur ; hémisphères Nord et Sud), les méridiens la longitude. Un point se repère par ses deux coordonnées.</p>',
       '<h2>2. Où vivent les hommes ?</h2>',
-      '<p>7,2 milliards d’habitants, répartis de façon très inégale : grands foyers en Asie du Sud, Asie de l’Est et Europe ; très fortes densités dans les agglomérations (Tokyo, Delhi, São Paulo, Jakarta, delta de la Rivière des Perles). Les déserts (chauds, froids ou de contrainte humaine) sont presque vides.</p>',
+      '<p>Plus de 8 milliards d’habitants (ONU, 2024), répartis de façon très inégale : grands foyers en Asie du Sud, Asie de l’Est et Europe ; très fortes densités dans les agglomérations (Tokyo, Delhi, São Paulo, Jakarta, delta de la Rivière des Perles). Les déserts (chauds, froids ou de contrainte humaine) sont presque vides.</p>',
       '<h2>3. Réaliser une carte</h2>',
       '<p>Un titre qui dit l’idée principale (La population mondiale est inégalement répartie), une légende avec des figurés (couleurs pour les densités, cercles pour les agglomérations), et les noms des espaces importants.</p>'
     ]
