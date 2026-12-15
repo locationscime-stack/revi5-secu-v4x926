@@ -109,7 +109,19 @@ function musicStep(){
     step++;
   });
 }
+var avAudio = null, avFailed = false;
 function startMusic(){
+  if (avFailed) { genStart(); return; }
+  if (!avAudio) {
+    avAudio = document.createElement('audio');
+    avAudio.src = 'AvengersDoomsdayMusic.mp3';
+    avAudio.loop = true;
+    avAudio.volume = 0.6;
+    avAudio.addEventListener('error', function(){ avFailed = true; if (st.music) genStart(); });
+  }
+  try { var pr = avAudio.play(); if (pr && pr.catch) pr.catch(function(){}); } catch (e) {}
+}
+function genStart(){
   var c = ac(); if (!c || musicTimer) return;
   musicGain.gain.cancelScheduledValues(c.currentTime);
   musicGain.gain.setValueAtTime(0.0001, c.currentTime);
@@ -118,6 +130,7 @@ function startMusic(){
   musicTimer = setInterval(musicStep, 420);
 }
 function stopMusic(){
+  if (avAudio) { try { avAudio.pause(); } catch (e) {} }
   var c = ac();
   if (musicTimer) { clearInterval(musicTimer); musicTimer = null; }
   if (c && musicGain) {
