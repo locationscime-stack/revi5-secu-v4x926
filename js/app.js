@@ -1117,7 +1117,6 @@ function renderEval(){
       '<span class="ic" style="background:#f59e0b">📚</span><span><span class="mt">' + esc(plans[p].title) + '</span><br><span class="md">' + esc(subjName(plans[p].subj)) + ' · ' + plans[p].date + '</span></span>' +
       '<span style="margin-left:auto;align-self:center;background:#f59e0b;color:#fff;border-radius:999px;padding:.2rem .6rem;font-size:.8rem;white-space:nowrap">' + badge + '</span></a>';
   }
-  h += '<p style="margin:.6rem 0"><a class="btn" href="#/eval/new" style="display:inline-block;text-decoration:none;width:100%">➕ Créer une éval</a></p>';
   app().innerHTML = h;
 }
 function renderEvalNew(){
@@ -1309,9 +1308,14 @@ window.qzPick = function(i, o){
     if(window.QZ.answers[k] !== undefined){ done++; if(window.QZ.answers[k] === items[k].a) ok++; }
   }
   var sc = $('qz-score');
+  var wasEval = !!window.QZ.pendingEval;
   sc.innerHTML = '<h2>' + ok + ' / ' + done + ' bonnes réponses</h2>' +
-    (done === items.length ? '<p>Quizz terminé ! Change de matière ou relance-en un.</p><button class="btn" onclick="quizzNext()">Nouveau quizz</button>' : '<p class="s">Continue, il reste ' + (items.length - done) + ' question(s).</p>');
-  if(done === items.length && window.QZ.pendingEval){
+    (done === items.length
+      ? '<p>Quizz terminé !</p>' + (wasEval
+          ? '<button class="btn" onclick="location.hash = \'#/eval\';">Menu</button>'
+          : '<button class="btn" onclick="quizzNext()">Nouveau quizz</button>')
+      : '<p class="s">Continue, il reste ' + (items.length - done) + ' question(s).</p>');
+  if(done === items.length && wasEval){
     var pe = window.QZ.pendingEval; window.QZ.pendingEval = null;
     var el = loadEvals();
     for(var pei=0;pei<el.length;pei++){ if(String(el[pei].id) === String(pe.id) && el[pei].sessions[pe.idx]){ el[pei].sessions[pe.idx].done = true; break; } }
