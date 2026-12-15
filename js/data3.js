@@ -1344,3 +1344,99 @@ generic: {
 }
   );
 })();
+
+
+/* ===== Enrichissement 3e vérifié (15/12/2026 — règle CONTENT_RULES.md : audit complet du fichier, faits contrôlés : armistice 11/11/1918, Verdun 1916 ~300 000 victimes, débarquement 6/06/1944, ONU 1945, 46 chromosomes = 23 paires) ===== */
+(function(){
+  var push = function(sec, items){
+    Object.keys(items).forEach(function(id){
+      var arr = window.DATA3[sec][id] = window.DATA3[sec][id] || [];
+      items[id].forEach(function(x){ if(arr.indexOf(x) === -1) arr.push(x); });
+    });
+  };
+  push('fiches', {
+    thales3: [
+      '<h2>Thalès et trigonométrie : pièges du Brevet (3e)</h2>',
+      '<p><b>Thalès</b> : deux droites sécantes coupées par deux parallèles → rapports égaux. Toujours citer les <b>hypothèses</b> (alignement + parallélisme) avant d’écrire les rapports.</p>',
+      '<p><b>Trigonométrie</b> (triangle rectangle) : cos = adjacent/hypoténuse ; sin = opposé/hypoténuse ; tan = opposé/adjacent. Moyen mnémotechnique : <b>SOH-CAH-TOA</b>.</p>',
+      '<div class="warn"><b>Piège</b> : la trigonométrie ne s’applique <b>que dans un triangle rectangle</b>. Théorème de Pythagore = longueurs connues ; trigonométrie = un angle connu.</div>',
+      '<p><b>Rédaction type</b> : « Dans le triangle ABC rectangle en A, tan B = AC/AB, donc AC = AB × tan B = ... »</p>'
+    ],
+    equations3: [
+      '<h2>Équations et fonctions (3e) : réflexes</h2>',
+      '<p><b>Résoudre une équation</b> : même opération des deux côtés. x + 5 = 12 → x = 7 ; 3x = 15 → x = 5 ; x/4 = 3 → x = 12.</p>',
+      '<p><b>Équation produit</b> : A×B = 0 signifie A = 0 <b>ou</b> B = 0. Ex. : (x−2)(x+3) = 0 → x = 2 ou x = −3.</p>',
+      '<p><b>Image et antécédent</b> : l’image de 3 par f se calcule avec f(3) ; un antécédent de 5 se trouve en résolvant f(x) = 5. Un nombre a une seule image, mais peut avoir plusieurs antécédents.</p>',
+      '<div class="tip"><b>Vérification</b> : toujours remplacer x par la valeur trouvée dans l’équation de départ.</div>'
+    ],
+    argumentation3: [
+      '<h2>Argumenter au Brevet (3e)</h2>',
+      '<p>Un texte argumentatif = <b>thèse</b> (opinion défendue) + <b>arguments</b> (raisons) + <b>exemples</b> (preuves concrètes, chiffrées si possible).</p>',
+      '<p><b>Connecteurs</b> : d’abord, ensuite, de plus, en outre (addition) ; car, puisque, en effet (cause) ; donc, par conséquent, ainsi (conséquence) ; mais, cependant, néanmoins (opposition).</p>',
+      '<p><b>Concession</b> : reconnaître un point adverse avant de le réfuter (« certes... mais... ») : très valorisé.</p>',
+      '<div class="warn"><b>Piège</b> : un exemple ne remplace pas un argument. Argument = idée générale ; exemple = cas particulier qui l’illustre.</div>'
+    ],
+    langue3: [
+      '<h2>Orthographe : les pièges du Brevet (3e)</h2>',
+      '<p><b>Leur/leurs</b> : leur (singulier) / leurs (pluriel) — « leur maison / leurs enfants ».</p>',
+      '<p><b>Participe passé avec avoir</b> : accord avec le <b>COM</b> placé <b>AVANT</b> le verbe (la règle du CAP). « Les fleurs que j’ai cueill<b>ies</b> ».</p>',
+      '<p><b>Participe passé avec être</b> : accord avec le sujet. « Elle est arriv<b>ée</b> ».</p>',
+      '<p><b>Ces/ses/c’est/s’est</b> : ces (démonstratif + nom), ses (possessif + nom), c’est (cela est), s’est (pronominal + être).</p>',
+      '<p><b>Quand/quant/quand</b> : « quand » (temps), « quant à » (= en ce qui concerne), « qu’en » (que + en).</p>'
+    ],
+    pasts3: [
+      '<h2>Past simple ou present perfect ? (3e)</h2>',
+      '<p><b>Past simple</b> : action finie, <b>datée</b> ou située dans le passé. Marqueurs : <i>yesterday, in 2019, last week, ago, then</i>. → « I <b>went</b> to Paris in 2019. »</p>',
+      '<p><b>Present perfect</b> : lien avec le <b>présent</b> : bilan d’expérience, action qui dure, résultat présent. Marqueurs : <i>since, for, ever, never, already, yet, just</i>. → « I <b>have never been</b> to London. »</p>',
+      '<div class="warn"><b>Piège</b> : une date précise (in 2019, yesterday) interdit le present perfect. « I have seen him yesterday » est faux.</div>',
+      '<p><b>Formation</b> : have/has + participe passé (gone, seen, eaten, written — irréguliers à connaître par cœur).</p>'
+    ],
+    modals3: [
+      '<h2>Modaux et quantité (3e)</h2>',
+      '<p><b>Can</b> (capacité/permission), <b>must</b> (obligation), <b>should</b> (conseil), <b>don’t have to</b> (non-obligation) vs <b>mustn’t</b> (interdiction).</p>',
+      '<p><b>Quantité</b> : much/many/a few/a lot of. <b>much</b> + indénombrable, <b>many</b> + dénombrable pluriel.</p>',
+      '<div class="tip"><b>Piège</b> : « mustn’t » n’est pas « ne pas être obligé » mais « interdit de ». Pour « pas obligé », c’est « don’t have to ».</div>',
+      '<p>Ex. : « You <b>mustn’t</b> smoke here » (interdit) / « You <b>don’t have to</b> come » (facultatif).</p>'
+    ],
+    genetique3: [
+      '<h2>Génétique (3e) : l’essentiel du Brevet</h2>',
+      '<p><b>ADN → gènes → chromosomes</b> : l’ADN contient les gènes ; chez l’humain, 46 chromosomes = 23 paires, dont 1 paire sexuelle (XX ou XY).</p>',
+      '<p><b>Hérédité</b> : un chromosome de chaque paire vient du père, l’autre de la mère. Le caryotype se lit par paires.</p>',
+      '<p><b>Immunité</b> : les globules blancs (leucocytes) défendent l’organisme. <b>Vaccination</b> : le corps apprend à reconnaître un microbe atténué pour réagir vite lors d’un vrai contact (mémoire immunitaire).</p>',
+      '<div class="tip"><b>Piège</b> : le groupe sanguin et les gènes ne « se mélangent » pas : chaque version (allèle) s’exprime selon des règles de dominance.</div>'
+    ],
+    evolution3: [
+      '<h2>Évolution et environnement (3e)</h2>',
+      '<p><b>Sélection naturelle</b> : dans un milieu donné, les individus les mieux adaptés survivent mieux et se reproduisent davantage ; leurs caractères avantageux se transmettent.</p>',
+      '<p><b>Énergie renouvelable</b> : soleil, vent, eau, biomasse (se renouvellent à l’échelle humaine). <b>Non renouvelable</b> : charbon, pétrole, gaz (stocks fossiles limités).</p>',
+      '<p><b>Développement durable</b> : concilier économie, social et environnement pour ne pas compromettre les générations futures.</p>'
+    ],
+    guerres3: [
+      '<h2>Guerres mondiales : repères sûrs (3e)</h2>',
+      '<p><b>1914-1918</b> : guerre de position (tranchées), Verdun (1916). Armistice le <b>11 novembre 1918</b>.</p>',
+      '<p><b>1939-1945</b> : début par l’invasion de la Pologne (septembre 1939) ; Shoah (génocide des Juifs et des Tsiganes) ; débarquement de Normandie le <b>6 juin 1944</b> ; capitulation du Japon après Hiroshima et Nagasaki (août 1945).</p>',
+      '<p><b>Bilan</b> : plus de 60 millions de morts, d’où la création de l’<b>ONU en 1945</b> pour garantir la paix.</p>',
+      '<div class="tip"><b>Méthode Brevet</b> : une date ne s’apprend jamais seule : 11/11/1918 → armistice → fin des combats de la Grande Guerre → commémoration.</div>'
+    ],
+    geographie3: [
+      '<h2>Mondialisation (3e) : notions clés</h2>',
+      '<p><b>Mondialisation</b> : mise en relation générale des économies et sociétés par les flux (marchandises, capitaux, informations, personnes).</p>',
+      '<p><b>PIB par habitant</b> : indicateur de richesse produite, mais qui ignore les inégalités internes et le développement humain (IDH : santé + éducation + revenu).</p>',
+      '<p><b>Pôles majeurs</b> : Amérique du Nord, Europe, Asie orientale. Les métropoles concentrent les décisions ; les interfaces et littoraux concentrent les flux.</p>'
+    ],
+    prog3maths: [
+      '<h2>Transformations du plan (3e)</h2>',
+      '<p><b>Symétrie centrale</b> : A → A’ tel que le centre O soit le <b>milieu</b> de [AA’]. Conservation des longueurs, angles, alignement.</p>',
+      '<p><b>Translation</b> : glissement défini par un vecteur. La figure garde forme et taille.</p>',
+      '<p><b>Rotation</b> : la figure tourne autour d’un centre d’un angle donné.</p>',
+      '<p><b>Homothétie</b> : agrandissement/réduction de rapport k. k &gt; 0 même côté, k &lt; 0 opposition ; aires multipliées par k².</p>'
+    ],
+    prog3espagnol: [
+      '<h2>Pretérito indefinido (3e)</h2>',
+      '<p><b>Réguliers</b> : -ar → é, aste, ó, amos, asteis, aron. -er/-ir → í, iste, ió, imos, isteis, ieron.</p>',
+      '<p><b>Irréguliers courants</b> : ser (fui, fuiste, fue...), ir (fui, fue...), tener (tuve, tuvo), hacer (hice, hizo), estar (estuve, estuvo).</p>',
+      '<p><b>Emploi</b> : action passée, datée et achevée (ayer, el año pasado, en 2010).</p>',
+      '<div class="warn"><b>Piège</b> : « fui » signifie « je fus » (ser) <b>et</b> « j’allai » (ir) : le contexte tranche.</div>'
+    ]
+  });
+})();
