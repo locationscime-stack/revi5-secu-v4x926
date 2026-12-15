@@ -522,6 +522,7 @@ window.analyzeCreatif = function(){
   st.className = 'fb info show'; st.innerHTML = '⏳ Analyse de ' + nb + ' photo(s) en cours… (via serveur sécurisé)';
   var profId = getActiveId() || '';
   if(!profId || profId === 'invite'){ st.className = 'fb bad show'; st.innerHTML = '❌ Aucun profil actif sur cet appareil — connecte-toi à ton compte (page Profil), puis réessaie.'; return; }
+  if(window.freeBlock('mr', st)) return;
   Promise.all(window.__creaImgs.map(function(d){ return fetch(d).then(function(r){ return r.blob(); }); })).then(function(blobs){
     var fd = new FormData();
     blobs.forEach(function(b, i){ fd.append('photos', b, 'cours-' + i + '.jpg'); });
@@ -537,6 +538,7 @@ window.analyzeCreatif = function(){
     if(!data.lists.length) throw new Error('pas d’exercices générés');
     var list = creativData();
     list.push({ id: 'crea' + Date.now(), title: creaText(data.titre || 'Mon cours'), desc: creaText(data.desc || 'Fiche et exercices créés depuis une photo'), ic: '📸', fiche: (data.fiche || []).map(creaSan), lists: data.lists });
+    window.freeBump('mr');
     creativSave(list);
     st.className = 'fb ok show'; st.innerHTML = '✅ Fiche et exercices créés.';
     location.hash = '#/mesrevis';
@@ -742,6 +744,17 @@ function renderProfiles(){
   '<div id="share-qr" style="display:none;text-align:center;margin-top:.6rem">' +
   '<img src="assets/qr-revi.svg?v=2" alt="Créer un compte Révi" style="width:220px;height:220px;background:#fff;border-radius:var(--radius)">' +
   '<p class="s">Scanne le code pour créer un compte Révi</p></div></section>';
+  var _cp = getActiveProfile();
+  if(_cp){
+    var _LV = [['3','3e'],['4','4e'],['5','5e'],['6','6e'],['cm2','CM2']];
+    h += '<section class="exo" id="lvl-box"><h2>🎓 Ta classe</h2>' +
+    '<p class="s">Toutes les classes sont accessibles gratuitement : 3 quizz, 1 Mes Révi et 1 éval par jour. Premium : sans limite.</p>' +
+    '<div class="row" style="flex-wrap:wrap;gap:.4rem">';
+    for(var _l=0; _l<_LV.length; _l++){
+      h += '<button class="btn' + (_cp.lvl === _LV[_l][0] ? '' : ' sec') + '" style="flex:1 1 80px" onclick="changeLvl(\'' + _LV[_l][0] + '\')">' + _LV[_l][1] + '</button>';
+    }
+    h += '</div></section>';
+  }
   app().innerHTML = h;
   window.newCaptcha();
   window.loadStats();
@@ -760,6 +773,40 @@ function renderProfiles(){
   if(window.__acctOK){ window.loadPremium(); }
   var ra = $('rw-amount'), re = $('rw-enseigne');
 }
+/* ---- Limites compte gratuit : 3 quizz/jour, 1 Mes Révi/jour, 1 éval/jour — Premium sans limite ---- */
+window.freeMax = { quizz: 3, mr: 1, eval: 1 };
+window.isPremiumUser = function(){ return window.__premium === true; };
+window.freeCount = function(kind){
+  try {
+    var k = 'revi5-free-' + kind + '-' + (getActiveId() || 'x') + '-' + todayStr();
+    return parseInt(localStorage.getItem(k) || '0', 10) || 0;
+  } catch(e){ return 0; }
+};
+window.freeBump = function(kind){
+  try {
+    var k = 'revi5-free-' + kind + '-' + (getActiveId() || 'x') + '-' + todayStr();
+    localStorage.setItem(k, String((parseInt(localStorage.getItem(k) || '0', 10) || 0) + 1));
+  } catch(e){}
+};
+window.freeBlock = function(kind, msgEl){
+  if(window.isPremiumUser()) return false;
+  if(window.freeCount(kind) < window.freeMax[kind]) return false;
+  if(msgEl){
+    var lbl = kind === 'quizz' ? ' quizz' : kind === 'mr' ? ' Mes Révi' : ' éval';
+    msgEl.className = 'fb bad show';
+    msgEl.innerHTML = '🚫 Limite gratuite atteinte : ' + window.freeMax[kind] + lbl + ' par jour. Reviens demain ou passe à <a href="#/profil" style="text-decoration:underline">Révi Premium</a> pour réviser sans limite.';
+  }
+  return true;
+};
+window.changeLvl = function(l){
+  var ok = { '3':1, '4':1, '5':1, '6':1, 'cm2':1 };
+  if(!ok[l]) return;
+  var pid = getActiveId(), list = loadProfiles();
+  for(var i=0;i<list.length;i++){ if(list[i].id === pid) list[i].lvl = l; }
+  saveProfiles(list);
+  try { localStorage.setItem(LEVEL_KEY, l); } catch(e){}
+  location.reload();
+};
 window.toggleShare = function(){
   var d = document.getElementById('share-qr');
   if(!d) return;
@@ -1293,6 +1340,7 @@ function qzPool(subj){
 }
 window.qzStart = function(){
   var msg = $('qz-msg');
+  if(window.freeBlock('quizz', msg)) return;
   if(!window.QZ.subj){ msg.className = 'fb bad show'; msg.innerHTML = 'Choisis une matière.'; return; }
   if(!window.QZ.topic) window.QZ.topic = '';
   var n = 5 + Math.round(window.QZ.diff / 2);
@@ -1305,7 +1353,7 @@ window.qzStart = function(){
     .then(function(r){ return r.json().then(function(j){ return { ok: r.ok, j: j }; }); })
     .then(function(o){
       if(!o.ok || !o.j.items || o.j.items.length < 3) throw new Error(o.j.error || 'Génération impossible');
-      window.QZ.items = o.j.items; window.QZ.answers = {}; renderQuizzRun();
+      window.freeBump('quizz'); window.QZ.items = o.j.items; window.QZ.answers = {}; renderQuizzRun();
     })
     .catch(function(){
       if(go){ go.disabled = false; go.style.opacity = ''; go.textContent = 'Lancer le quizz'; }
@@ -1319,7 +1367,7 @@ window.qzStart = function(){
         for(var d=0;d<picked.length;d++){ if(picked[d].q === c.q) dup = true; }
         if(!dup) picked.push(c);
       }
-      window.QZ.items = picked; window.QZ.answers = {}; renderQuizzRun();
+      window.freeBump('quizz'); window.QZ.items = picked; window.QZ.answers = {}; renderQuizzRun();
     });
 };
 function renderQuizzRun(){
@@ -1422,10 +1470,12 @@ window.evalSave = function(sid, modId){
   var dv = (($('ev-date') || {}).value || '');
   var sess = evalSessions(dv);
   if(!sess.length){ msg.className = 'fb bad show'; msg.innerHTML = 'Choisis une date après aujourd\'hui.'; return; }
+  if(window.freeBlock('eval', msg)) return;
   var M = window.DATA.modules[sid] || [], m = null;
   for(var i=0;i<M.length;i++){ if(M[i].id === modId) m = M[i]; }
   var l = loadEvals();
   l.push({ id: Date.now(), subj: sid, mod: modId, title: m ? m.title : modId, date: dv, sessions: sess, created: Date.now() });
+  window.freeBump('eval');
   saveEvals(l);
   window.EV = {};
   if(location.hash !== '#/eval'){ location.hash = '#/eval'; } else { renderEval(); }
