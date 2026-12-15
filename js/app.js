@@ -744,17 +744,6 @@ function renderProfiles(){
   '<div id="share-qr" style="display:none;text-align:center;margin-top:.6rem">' +
   '<img src="assets/qr-revi.svg?v=2" alt="Créer un compte Révi" style="width:220px;height:220px;background:#fff;border-radius:var(--radius)">' +
   '<p class="s">Scanne le code pour créer un compte Révi</p></div></section>';
-  var _cp = getActiveProfile();
-  if(_cp && window.__acctOK){
-    var _LV = [['3','3e'],['4','4e'],['5','5e'],['6','6e'],['cm2','CM2']];
-    h += '<section class="exo" id="lvl-box"><h2>🎓 Ta classe</h2>' +
-    '<p class="s">Toutes les classes sont accessibles gratuitement : 3 quizz, 1 Mes Révi et 1 éval par jour. Premium : sans limite.</p>' +
-    '<div class="row" style="flex-wrap:wrap;gap:.4rem">';
-    for(var _l=0; _l<_LV.length; _l++){
-      h += '<button class="btn' + (_cp.lvl === _LV[_l][0] ? '' : ' sec') + '" style="flex:1 1 80px" onclick="changeLvl(\'' + _LV[_l][0] + '\')">' + _LV[_l][1] + '</button>';
-    }
-    h += '</div></section>';
-  }
   app().innerHTML = h;
   window.newCaptcha();
   window.loadStats();
@@ -797,16 +786,6 @@ window.freeBlock = function(kind, msgEl){
     msgEl.innerHTML = '🚫 Limite gratuite atteinte : ' + window.freeMax[kind] + lbl + ' par jour. Reviens demain ou passe à <a href="#/profil" style="text-decoration:underline">Révi Premium</a> pour réviser sans limite.';
   }
   return true;
-};
-window.changeLvl = function(l){
-  var ok = { '3':1, '4':1, '5':1, '6':1, 'cm2':1 };
-  if(!ok[l]) return;
-  if(!window.__acctOK){ alert('Connecte-toi à ton compte pour changer de classe.'); return; }
-  var pid = getActiveId(), list = loadProfiles();
-  for(var i=0;i<list.length;i++){ if(list[i].id === pid) list[i].lvl = l; }
-  saveProfiles(list);
-  try { localStorage.setItem(LEVEL_KEY, l); } catch(e){}
-  location.reload();
 };
 window.toggleShare = function(){
   var d = document.getElementById('share-qr');
