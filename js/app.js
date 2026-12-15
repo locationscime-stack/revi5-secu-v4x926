@@ -1073,8 +1073,39 @@ window.obSubjToggle = function(kind, id){
 window.obAuthMsg = function(){
   alert('La connexion Apple / Google arrive bientôt. En attendant, utilise « Autres méthodes » : crée ton compte avec l\'email d\'un parent.');
 };
+function evalsKey(){ return 'revi5-evals-' + (getActiveId() || 'x'); }
+function loadEvals(){ try { return JSON.parse(localStorage.getItem(evalsKey()) || '[]'); } catch(e){ return []; } }
+function saveEvals(l){ try { localStorage.setItem(evalsKey(), JSON.stringify(l)); } catch(e){} }
+function isoLocal(ts){ var d = new Date(ts); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
+function evalSessions(dv){
+  var days = Math.ceil((new Date(dv + 'T23:59:59') - new Date()) / 86400000);
+  if(days < 1) return [];
+  var n = Math.min(7, days), out = [];
+  for(var i=0;i<n;i++){
+    var dd = isoLocal(Date.now() + Math.round((i + 1) * days / n) * 86400000);
+    var diff = n === 1 ? 10 : Math.round(2 + 8 * i / (n - 1));
+    out.push({ d: dd, diff: Math.max(2, Math.min(10, diff)), done: false });
+  }
+  return out;
+}
+function evalUpcoming(){ var l = loadEvals(), up = []; for(var i=0;i<l.length;i++){ if(new Date(l[i].date + 'T23:59:59') >= new Date()) up.push(l[i]); } return up; }
 function renderEval(){
-  var h = '<h1>Préparer une éval</h1><p class="s" style="text-align:center">Ton prochain contrôle, c\'est dans quelle matière ?</p><div class="ob-grid">';
+  var h = '<h1>Préparer une éval</h1>';
+  var plans = evalUpcoming();
+  for(var p=0;p<plans.length;p++){
+    var done = 0; for(var s=0;s<plans[p].sessions.length;s++){ if(plans[p].sessions[s].done) done++; }
+    var days = Math.ceil((new Date(plans[p].date + 'T23:59:59') - new Date()) / 86400000);
+    h += '<section class="exo"><h2>' + esc(plans[p].title) + ' — ' + esc(subjName(plans[p].subj)) + '</h2>' +
+      '<p class="s">Évaluation le ' + plans[p].date + ' — <b>J-' + days + '</b></p>' +
+      '<div class="pbar"><span style="width:' + (plans[p].sessions.length ? Math.round(done / plans[p].sessions.length * 100) : 0) + '%"></span></div>' +
+      '<p class="s">' + done + ' / ' + plans[p].sessions.length + ' sessions faites</p>';
+    for(var s2=0;s2<plans[p].sessions.length;s2++){
+      var ss = plans[p].sessions[s2];
+      h += '<button class="btn' + (ss.done ? '' : ' sec') + '" style="width:100%;margin:.25rem 0" onclick="evalSession(' + plans[p].id + ',' + s2 + ')">' + (ss.done ? '✅ ' : '▫️ ') + ss.d + ' — difficulté ' + ss.diff + '/10</button>';
+    }
+    h += '<p style="text-align:center"><button class="linklike" onclick="evalDel(' + plans[p].id + ')">Supprimer cette éval</button></p></section>';
+  }
+  h += '<p class="s" style="text-align:center">' + (plans.length ? 'Nouvelle éval : ' : 'Ton prochain contrôle, c\'est dans quelle matière ?') + '</p><div class="ob-grid">';
   var S = window.DATA.subjects;
   for(var i=0;i<S.length;i++){
     if(!S[i].ready) continue;
@@ -1088,7 +1119,7 @@ function renderEvalSubj(sid){
   var h = '<a class="back" href="#/eval">← Changer de matière</a><h1>Préparer une éval</h1><p class="s" style="text-align:center">Choisis le sujet :</p>';
   if(M && M.length){
     for(var i=0;i<M.length;i++){
-      h += '<a class="mod" href="#/' + sid + '/' + M[i].id + '" onclick="window.__eval=1"><span class="ic" style="background:' + M[i].color + '">' + M[i].ic + '</span><span><span class="mt">' + M[i].title + '</span><br><span class="md">' + M[i].desc + '</span></span></a>';
+      h += '<a class="mod" href="#/eval/' + sid + '/' + M[i].id + '"><span class="ic" style="background:' + M[i].color + '">' + M[i].ic + '</span><span><span class="mt">' + M[i].title + '</span><br><span class="md">' + M[i].desc + '</span></span></a>';
     }
   } else { h += '<p class="s" style="text-align:center">Aucun sujet disponible dans cette matière pour l\'instant.</p>'; }
   app().innerHTML = h;
@@ -1197,6 +1228,60 @@ window.qzPick = function(i, o){
   var sc = $('qz-score');
   sc.innerHTML = '<h2>' + ok + ' / ' + done + ' bonnes réponses</h2>' +
     (done === items.length ? '<p>Quizz terminé ! Change de matière ou relance-en un.</p><a class="btn" href="#/quizz" style="display:inline-block;text-decoration:none">Nouveau quizz</a>' : '<p class="s">Continue, il reste ' + (items.length - done) + ' question(s).</p>');
+};
+function renderEvalPlan(sid, modId){
+  var M = window.DATA.modules[sid] || [], m = null;
+  for(var i=0;i<M.length;i++){ if(M[i].id === modId) m = M[i]; }
+  if(!m){ renderEvalSubj(sid); return; }
+  var h = '<a class="back" href="#/eval/' + sid + '">← Changer de sujet</a><h1>Éval : ' + esc(m.title) + '</h1>' +
+    '<section class="exo">' +
+    '<p class="s">C\'est pour quand ?</p>' +
+    '<p><input type="date" id="ev-date" class="ob-field" style="width:100%" onchange="evalPreview()"></p>' +
+    '<p class="s">Rétro-planning enregistré : la difficulté monte à chaque session jusqu\'au jour J.</p>' +
+    '<div id="ev-preview"></div>' +
+    '<p class="s">Photo du cours : <a class="footer-link" href="#/creatif">📷 Révi Créatif</a> génère une fiche et des exercices depuis ta photo.</p>' +
+    '<p id="ev-msg" class="fb"></p>' +
+    '<button class="btn ob-go" onclick="evalSave(\'' + sid + '\',\'' + modId + '\')">Enregistrer l\'éval</button></section>';
+  app().innerHTML = h;
+  var d = $('ev-date');
+  d.value = isoLocal(Date.now() + 7 * 86400000);
+  d.min = isoLocal(Date.now());
+  evalPreview();
+}
+window.evalPreview = function(){
+  var el = $('ev-preview'); if(!el) return;
+  var dv = (($('ev-date') || {}).value || '');
+  var sess = evalSessions(dv);
+  var h = '';
+  for(var i=0;i<sess.length;i++){ h += '<p class="s">▫️ ' + sess[i].d + ' — quizz difficulté ' + sess[i].diff + '/10</p>'; }
+  el.innerHTML = h || '<p class="s">Choisis une date après aujourd\'hui.</p>';
+};
+window.evalSave = function(sid, modId){
+  var msg = $('ev-msg');
+  var dv = (($('ev-date') || {}).value || '');
+  var sess = evalSessions(dv);
+  if(!sess.length){ msg.className = 'fb bad show'; msg.innerHTML = 'Choisis une date après aujourd\'hui.'; return; }
+  var M = window.DATA.modules[sid] || [], m = null;
+  for(var i=0;i<M.length;i++){ if(M[i].id === modId) m = M[i]; }
+  var l = loadEvals();
+  l.push({ id: Date.now(), subj: sid, mod: modId, title: m ? m.title : modId, date: dv, sessions: sess, created: Date.now() });
+  saveEvals(l);
+  renderEval();
+};
+window.evalSession = function(pid, idx){
+  var l = loadEvals(), pl = null;
+  for(var i=0;i<l.length;i++){ if(l[i].id === pid) pl = l[i]; }
+  if(!pl) return;
+  var ss = pl.sessions[idx]; if(!ss) return;
+  ss.done = true; saveEvals(l);
+  window.QZ.subj = pl.subj; window.QZ.diff = ss.diff;
+  if(location.hash === '#/quizz'){ renderQuizzMaker(); } else { location.hash = '#/quizz'; }
+};
+window.evalDel = function(pid){
+  var l = loadEvals(), out = [];
+  for(var i=0;i<l.length;i++){ if(l[i].id !== pid) out.push(l[i]); }
+  saveEvals(out);
+  renderEval();
 };
 window.obGoalUpd = function(){
   var moy = OB.moy || 12, goal = parseInt(($('ob-goal')||{}).value || moy, 10);
@@ -1458,6 +1543,12 @@ function home(){
       '<a class="ob-cell" href="#/mesrevis"><span class="ob-ic">📸</span><span>Mes Révis</span></a>' +
       '<a class="ob-cell" href="#/eval"><span class="ob-ic">📅</span><span>Préparer une éval</span></a>' +
       '</div></section>';
+  var _evs = evalUpcoming();
+  if(_evs.length){
+    var _dmin = null;
+    for(var _e=0;_e<_evs.length;_e++){ var _dd = Math.ceil((new Date(_evs[_e].date + 'T23:59:59') - new Date()) / 86400000); if(_dmin === null || _dd < _dmin) _dmin = _dd; }
+    h += '<p style="text-align:center;margin:.4rem 0"><a class="btn sec" href="#/eval" style="display:inline-block;text-decoration:none;width:100%">📅 ' + _evs.length + ' éval' + (_evs.length > 1 ? 's' : '') + ' à venir — prochaine dans ' + _dmin + ' jour' + (_dmin > 1 ? 's' : '') + '</a></p>';
+  }
   }
   var _pq = getActiveProfile();
   if(_pq && (((_pq.fav || []).filter(Boolean).length) || ((_pq.weak || []).filter(Boolean).length))){
@@ -2055,6 +2146,7 @@ function route(){
   }
   if(parts[0] === 'eval'){
     if(!getActiveId()){ renderProfiles(); return; }
+    if(parts.length > 2){ renderEvalPlan(parts[1], parts[2]); return; }
     if(parts.length > 1){ renderEvalSubj(parts[1]); return; }
     renderEval(); return;
   }
