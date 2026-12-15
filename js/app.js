@@ -57,21 +57,39 @@ else if(_lvl0 === 'cm2' && window.DATACM2){ window.DATA5 = window.DATA; window.D
   } catch(e){}
 })();
 /* ---- Fond d'ecran aleatoire : change a chaque chargement de page / changement de niveau ---- */
+/* ---- Fond par page : couleurs (plus d'images) — 15/12/2026 ---- */
+var REV_THEMES = {
+  login:    { bg: '#101116', bar: '#1c1d26' },
+  home:     { bg: '#e9e7fb', bar: '#4f46e5' },
+  quizz:    { bg: '#fdeada', bar: '#d97706' },
+  mesrevis: { bg: '#e9eddc', bar: '#5f7a1f' },
+  eval:     { bg: '#ddf0ee', bar: '#0d9488' },
+  creatif:  { bg: '#fbe5ef', bar: '#db2777' },
+  defaut:   { bg: '#f4f5fb', bar: '#4f46e5' }
+};
 window.setBg = function(){
-  if(!getActiveProfile()){ try { document.body.classList.add('login-screen'); document.body.style.backgroundImage = 'none'; } catch(e){} return; }
-  try { document.body.classList.remove('login-screen'); } catch(e){}
-  var pool = window.BG_ALL ? window.BG_ALL() : [];
-  if(!pool.length) return;
-  var bg = pool[Math.floor(Math.random() * pool.length)];
+  var h = location.hash.replace(/^#\/?/, '');
+  var p0 = h.split('/')[0];
+  var th;
+  if(!getActiveProfile()) th = REV_THEMES.login;
+  else if(p0 === '') th = REV_THEMES.home;
+  else if(p0 === 'quizz' || p0 === 'monquizz') th = REV_THEMES.quizz;
+  else if(p0 === 'mesrevis') th = REV_THEMES.mesrevis;
+  else if(p0 === 'eval') th = REV_THEMES.eval;
+  else if(p0 === 'creatif') th = REV_THEMES.creatif;
+  else if(p0 === 'profil') th = REV_THEMES.login;
+  else th = REV_THEMES.defaut;
   try {
-    document.body.style.backgroundImage = 'linear-gradient(rgba(244,245,251,.20),rgba(244,245,251,.30)),url("' + bg + '")';
-    document.body.style.backgroundSize = 'cover';
-    document.body.style.backgroundPosition = 'center center';
-    document.body.style.backgroundAttachment = 'fixed';
-    document.body.style.backgroundRepeat = 'no-repeat';
+    if(!getActiveProfile()) document.body.classList.add('login-screen');
+    else document.body.classList.remove('login-screen');
+    document.body.style.backgroundImage = 'none';
+    document.body.style.background = th.bg;
+    var tb = document.querySelector('header.topbar');
+    if(tb) tb.style.background = th.bar;
   } catch(e){}
 };
 window.setBg();
+window.addEventListener('hashchange', function(){ try { window.setBg(); } catch(e){} });
 
 /* ---- Révi Créatif : modules personnels (photo du cours -> fiche + exercices) ---- */
 function creaModsKey(){ return 'revi5-custom-mods-v1-' + (getActiveId() || 'invite'); }
