@@ -1260,7 +1260,7 @@ function renderEvalView(id){
     h += '<div style="display:flex;align-items:center;gap:.8rem;margin:.7rem 0;' + op + '">' +
       '<span style="width:44px;height:44px;border-radius:50%;background:' + (ss.done ? '#dcfce7' : (cur ? '#dbeafe' : '#f3f4f6')) + ';display:inline-flex;align-items:center;justify-content:center;font-size:1.25rem;flex:0 0 44px">' + circle + '</span>' +
       '<div style="flex:1"><b>Étape ' + (s2 + 1) + ' — ' + STPT[Math.min(s2, STPT.length - 1)] + '</b><br><span class="s" style="font-size:.85rem">' + (ss.done ? 'Réussie ✨' : (cur ? 'À faire maintenant' : '🔒 Termine l\'étape ' + s2 + ' d\'abord')) + '</span></div>' +
-      (cur ? '<button class="btn" onclick="evalSession(' + pl.id + ',' + s2 + ')">' + (s2 === 0 ? 'Commence ici' : 'Passer à cette étape') + '</button>' : '') +
+      (cur ? '<button class="btn" style="flex:0 0 auto;white-space:nowrap;font-size:.9rem;padding:.5rem .9rem" onclick="evalSession(' + pl.id + ',' + s2 + ')">' + (s2 === 0 ? 'Commence ici' : 'Passer à cette étape') + '</button>' : '') +
       '</div>';
   }
   h += '</div>';
