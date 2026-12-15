@@ -1183,7 +1183,7 @@ function renderQuizzMaker(){
     '<input type="range" id="qz-diff" min="0" max="10" value="' + window.QZ.diff + '" style="width:100%" oninput="qzDiff(this.value)">' +
     '<p class="s" id="qz-diff-desc"></p>' +
     '<p id="qz-msg" class="fb"></p>' +
-    '<button class="btn ob-go" onclick="qzStart()">Lancer le quizz</button></section>';
+    '<button class="btn ob-go" id="qz-go" onclick="qzStart()">Lancer le quizz</button></section>';
   app().innerHTML = h;
   qzDiff(window.QZ.diff);
 }
@@ -1225,6 +1225,8 @@ window.qzStart = function(){
   var n = 5 + Math.round(window.QZ.diff / 2);
   var lv = (getActiveProfile() || {}).lvl || getLevel();
   msg.className = 'fb info show'; msg.innerHTML = '⏳ Révi compose un nouveau quizz…';
+  var go = $('qz-go');
+  if(go){ go.disabled = true; go.style.opacity = '0.5'; go.textContent = '⏳ Révi compose…'; }
   fetch(API_BASE + '/api/quizz/generate', { method: 'POST', credentials: 'include', headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ level: lv, subject: window.QZ.subj, topic: window.QZ.topic, difficulty: window.QZ.diff, count: n }) })
     .then(function(r){ return r.json().then(function(j){ return { ok: r.ok, j: j }; }); })
@@ -1233,6 +1235,7 @@ window.qzStart = function(){
       window.QZ.items = o.j.items; window.QZ.answers = {}; renderQuizzRun();
     })
     .catch(function(){
+      if(go){ go.disabled = false; go.style.opacity = ''; go.textContent = 'Lancer le quizz'; }
       var pool = qzPool(window.QZ.subj);
       if(pool.length < 3){ msg.className = 'fb bad show'; msg.innerHTML = 'Pas assez de questions dans cette matière pour l\'instant.'; return; }
       var rnd = Date.now() >>> 0, picked = [], guard = 0;
