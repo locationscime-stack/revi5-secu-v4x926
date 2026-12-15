@@ -52,15 +52,19 @@ router.post('/checkout', requireAuth, async (req, res) => {
       });
       return res.json({ url: session.url, total, points });
     }
-    // priceId envoyé par le client : seuls les prix définis côté serveur sont acceptés
-    const allowedPrices = [process.env.STRIPE_PRICE_MONTHLY, process.env.STRIPE_PRICE_YEARLY].filter(Boolean);
-    const priceId = allowedPrices.indexOf(body.priceId) !== -1 ? body.priceId : process.env.STRIPE_PRICE_MONTHLY;
+    // Offre demandée : monthly (défaut) | yearly | family — seuls les prix définis côté serveur sont acceptés
+    var plan = ['monthly', 'yearly', 'family'].indexOf(String(body.plan || 'monthly')) !== -1 ? String(body.plan || 'monthly') : 'monthly';
+    var priceId = plan === 'family' ? process.env.STRIPE_PRICE_FAMILY : (plan === 'yearly' ? process.env.STRIPE_PRICE_YEARLY : process.env.STRIPE_PRICE_MONTHLY);
+    if (!priceId) {
+      return res.status(400).json({ error: 'Offre « ' + plan + ' » pas encore activée (prix Stripe manquant). Réessaie plus tard ou choisis une autre offre.' });
+    }
     const session = await stripe.checkout.sessions.create({
       mode: 'subscription',
-      line_items: [{ price: priceId, quantity: 1 }],
+      line_items: [{ price: priceId, quantity: plan === 'family' ? 3 : 1 }],
       success_url: redirectBase(req) + '/?payment=success',
       cancel_url: redirectBase(req) + '/?payment=cancel',
-      client_reference_id: req.userId
+      client_reference_id: req.userId,
+      metadata: { plan: plan }
     });
     res.json({ url: session.url });
   } catch (e) {
@@ -74,11 +78,14 @@ router.get('/wallet', requireAuth, (req, res) => {
   res.json({ points: w ? w.points : 0, eur: w ? w.points / 100 : 0 }); // 1 € = 100 Révi points
 });
 
-// GET /api/payment/status → { premium, expires_at }
+// GET /api/payment/status → { premium, trial, trial_days, plan, expires_at }
 router.get('/status', requireAuth, (req, res) => {
-  const p = db.get('SELECT status, expires_at FROM payments WHERE user_id = ?', [req.userId]);
-  const active = p && p.status === 'active' && (!p.expires_at || new Date(p.expires_at) > new Date());
-  res.json({ premium: !!active, expires_at: p && p.expires_at });
+  const p = db.get('SELECT status, plan, expires_at FROM payments WHERE user_id = ?', [req.userId]);
+  const now = new Date();
+  const trial = !!(p && p.status === 'trial' && p.expires_at && new Date(p.expires_at) > now);
+  const active = !!(p && p.status === 'active' && (!p.expires_at || new Date(p.expires_at) > now));
+  const trialDays = trial ? Math.max(1, Math.ceil((new Date(p.expires_at) - now) / 86400000)) : 0;
+  res.json({ premium: trial || active, trial: trial, trial_days: trialDays, plan: (p && p.plan) || null, expires_at: p && p.expires_at });
 });
 
 // POST /api/payment/webhook — raw body requis (voir server.js)
@@ -102,8 +109,10 @@ router.post('/webhook', async (req, res) => {
   }
   if (event.type === 'checkout.session.completed' || event.type === 'customer.subscription.updated') {
     const sub = event.data.object.subscription ? await stripe.subscriptions.retrieve(event.data.object.subscription) : null;
-    db.run('INSERT INTO payments(user_id, stripe_customer_id, status, expires_at) VALUES (?,?,?,?) ON CONFLICT(user_id) DO UPDATE SET status=excluded.status, expires_at=excluded.expires_at',
+    var evPlan = (event.data.object.metadata && event.data.object.metadata.plan) || '';
+    db.run('INSERT INTO payments(user_id, stripe_customer_id, status, plan, expires_at) VALUES (?,?,?,?,?) ON CONFLICT(user_id) DO UPDATE SET status=excluded.status, plan=CASE WHEN excluded.plan != \'\' THEN excluded.plan ELSE payments.plan END, expires_at=excluded.expires_at',
       [userId, event.data.object.customer, sub && sub.status === 'active' || sub && sub.status === 'trialing' ? 'active' : 'inactive',
+       evPlan,
        sub ? new Date(sub.current_period_end * 1000).toISOString() : null]);
     if (event.type === 'checkout.session.completed') {
       db.run('INSERT INTO purchases(user_id, kind, amount_cents, created_at) VALUES (?,?,?,?)',
