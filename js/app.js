@@ -559,8 +559,7 @@ function renderCreatif(){
   var h = '<h1>📸 Révi Créatif</h1>' +
     '<section class="exo"><h2>Photographie ton cours</h2>' +
     '<p class="s">Prends en photo une page de cours ou d’exercice : une fiche de révision et des exercices sur mesure sont créés automatiquement, dans la matière « Mes Révis ».</p>' +
-    '<p class="fb info show">🔒 L’analyse passe par le serveur sécurisé (aucune clé API dans le navigateur). ' + (window.__premium ? 'Premium : analyses illimitées.' : 'Gratuit : 3 analyses par semaine.') + '</p>' +
-    '<label class="btn">📷 Prendre des photos (1 à 5)<input type="file" accept="image/*" capture="environment" multiple style="display:none" onchange="creaPhotoChange(this)"></label>' +
+        '<label class="btn">📷 Prendre des photos (1 à 5)<input type="file" accept="image/*" capture="environment" multiple style="display:none" onchange="creaPhotoChange(this)"></label>' +
     '<div id="crea-previews" style="display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.6rem"></div>' +
     '<div class="row" style="margin-top:.6rem"><button class="btn" onclick="analyzeCreatif()">✨ Créer mes révisions</button></div>' +
     '<div class="fb" id="crea-status"></div></section>';
@@ -1277,9 +1276,9 @@ window.qzStart = function(){
   if(!window.QZ.topic) window.QZ.topic = '';
   var n = 5 + Math.round(window.QZ.diff / 2);
   var lv = (getActiveProfile() || {}).lvl || getLevel();
-  msg.className = 'fb info show'; msg.innerHTML = '⏳ Révi compose un nouveau quizz…';
+  msg.className = 'fb info show'; msg.innerHTML = '<img src="logo-robot.svg?v=2" alt="Révi" style="width:18px;height:18px;border-radius:50%;vertical-align:-3px"> Révi compose…';
   var go = $('qz-go');
-  if(go){ go.disabled = true; go.style.opacity = '0.5'; go.textContent = '⏳ Révi compose…'; }
+  if(go){ go.disabled = true; go.style.opacity = '0.5'; go.textContent = 'Révi compose…'; }
   fetch(API_BASE + '/api/quizz/generate', { method: 'POST', credentials: 'include', headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ level: lv, subject: window.QZ.subj, topic: window.QZ.topic, difficulty: window.QZ.diff, count: n }) })
     .then(function(r){ return r.json().then(function(j){ return { ok: r.ok, j: j }; }); })
@@ -1420,7 +1419,7 @@ window.evalSession = function(pid, idx){
   window.QZ.pendingEval = { id: pl.id, idx: idx };
   window.QZ.answers = {};
   window.scrollTo(0,0);
-  app().innerHTML = '<h1>Faire un quizz</h1><section class="exo"><p class="fb info show">⏳ Révi compose ton quizz…</p></section>';
+  app().innerHTML = '<h1>Faire un quizz</h1><section class="exo"><p class="fb info show"><img src="logo-robot.svg?v=2" alt="Révi" style="width:18px;height:18px;border-radius:50%;vertical-align:-3px"> Révi compose…</p></section>';
   var n = 5 + Math.round(window.QZ.diff / 2);
   var lv = (getActiveProfile() || {}).lvl || getLevel();
   fetch(API_BASE + '/api/quizz/generate', { method: 'POST', credentials: 'include', headers: { 'Content-Type': 'application/json' },
