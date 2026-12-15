@@ -686,7 +686,11 @@ function renderProfiles(){
   h += '<section class="exo" id="premium-box"><h2>⭐ Révi Premium</h2>' +
     '<p class="s">290 fiches de cours et d\'exercices, du CM2 à la 3e, Révi Créatif illimité et Lecture adaptée sans limites.</p>' +
     '<p class="fb info show" id="premium-status">Vérification du statut…</p>' +
-    '<div class="row"><button class="btn" id="premium-buy" onclick="buyPremium()">Passer Premium — 4,99 €/mois</button></div></section>';
+    '<div class="row" style="flex-wrap:wrap;gap:.4rem">' +
+    '<button class="btn" id="premium-buy-monthly" onclick="buyPremium(\'monthly\')">Mensuel — 4,99 €/mois</button>' +
+    '<button class="btn" id="premium-buy-yearly" onclick="buyPremium(\'yearly\')">Annuel — 39,99 €/an (soit 3,33 €/mois)</button>' +
+    '<button class="btn" id="premium-buy-family" onclick="buyPremium(\'family\')">Famille — 59,99 €/an · 3 profils</button>' +
+    '</div><p class="s">7 jours d\'essai offerts à l\'inscription, sans carte bancaire. Résiliable à tout moment.</p></section>';
   h += '<section class="exo" id="rewards-box"><h2>🎁 Révi points → crédit gaming</h2>' +
     '<div class="row" style="flex-wrap:wrap;gap:.4rem">' +
     '<select id="rw-enseigne"><option value="PlayStation">PlayStation</option><option value="Nintendo eShop">Nintendo eShop</option><option value="Xbox">Xbox</option><option value="V-Bucks">V-Bucks</option><option value="Steam">Steam</option></select>' +
@@ -849,16 +853,21 @@ window.loadPremium = function(){
     .then(function(j){
       el.className = 'fb ' + (j.premium ? 'ok' : 'info') + ' show';
       el.innerHTML = j.premium
-        ? '✅ Abonnement actif' + (j.expires_at ? ' (jusqu’au ' + new Date(j.expires_at).toLocaleDateString('fr-FR') + ')' : '') + ' — Révi Créatif et Lecture adaptée sans limites.'
+        ? (j.trial
+            ? '🎁 Essai Premium gratuit : ' + j.trial_days + ' jour' + (j.trial_days > 1 ? 's' : '') + ' restant' + (j.trial_days > 1 ? 's' : '') + ' — sans carte bancaire, rien à annuler. Pour continuer après : 4,99 €/mois ou 39,99 €/an.'
+            : '✅ Abonnement actif' + (j.expires_at ? ' (jusqu’au ' + new Date(j.expires_at).toLocaleDateString('fr-FR') + ')' : '') + ' — Révi Créatif et Lecture adaptée sans limites.')
         : 'Compte gratuit — 3 analyses IA par semaine.';
       window.__premium = !!j.premium;
-      var bb = document.getElementById('premium-buy');
-      if (bb) bb.style.display = j.premium ? 'none' : '';
+      ['monthly','yearly','family'].forEach(function(k){
+        var bb = document.getElementById('premium-buy-' + k);
+        if (bb) bb.style.display = (j.premium && !j.trial) ? 'none' : '';
+      });
     })
     .catch(function(){ el.className = 'fb bad show'; el.innerHTML = 'Connecte-toi à ton compte pour voir ton statut Premium.'; });
 };
-window.buyPremium = function(){
-  fetch(API_BASE + '/api/payment/checkout', { method: 'POST', credentials: 'include', headers: { 'Content-Type': 'application/json' }, body: '{}' })
+window.buyPremium = function(plan){
+  plan = plan || 'monthly';
+  fetch(API_BASE + '/api/payment/checkout', { method: 'POST', credentials: 'include', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ plan: plan }) })
     .then(function(r){ return r.json(); })
     .then(function(j){ if(j.url) location.href = j.url; else alert(j.error || 'Erreur Stripe'); })
     .catch(function(){ alert('Erreur réseau — réessaie.'); });
@@ -979,9 +988,11 @@ function renderOnboarding(){
     h += '<p id="pf-msg" class="fb"></p>' +
       '<button class="btn ob-go" onclick="obNext()">Continuer</button>';
   } else if(OB.step === 3){
-    var LV = [['cm2','CM2'],['6','6e'],['5','5e'],['4','4e'],['3','3e']];
+    var LV = [['3','3e'],['4','4e'],['5','5e'],['6','6e'],['cm2','CM2']];
+    var bLeft = Math.max(0, Math.ceil((new Date('2027-06-25') - new Date()) / 86400000));
     for(var li=0; li<LV.length; li++){
-      h += '<button class="btn' + (OB.lvl === LV[li][0] ? '' : ' sec') + ' ob-opt"' + (OB.lvl === LV[li][0] ? ' style="outline:3px solid var(--primary)"' : '') + ' onclick="obLvl(\'' + LV[li][0] + '\')">' + LV[li][1] + '</button>';
+      var lvBadge = (LV[li][0] === '3') ? ' <span class="badge on">🎯 Brevet — J-' + bLeft + '</span>' : '';
+      h += '<button class="btn' + (OB.lvl === LV[li][0] ? '' : ' sec') + ' ob-opt"' + (OB.lvl === LV[li][0] ? ' style="outline:3px solid var(--primary)"' : '') + ' onclick="obLvl(\'' + LV[li][0] + '\')">' + LV[li][1] + lvBadge + '</button>';
     }
     h += '<p id="pf-msg" class="fb"></p>';
   } else if(OB.step === 4){
@@ -1012,8 +1023,9 @@ function renderOnboarding(){
   } else {
     h += '<div class="ob-sell">290 fiches de cours et d\'exercices du CM2 à la 3e.</div>' +
       '<div class="ob-sell">Révi Créatif illimité et Lecture adaptée sans limites.</div>' +
-      '<div class="ob-sell" style="color:var(--primary)"><b>4,99 €/mois</b>, résiliable à tout moment.</div>' +
-      '<button class="btn ob-go" onclick="buyPremium()">Passer Premium — 4,99 €/mois</button>' +
+      '<div class="ob-sell" style="color:var(--primary)"><b>4,99 €/mois</b> ou <b>39,99 €/an</b> (3,33 €/mois) — <b>7 jours offerts</b>, sans carte.</div>' +
+      '<button class="btn ob-go" onclick="buyPremium(\'monthly\')">Passer Premium — 4,99 €/mois</button>' +
+      '<button class="btn sec" onclick="buyPremium(\'yearly\')">Annuel — 39,99 €/an</button>' +
       '<button class="btn sec" onclick="obDoneFree()">Continuer gratuitement</button>' +
       '<p class="s" style="text-align:center">Gratuit : 3 analyses IA par semaine. Sans engagement.</p>';
   }
@@ -1720,6 +1732,11 @@ function home(){
     }
     h += '</div><div class="' + (dAlready ? 'fb info show' : 'fb') + '" id="daily-fb">' + (dAlready ? (dTried && !dTried.ok ? 'Fenêtre jouée aujourd’hui — réponse figée, aucun point. Reviens demain à 7h !' : 'Fenêtre déjà ouverte aujourd’hui — reviens demain à 7h !') : '') + '</div>' +
       '<p style="font-size:.8rem; color:var(--muted)">Aujourd’hui : ' + frenchDate(todayStr()) + '. Nouvelle fenêtre chaque matin à 7h. Réponse juste : +2 Révi points bonus. Quêtes réussies : ' + dDone + '.</p></section>';
+  }
+  if(getLevel() === '3'){
+    var bvLeft = Math.max(0, Math.ceil((new Date('2027-06-25') - new Date()) / 86400000));
+    h += '<section class="exo quest"><h2><span class="qnew">BREVET 2027</span>Objectif brevet des collèges — J-' + bvLeft + '</h2>' +
+      '<p class="s">Fiches, quiz et IA : tout est là pour viser la mention. Date indicative (juin 2027), à caler sur le calendrier officiel.</p></section>';
   }
   h += '<div class="grid">';
   var S = window.DATA.subjects;
