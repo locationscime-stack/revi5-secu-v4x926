@@ -1311,6 +1311,13 @@ window.qzPick = function(i, o){
   var sc = $('qz-score');
   sc.innerHTML = '<h2>' + ok + ' / ' + done + ' bonnes réponses</h2>' +
     (done === items.length ? '<p>Quizz terminé ! Change de matière ou relance-en un.</p><button class="btn" onclick="quizzNext()">Nouveau quizz</button>' : '<p class="s">Continue, il reste ' + (items.length - done) + ' question(s).</p>');
+  if(done === items.length && window.QZ.pendingEval){
+    var pe = window.QZ.pendingEval; window.QZ.pendingEval = null;
+    var el = loadEvals();
+    for(var pei=0;pei<el.length;pei++){ if(String(el[pei].id) === String(pe.id) && el[pei].sessions[pe.idx]){ el[pei].sessions[pe.idx].done = true; break; } }
+    saveEvals(el);
+    sc.innerHTML += '<p class="fb ok show">✅ Étape de ton éval validée !</p>';
+  }
 };
 function renderEvalPlan(sid, modId){
   var M = window.DATA.modules[sid] || [], m = null;
@@ -1370,12 +1377,37 @@ window.evalSave = function(sid, modId){
 };
 window.evalSession = function(pid, idx){
   var l = loadEvals(), pl = null;
-  for(var i=0;i<l.length;i++){ if(l[i].id === pid) pl = l[i]; }
+  for(var i=0;i<l.length;i++){ if(String(l[i].id) === String(pid)) pl = l[i]; }
   if(!pl) return;
   var ss = pl.sessions[idx]; if(!ss) return;
-  ss.done = true; saveEvals(l);
-  window.QZ.subj = pl.subj; window.QZ.diff = ss.diff;
-  if(location.hash === '#/quizz'){ renderQuizzMaker(); } else { location.hash = '#/quizz'; }
+  // matière + thème + difficulté enregistrés à la création : quizz lancé directement, sans repasser par la sélection
+  window.QZ.subj = pl.subj; window.QZ.diff = ss.diff; window.QZ.topic = pl.title || '';
+  window.QZ.pendingEval = { id: pl.id, idx: idx };
+  window.QZ.answers = {};
+  window.scrollTo(0,0);
+  app().innerHTML = '<h1>Faire un quizz</h1><section class="exo"><p class="fb info show">⏳ Révi compose ton quizz…</p></section>';
+  var n = 5 + Math.round(window.QZ.diff / 2);
+  var lv = (getActiveProfile() || {}).lvl || getLevel();
+  fetch(API_BASE + '/api/quizz/generate', { method: 'POST', credentials: 'include', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ level: lv, subject: window.QZ.subj, topic: window.QZ.topic, difficulty: window.QZ.diff, count: n }) })
+    .then(function(r){ return r.json().then(function(j){ return { ok: r.ok, j: j }; }); })
+    .then(function(o){
+      if(!o.ok || !o.j.items || o.j.items.length < 3) throw new Error(o.j.error || 'Génération impossible');
+      window.QZ.items = o.j.items; renderQuizzRun();
+    })
+    .catch(function(){
+      var pool = qzPool(window.QZ.subj);
+      if(pool.length < 3){ window.QZ.pendingEval = null; renderEvalView(pl.id); return; }
+      var rnd = Date.now() >>> 0, picked = [], guard = 0;
+      while(picked.length < Math.min(n, pool.length) && guard < 2000){
+        guard++;
+        rnd = (1103515245 * rnd + 12345) >>> 0;
+        var c = pool[rnd % pool.length], dup = false;
+        for(var d=0;d<picked.length;d++){ if(picked[d].q === c.q) dup = true; }
+        if(!dup) picked.push(c);
+      }
+      window.QZ.items = picked; renderQuizzRun();
+    });
 };
 window.evalDel = function(pid){
   var l = loadEvals(), out = [];
