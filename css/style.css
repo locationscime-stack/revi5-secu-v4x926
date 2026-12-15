@@ -7,6 +7,22 @@
   --grad:linear-gradient(135deg,#6d28d9,#9333ea);
 }
 *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+/* ---- Garde-fous largeur : ancres gauche/droite, rien ne depasse l'ecran telephone ---- */
+html,body{max-width:100%; overflow-x:hidden; overflow-wrap:break-word}
+.container{width:100%}
+img,svg,video,canvas,table,pre{max-width:100%}
+section,.exo,.card,.hero,.capsule,.cert{max-width:100%}
+input,select,textarea,button{max-width:100%}
+.row,.ob-grid,.grid,.prof-line{min-width:0; max-width:100%}
+@media(max-width:520px){
+  .container{padding:1rem .75rem}
+  .topbar,.bottombar{padding-left:.75rem; padding-right:.75rem}
+  h1{font-size:1.6rem}
+  section,.exo{margin-left:0; margin-right:0}
+}
+@media(min-width:768px){
+  .container{padding:1rem 1.25rem}
+}
 html{font-size:16px}
 body{margin:0; font-family:ui-rounded,-apple-system,BlinkMacSystemFont,'SF Pro Rounded','Nunito','Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif; background:var(--bg); color:var(--ink); line-height:1.6; padding-bottom:2rem}
 .topbar{position:sticky; top:0; z-index:10; background:var(--primary); color:#fff; box-shadow:0 2px 12px rgba(15,23,42,.12)}
