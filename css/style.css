@@ -303,3 +303,4 @@ section.menu-today .ob-ic{font-size:1.7rem}
 .login-screen .ob-wrap .ob-field{color:#1e293b}
 .ob-bubble{color:var(--ink)}
 .login-screen .footer .footer-link{color:#fff}
+.login-screen .topbar{background:#000;box-shadow:none}
