@@ -34,6 +34,10 @@ router.post('/register', loginLimit, (req, res) => {
   var code = 'R5-' + Math.random().toString(36).slice(2, 6).toUpperCase();
   db.run('INSERT INTO profiles(id, user_id, name, code, created_at) VALUES (?,?,?,?,?)',
     [pid, userId, profileName || 'Élève', code, new Date().toISOString()]);
+  // Essai Premium 7 jours offert à l'inscription, SANS carte bancaire : statut 'trial',
+  // l'accès Premium se coupe seul à l'échéance (aucune action d'annulation requise).
+  var trialEnd = new Date(Date.now() + 7 * 86400000).toISOString();
+  db.run('INSERT INTO payments(user_id, status, plan, expires_at) VALUES(?,?,?,?)', [userId, 'trial', '', trialEnd]);
   bumpAccount();
   const access = signAccess(userId);
   const refresh = signRefresh(userId);
@@ -71,6 +75,13 @@ router.post('/profile', requireAuth, (req, res) => {
   const { name } = req.body || {};
   if (!name || typeof name !== 'string' || name.length > 40) {
     return res.status(400).json({ error: 'Nom de profil invalide' });
+  }
+  // Limite de profils : 2 en gratuit/mensuel/annuel, 3 avec l'offre Famille (contrôle serveur)
+  const cnt = (db.get('SELECT COUNT(*) AS n FROM profiles WHERE user_id = ?', [req.userId]) || {}).n || 0;
+  const pay = db.get('SELECT status, plan, expires_at FROM payments WHERE user_id = ?', [req.userId]);
+  const familyActive = !!(pay && pay.status === 'active' && pay.plan === 'family' && (!pay.expires_at || new Date(pay.expires_at) > new Date()));
+  if (cnt >= (familyActive ? 3 : 2)) {
+    return res.status(403).json({ error: 'Limite de profils atteinte (2, ou 3 avec l\'offre Famille à 59,99 €/an).' });
   }
   const pid = newId();
   db.run('INSERT INTO profiles(id, user_id, name, code, created_at) VALUES (?,?,?,?,?)',
