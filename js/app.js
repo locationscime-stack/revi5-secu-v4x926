@@ -1113,11 +1113,21 @@ function renderEval(){
     h += '<section class="exo"><h2>' + esc(plans[p].title) + ' — ' + esc(subjName(plans[p].subj)) + '</h2>' +
       '<div class="pbar"><span style="width:' + (plans[p].sessions.length ? Math.round(done / plans[p].sessions.length * 100) : 0) + '%"></span></div>' +
       '<p class="s">' + done + ' / ' + plans[p].sessions.length + ' étapes faites</p>';
-    if(nextS >= 0){
-      h += '<button class="btn" style="width:100%;margin:.25rem 0" onclick="evalSession(' + plans[p].id + ',' + nextS + ')">🎯 Étape ' + (nextS + 1) + '</button>';
-    } else {
-      h += '<p class="fb ok show">✅ Éval terminée !</p>';
+    var STPT = ['📚 Découverte du cours', '✏️ Première révision', '🧠 Entraînement', '💪 Consolidation', '🚀 Approfondissement', '🎮 Mise en situation', '📝 Épreuve blanche', '🏁 Dernière révision'];
+    h += '<div style="border-left:3px dashed #cbd5e1;margin:.6rem 0 .6rem 22px;padding-left:20px">';
+    for(var s2=0; s2<plans[p].sessions.length; s2++){
+      var ss = plans[p].sessions[s2];
+      var cur = (s2 === nextS);
+      var circle = ss.done ? '✅' : (cur ? '🎯' : '🔒');
+      var op = (ss.done || cur) ? '' : 'opacity:.5;';
+      h += '<div style="display:flex;align-items:center;gap:.8rem;margin:.7rem 0;' + op + '">' +
+        '<span style="width:44px;height:44px;border-radius:50%;background:' + (ss.done ? '#dcfce7' : (cur ? '#dbeafe' : '#f3f4f6')) + ';display:inline-flex;align-items:center;justify-content:center;font-size:1.25rem;flex:0 0 44px">' + circle + '</span>' +
+        '<div style="flex:1"><b>Étape ' + (s2 + 1) + ' — ' + STPT[Math.min(s2, STPT.length - 1)] + '</b><br><span class="s" style="font-size:.85rem">' + (ss.done ? 'Réussie ✨' : (cur ? 'À faire maintenant' : '🔒 Termine l\'étape ' + s2 + ' d\'abord')) + '</span></div>' +
+        (cur ? '<button class="btn" onclick="evalSession(' + plans[p].id + ',' + s2 + ')">' + (s2 === 0 ? 'Commence ici' : 'Passer à cette étape') + '</button>' : '') +
+        '</div>';
     }
+    h += '</div>';
+    if(nextS < 0) h += '<p class="fb ok show">✅ Éval terminée !</p>';
     h += '<p style="text-align:center"><button class="linklike" onclick="evalDel(' + plans[p].id + ')">Supprimer cette éval</button></p></section>';
   }
   // Ordre imposé : 1) Date  2) Matière  3) Thème
