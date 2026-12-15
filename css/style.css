@@ -306,3 +306,4 @@ section.menu-today .ob-ic{font-size:1.7rem}
 .login-screen .topbar{background:#000;box-shadow:none}
 .auth-ic{width:18px;height:18px;fill:#fff;vertical-align:-3px;margin-right:.45rem}
 .auth-ic-g{width:18px;height:18px;vertical-align:-3px;margin-right:.45rem}
+.login-screen .footer,.login-screen .footer *{color:#fff !important}
