@@ -1044,6 +1044,7 @@ function renderOnboarding(){
       '<div class="ob-sell" style="color:var(--primary)"><b>4,99 €/mois</b> ou <b>39,99 €/an</b> (3,33 €/mois) — <b>7 jours offerts</b>, sans carte.</div>' +
       '<button class="btn ob-go" onclick="buyPremium(\'monthly\')">Passer Premium — 4,99 €/mois</button>' +
       '<button class="btn sec" onclick="buyPremium(\'yearly\')">Annuel — 39,99 €/an</button>' +
+      '<button class="btn sec" onclick="buyPremium(\'family\')">Famille — 59,99 €/an · 3 profils</button>' +
       '<button class="btn sec" onclick="obDoneFree()">Continuer gratuitement</button>' +
       '<p class="s" style="text-align:center">Gratuit : 3 analyses IA par semaine. Sans engagement.</p>';
   }
