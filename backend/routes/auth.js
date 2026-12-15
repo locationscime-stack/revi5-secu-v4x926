@@ -52,7 +52,7 @@ router.post('/login', loginLimit, (req, res) => {
   const access = signAccess(u.id);
   const refresh = signRefresh(u.id);
   res.cookie('access', access, { httpOnly: true, secure: process.env.NODE_ENV === 'production', sameSite: process.env.NODE_ENV === 'production' ? 'none' : 'strict', maxAge: 15 * 60 * 1000 });
-  const profiles = db.all('SELECT id, name, code, reward FROM profiles WHERE user_id = ?', [u.id]);
+  const profiles = db.all('SELECT id, name, code, reward, lvl FROM profiles WHERE user_id = ?', [u.id]);
   res.json({ refreshToken: refresh, profiles });
 });
 
@@ -87,7 +87,7 @@ router.put('/profile/reward', requireAuth, requireProfile, (req, res) => {
 
 // GET /api/auth/profiles — profils du compte (avec monnaie de récompense)
 router.get('/profiles', requireAuth, (req, res) => {
-  const profiles = db.all('SELECT id, name, code, reward FROM profiles WHERE user_id = ?', [req.userId]);
+  const profiles = db.all('SELECT id, name, code, reward, lvl FROM profiles WHERE user_id = ?', [req.userId]);
   res.json({ profiles });
 });
 
