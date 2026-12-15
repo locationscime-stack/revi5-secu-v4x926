@@ -1150,6 +1150,13 @@ function renderQuizzMaker(){
   }
   h += '</div>';
   if(!any) h += '<p class="s">Aucune matière disponible pour ton niveau.</p>';
+  if(window.QZ.subj){
+    var M = window.DATA.modules[window.QZ.subj] || [];
+    h += '<h2>Sujet du cours</h2><div class="ob-grid">';
+    h += '<button class="ob-cell' + (window.QZ.topic ? '' : ' on') + '" onclick="qzTopic(-1)">📚 Tout le programme</button>';
+    for(var mi=0; mi<M.length; mi++){ h += '<button class="ob-cell' + (window.QZ.topic === M[mi].title ? ' on' : '') + '" onclick="qzTopic(' + mi + ')">' + esc(M[mi].title) + '</button>'; }
+    h += '</div>';
+  }
   h += '<h2>Difficulté : <b id="qz-diff-val">' + window.QZ.diff + '</b>/10</h2>' +
     '<input type="range" id="qz-diff" min="0" max="10" value="' + window.QZ.diff + '" style="width:100%" oninput="qzDiff(this.value)">' +
     '<p class="s" id="qz-diff-desc"></p>' +
@@ -1159,6 +1166,11 @@ function renderQuizzMaker(){
   qzDiff(window.QZ.diff);
 }
 window.qzSubj = function(id){ window.QZ.subj = id; renderQuizzMaker(); };
+window.qzTopic = function(i){
+  if(i < 0){ window.QZ.topic = ''; }
+  else { var M = window.DATA.modules[window.QZ.subj] || []; window.QZ.topic = (M[i] || {}).title || ''; }
+  renderQuizzMaker();
+};
 window.qzDiff = function(v){
   window.QZ.diff = parseInt(v, 10) || 0;
   var el = $('qz-diff-val'); if(el) el.textContent = window.QZ.diff;
@@ -1166,7 +1178,7 @@ window.qzDiff = function(v){
   if(d){
     var t = ['Très facile — 5 questions courtes', 'Facile — 6 questions', 'Moyen — 7 questions', 'Costaud — 8 questions', 'Difficile — 9 questions', 'Expert — 10 questions'];
     var q = window.QZ.diff <= 2 ? 0 : (window.QZ.diff <= 4 ? 1 : (window.QZ.diff <= 6 ? 2 : (window.QZ.diff <= 7 ? 3 : (window.QZ.diff <= 8 ? 4 : 5))));
-    d.textContent = t[q] + ' piochées dans les cours de ton niveau.';
+    d.textContent = t[q] + ' créées sur mesure par Révi, sur le sujet choisi.';
   }
 };
 function qzPool(subj){
@@ -1187,20 +1199,30 @@ function qzPool(subj){
 window.qzStart = function(){
   var msg = $('qz-msg');
   if(!window.QZ.subj){ msg.className = 'fb bad show'; msg.innerHTML = 'Choisis une matière.'; return; }
-  var pool = qzPool(window.QZ.subj);
-  if(pool.length < 3){ msg.className = 'fb bad show'; msg.innerHTML = 'Pas assez de questions dans cette matière pour l\'instant.'; return; }
+  if(!window.QZ.topic) window.QZ.topic = '';
   var n = 5 + Math.round(window.QZ.diff / 2);
-  var rnd = Date.now() >>> 0, picked = [], guard = 0;
-  while(picked.length < Math.min(n, pool.length) && guard < 2000){
-    guard++;
-    rnd = (1103515245 * rnd + 12345) >>> 0;
-    var c = pool[rnd % pool.length], dup = false;
-    for(var d=0;d<picked.length;d++){ if(picked[d].q === c.q) dup = true; }
-    if(!dup) picked.push(c);
-  }
-  window.QZ.items = picked;
-  window.QZ.answers = {};
-  renderQuizzRun();
+  var lv = (getActiveProfile() || {}).lvl || getLevel();
+  msg.className = 'fb info show'; msg.innerHTML = '⏳ Révi compose un nouveau quizz…';
+  fetch(API_BASE + '/api/quizz/generate', { method: 'POST', credentials: 'include', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ level: lv, subject: window.QZ.subj, topic: window.QZ.topic, difficulty: window.QZ.diff, count: n }) })
+    .then(function(r){ return r.json().then(function(j){ return { ok: r.ok, j: j }; }); })
+    .then(function(o){
+      if(!o.ok || !o.j.items || o.j.items.length < 3) throw new Error(o.j.error || 'Génération impossible');
+      window.QZ.items = o.j.items; window.QZ.answers = {}; renderQuizzRun();
+    })
+    .catch(function(){
+      var pool = qzPool(window.QZ.subj);
+      if(pool.length < 3){ msg.className = 'fb bad show'; msg.innerHTML = 'Pas assez de questions dans cette matière pour l\'instant.'; return; }
+      var rnd = Date.now() >>> 0, picked = [], guard = 0;
+      while(picked.length < Math.min(n, pool.length) && guard < 2000){
+        guard++;
+        rnd = (1103515245 * rnd + 12345) >>> 0;
+        var c = pool[rnd % pool.length], dup = false;
+        for(var d=0;d<picked.length;d++){ if(picked[d].q === c.q) dup = true; }
+        if(!dup) picked.push(c);
+      }
+      window.QZ.items = picked; window.QZ.answers = {}; renderQuizzRun();
+    });
 };
 function renderQuizzRun(){
   var items = window.QZ.items || [];
