@@ -41,6 +41,21 @@ else if(_lvl0 === '6' && window.DATA6){ window.DATA5 = window.DATA; window.DATA 
 else if(_lvl0 === '3' && window.DATA3){ window.DATA5 = window.DATA; window.DATA = window.DATA3; }
 else if(_lvl0 === 'daron' && window.DATAD){ window.DATA5 = window.DATA; window.DATA = window.DATAD; }
 else if(_lvl0 === 'cm2' && window.DATACM2){ window.DATA5 = window.DATA; window.DATA = window.DATACM2; }
+/* ---- Règle matières : un profil avec une classe mais sans matières récupère TOUTES les matières de son niveau ---- */
+(function(){
+  try {
+    var DS = {cm2: window.DATACM2, '6': window.DATA6, '5': window.DATA, '4': window.DATA4, '3': window.DATA3};
+    var lvlSubjects = function(lv){ var D = DS[lv] || window.DATA; var S = (D && D.subjects) || []; var o = []; for(var i=0;i<S.length;i++){ if(S[i].ready) o.push(S[i].id); } return o; };
+    var l = loadProfiles(), ch = false;
+    for(var i=0;i<l.length;i++){
+      var lv = l[i].lvl; if(!lv) continue;
+      var all = lvlSubjects(lv);
+      if(all.length && (!l[i].fav || !l[i].fav.length)){ l[i].fav = all.slice(); ch = true; }
+      if(all.length && (!l[i].weak || !l[i].weak.length)){ l[i].weak = all.slice(); ch = true; }
+    }
+    if(ch) saveProfiles(l);
+  } catch(e){}
+})();
 /* ---- Fond d'ecran aleatoire : change a chaque chargement de page / changement de niveau ---- */
 window.setBg = function(){
   if(!getActiveProfile()){ try { document.body.classList.add('login-screen'); document.body.style.backgroundImage = 'none'; } catch(e){} return; }
