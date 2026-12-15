@@ -1126,24 +1126,31 @@ function renderEval(){
     }
     h += '<p style="text-align:center"><button class="linklike" onclick="evalDel(' + plans[p].id + ')">Supprimer cette éval</button></p></section>';
   }
-  var S = window.DATA.subjects;
-  if(plans.length){
-    var subj = plans[0].subj;
-    h += '<p class="s" style="text-align:center">Nouvelle éval</p><div class="ob-grid">' +
-      '<a class="ob-cell" href="#/eval/' + subj + '"><span class="ob-ic">' + (OB_ICONS[subj] || '📘') + '</span><span>' + esc(subjName(subj)) + '</span></a></div>';
+  // Ordre imposé : 1) Date  2) Matière  3) Thème
+  h += '<section class="exo"><h2>📅 Nouvelle éval</h2>';
+  window.EV = window.EV || {};
+  if(!window.EV.date){
+    h += '<p class="s" style="text-align:center">Étape 1/3 — C\'est pour quand ?</p>' +
+      '<p><input type="date" id="ev-date" class="ob-field" style="width:100%" onchange="evalPreview()"></p>' +
+      '<div id="ev-preview"></div>' +
+      '<p id="ev-msg" class="fb"></p>' +
+      '<button class="btn ob-go" onclick="evalDateNext()">Continuer</button>';
   } else {
-    h += '<p class="s" style="text-align:center">Ton prochain contrôle, c\'est dans quelle matière ?</p><div class="ob-grid">';
+    h += '<p class="s" style="text-align:center">Étape 2/3 — Éval le <b>' + esc(window.EV.date) + '</b>. Dans quelle matière ?</p><div class="ob-grid">';
+    var S = window.DATA.subjects;
     for(var i=0;i<S.length;i++){
       if(!S[i].ready) continue;
       h += '<a class="ob-cell" href="#/eval/' + S[i].id + '"><span class="ob-ic">' + (OB_ICONS[S[i].id] || '📘') + '</span><span>' + esc(S[i].name) + '</span></a>';
     }
-    h += '</div>';
+    h += '</div>' +
+      '<p style="text-align:center"><button class="linklike" onclick="window.EV = {}; renderEval();">← Changer la date</button></p>';
   }
+  h += '</section>';
   app().innerHTML = h;
 }
 function renderEvalSubj(sid){
   var M = window.DATA.modules && window.DATA.modules[sid];
-  var h = '<a class="back" href="#/eval">← Changer de matière</a><h1>Préparer une éval</h1><p class="s" style="text-align:center">Choisis le sujet :</p>';
+  var h = '<a class="back" href="#/eval">← Changer la matière</a><h1>Préparer une éval</h1><p class="s" style="text-align:center">Étape 3/3 — Éval le <b>' + esc((window.EV && window.EV.date) || '…') + '</b> : choisis le thème :</p>';
   if(M && M.length){
     for(var i=0;i<M.length;i++){
       h += '<a class="mod" href="#/eval/' + sid + '/' + M[i].id + '"><span class="ic" style="background:' + M[i].color + '">' + M[i].ic + '</span><span><span class="mt">' + M[i].title + '</span><br><span class="md">' + M[i].desc + '</span></span></a>';
@@ -1285,8 +1292,9 @@ function renderEvalPlan(sid, modId){
   if(!m){ renderEvalSubj(sid); return; }
   var h = '<a class="back" href="#/eval/' + sid + '">← Changer de sujet</a><h1>Éval : ' + esc(m.title) + '</h1>' +
     '<section class="exo">' +
-    '<p class="s">C\'est pour quand ?</p>' +
-    '<p><input type="date" id="ev-date" class="ob-field" style="width:100%" onchange="evalPreview()"></p>' +
+    ((window.EV && window.EV.date)
+      ? '<p class="s">Éval le <b>' + esc(window.EV.date) + '</b></p>' + '<input type="hidden" id="ev-date" value="' + esc(window.EV.date) + '">'
+      : '<p class="s">C\'est pour quand ?</p>' + '<p><input type="date" id="ev-date" class="ob-field" style="width:100%" onchange="evalPreview()"></p>') +
     '<p class="s">Rétro-planning enregistré : la difficulté monte à chaque session jusqu\'au jour J.</p>' +
     '<div id="ev-preview"></div>' +
     '<p class="s">Photo du cours : <a class="footer-link" href="#/creatif">📷 Révi Créatif</a> génère une fiche et des exercices depuis ta photo.</p>' +
@@ -1294,10 +1302,17 @@ function renderEvalPlan(sid, modId){
     '<button class="btn ob-go" onclick="evalSave(\'' + sid + '\',\'' + modId + '\')">Enregistrer l\'éval</button></section>';
   app().innerHTML = h;
   var d = $('ev-date');
-  d.value = isoLocal(Date.now() + 7 * 86400000);
+  if(!window.EV || !window.EV.date){ d.value = isoLocal(Date.now() + 7 * 86400000); }
   d.min = isoLocal(Date.now());
   evalPreview();
 }
+window.evalDateNext = function(){
+  var dv = (($('ev-date') || {}).value || '');
+  var msg = $('ev-msg');
+  if(!dv){ if(msg){ msg.className = 'fb bad show'; msg.innerHTML = 'Choisis une date.'; } return; }
+  window.EV = { date: dv };
+  renderEval();
+};
 window.evalPreview = function(){
   var el = $('ev-preview'); if(!el) return;
   var dv = (($('ev-date') || {}).value || '');
@@ -1324,6 +1339,7 @@ window.evalSave = function(sid, modId){
   var l = loadEvals();
   l.push({ id: Date.now(), subj: sid, mod: modId, title: m ? m.title : modId, date: dv, sessions: sess, created: Date.now() });
   saveEvals(l);
+  window.EV = {};
   renderEval();
 };
 window.evalSession = function(pid, idx){
