@@ -657,7 +657,7 @@ function renderProfiles(){
   var act = getActiveProfile();
   var list = loadProfiles();
   var connected = !!act; // sections paiement visibles seulement si un profil est actif
-  if(!act && !list.length){
+  if(!act && (!list.length || window.__fullLogout)){
     app().innerHTML = '<h1>Bienvenue sur Révi</h1>' +
       '<section class="exo auth-box">' +
       '<p class="s" style="text-align:center">Ta progression, tes Révi points et tes lectures, sauvegardés dans le cloud.</p>' +
@@ -850,6 +850,7 @@ setInterval(window.revi5Refresh, 10 * 60 * 1000); // renouvellement toutes les 1
 document.addEventListener('visibilitychange', function(){ try { if(document.visibilityState === 'visible') window.revi5Refresh(); } catch(e){} }); // iOS : le timer est gele en arriere-plan, on renouvelle a la reprise
 window.acctLogin = function(){
   window.__lvlAtLogin = getLevel();
+  window.__fullLogout = false;
   var st = $('acct-status'); st.className = 'fb info show'; st.innerHTML = '<img src="logo-robot.svg?v=2" alt="Révi" style="width:18px;height:18px;border-radius:50%;vertical-align:-3px"> Révi ouvre ta session…';
   fetch(API_BASE + '/api/auth/login', { method: 'POST', credentials: 'include', headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ email: $('acct-email').value, password: $('acct-pass').value }) })
@@ -876,15 +877,17 @@ window.acctLogin = function(){
     .catch(function(e){ st.className = 'fb bad show'; st.innerHTML = '❌ ' + e.message; });
 };
 window.acctLogout = function(){
-  try { localStorage.removeItem('revi5-refresh'); } catch(e){}
+  var _rt = null;
+  try { _rt = localStorage.getItem('revi5-refresh'); localStorage.removeItem('revi5-refresh'); } catch(e){}
   window.__acctOK = false;
+  window.__fullLogout = true;
   setActive('');
   try { localStorage.removeItem(LEVEL_KEY); } catch(e){}
   window.refreshDrawer && window.refreshDrawer();
   window.setBg && window.setBg();
   refreshChip();
   location.hash = '#/profil'; route();
-  fetch(API_BASE + '/api/auth/logout', { method: 'POST', credentials: 'include', headers: { 'Content-Type': 'application/json' }, body: '{}' }).catch(function(){});
+  fetch(API_BASE + '/api/auth/logout', { method: 'POST', credentials: 'include', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ refreshToken: _rt || '' }) }).catch(function(){});
 };
 window.acctRegister = function(){
   var st = $('acct-status'); st.className = 'fb info show'; st.innerHTML = '<img src="logo-robot.svg?v=2" alt="Révi" style="width:18px;height:18px;border-radius:50%;vertical-align:-3px"> Révi crée ton compte…';
@@ -985,6 +988,7 @@ function resizeImage(file, cb){
 /* ---------- onboarding création de profil ---------- */
 var OB = { step: 1, name: '', fav: [], weak: ['', ''], lvl: 'cm2' };
 window.startOnboarding = function(){
+  window.__fullLogout = false;
   OB = { step: 1, name: '', gender: '', moy: 12, goal: 0, fav: [], weak: ['', ''], lvl: OB.lvl || getLevel() || 'cm2' };
   window._pfPhoto = '';
   renderOnboarding();
