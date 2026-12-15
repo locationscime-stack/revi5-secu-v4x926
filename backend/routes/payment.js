@@ -60,7 +60,7 @@ router.post('/checkout', requireAuth, async (req, res) => {
     }
     const session = await stripe.checkout.sessions.create({
       mode: 'subscription',
-      line_items: [{ price: priceId, quantity: plan === 'family' ? 3 : 1 }],
+      line_items: [{ price: priceId, quantity: 1 }], // Famille : prix unique 59,99 €/an, la limite de profils (3) est gérée côté serveur
       success_url: redirectBase(req) + '/?payment=success',
       cancel_url: redirectBase(req) + '/?payment=cancel',
       client_reference_id: req.userId,
