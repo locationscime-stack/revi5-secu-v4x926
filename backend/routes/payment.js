@@ -60,8 +60,7 @@ router.post('/checkout', requireAuth, async (req, res) => {
       line_items: [{ price: priceId, quantity: 1 }],
       success_url: redirectBase(req) + '/?payment=success',
       cancel_url: redirectBase(req) + '/?payment=cancel',
-      client_reference_id: req.userId,
-      subscription_data: { trial_period_days: 7 }
+      client_reference_id: req.userId
     });
     res.json({ url: session.url });
   } catch (e) {
