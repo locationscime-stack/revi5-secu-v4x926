@@ -983,9 +983,9 @@ function resizeImage(file, cb){
   fr.readAsDataURL(file);
 }
 /* ---------- onboarding création de profil ---------- */
-var OB = { step: 1, name: '', fav: ['', '', ''], weak: ['', ''], lvl: 'cm2' };
+var OB = { step: 1, name: '', fav: [], weak: ['', ''], lvl: 'cm2' };
 window.startOnboarding = function(){
-  OB = { step: 1, name: '', gender: '', moy: 12, goal: 0, fav: ['', '', ''], weak: ['', ''], lvl: OB.lvl || getLevel() || 'cm2' };
+  OB = { step: 1, name: '', gender: '', moy: 12, goal: 0, fav: [], weak: ['', ''], lvl: OB.lvl || getLevel() || 'cm2' };
   window._pfPhoto = '';
   renderOnboarding();
 };
