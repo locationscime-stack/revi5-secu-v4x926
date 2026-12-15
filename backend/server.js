@@ -16,6 +16,7 @@ const creatifRoutes = require('./routes/creatif');
 const syncRoutes = require('./routes/sync');
 const paymentRoutes = require('./routes/payment');
 const lectureRoutes = require('./routes/lecture');
+const quizzRoutes = require('./routes/quizz');
 
 const app = express();
 app.set('trust proxy', 1); // Render (et autres hébergeurs) : proxy HTTPS devant l'app — requis par express-rate-limit pour voir la vraie IP client
@@ -69,6 +70,7 @@ app.use('/api/creatif', creatifRoutes);
 app.use('/api/sync', syncRoutes);
 app.use('/api/payment', paymentRoutes);
 app.use('/api/lecture', lectureRoutes);
+app.use('/api/quizz', quizzRoutes);
 
 app.get('/api/health', (req, res) => res.json({ ok: true }));
 
