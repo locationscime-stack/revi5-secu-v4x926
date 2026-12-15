@@ -1108,15 +1108,15 @@ function renderEval(){
   var h = '<h1>Préparer une éval</h1>';
   var plans = evalUpcoming();
   for(var p=0;p<plans.length;p++){
-    var done = 0; for(var s=0;s<plans[p].sessions.length;s++){ if(plans[p].sessions[s].done) done++; }
-    var days = Math.ceil((new Date(plans[p].date + 'T23:59:59') - new Date()) / 86400000);
+    var done = 0, nextS = -1;
+    for(var s=0;s<plans[p].sessions.length;s++){ if(plans[p].sessions[s].done) done++; else if(nextS < 0) nextS = s; }
     h += '<section class="exo"><h2>' + esc(plans[p].title) + ' — ' + esc(subjName(plans[p].subj)) + '</h2>' +
-      '<p class="s">Évaluation le ' + plans[p].date + ' — <b>J-' + days + '</b></p>' +
       '<div class="pbar"><span style="width:' + (plans[p].sessions.length ? Math.round(done / plans[p].sessions.length * 100) : 0) + '%"></span></div>' +
-      '<p class="s">' + done + ' / ' + plans[p].sessions.length + ' sessions faites</p>';
-    for(var s2=0;s2<plans[p].sessions.length;s2++){
-      var ss = plans[p].sessions[s2];
-      h += '<button class="btn' + (ss.done ? '' : ' sec') + '" style="width:100%;margin:.25rem 0" onclick="evalSession(' + plans[p].id + ',' + s2 + ')">' + (ss.done ? '✅ ' : '▫️ ') + ss.d + ' — difficulté ' + ss.diff + '/10</button>';
+      '<p class="s">' + done + ' / ' + plans[p].sessions.length + ' étapes faites</p>';
+    if(nextS >= 0){
+      h += '<button class="btn" style="width:100%;margin:.25rem 0" onclick="evalSession(' + plans[p].id + ',' + nextS + ')">🎯 Étape ' + (nextS + 1) + '</button>';
+    } else {
+      h += '<p class="fb ok show">✅ Éval terminée !</p>';
     }
     h += '<p style="text-align:center"><button class="linklike" onclick="evalDel(' + plans[p].id + ')">Supprimer cette éval</button></p></section>';
   }
