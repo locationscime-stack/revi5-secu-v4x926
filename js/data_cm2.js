@@ -221,7 +221,7 @@ generic: {
   add('cm2conj', [
     {q:'Imparfait de « finir » à la 1re personne du pluriel :', opts:['nous finissions','nous finis','nous finîmes'], a:0, e:'Radical finiss- + -ions.'},
     {q:'Passé composé de « aller » à la 3e personne du singulier :', opts:['il est allé','il a allé','il allait'], a:0, e:'Être + participe passé, accord.'},
-    {q:'« ___ » (avoir) s’écrit avec un accent aigu :', opts:['à','a'], a:0, e:'A = verbe avoir ; à = préposition.'},
+    {q:'Le verbe avoir à la 3e personne du singulier s’écrit :', opts:['a','à'], a:0, e:'a = verbe avoir ; à = préposition, avec un accent grave.'},
     {q:'« Ses » ou « ces » ? « ___ chaussures sont sales » :', opts:['ces','ses'], a:0, e:'Ces = démonstratif (ces chaussures).'},
     {q:'Imparfait de « être » à la 2e personne du singulier :', opts:['tu étais','tu fus','tu es'], a:0, e:'Étais.'},
     {q:'« Ils ___ (venir) en retard » au passé composé :', opts:['sont venus','ont venus','viennent'], a:0, e:'Être + venus, accord avec ils.'}
@@ -254,7 +254,7 @@ generic: {
     {q:'La machine à vapeur est associée à :', opts:['James Watt','Newton','Edison'], a:0, e:'James Watt, 1769.'},
     {q:'La Première Guerre mondiale a lieu de :', opts:['1914-1918','1939-1945','1870-1871'], a:0, e:'1914-1918.'},
     {q:'Les « poilus » sont :', opts:['les soldats de 14-18','les mineurs','les marins'], a:0, e:'Surnom des soldats français.'},
-    {q:'La ville qui grandit avec l’industrie au XIXe siècle :', opts:['Paris','Londres','Lyon'], a:1, e:'Lyon, capitale de la soie.'},
+    {q:'La ville française de la soie qui grandit avec l’industrie au XIXe siècle :', opts:['Lyon','Paris','Marseille'], a:0, e:'Lyon, capitale de la soie, et ses usines textiles.'},
     {q:'La colonisation au XIXe siècle :', opts:['l’extension des empires européens en Afrique et Asie','la conquête de l’Amérique','la décolonisation'], a:0, e:'Empires coloniaux.'},
     {q:'Le traité de Versailles (fin de la Grande Guerre) est signé en :', opts:['1919','1918','1920'], a:0, e:'28 juin 1919.'}
   ]);
@@ -341,6 +341,48 @@ generic: {
       '<p>Angle <b>droit</b> (90°), <b>aigu</b> (moins), <b>obtus</b> (plus). Cercle : centre, rayon, diamètre (deux fois le rayon).</p>',
       '<h2>4. Proportionnalité et échelles</h2>',
       '<p>Vitesse : d = v × t (24 km/h pendant 4 h = 96 km). Pourcentages : 10 % de 250 000 = 25 000. Échelle d’un plan : 1 cm sur le plan = 2 m en vrai.</p>'
+    ]
+  });
+})();
+
+// ===== Enrichissement CM2 vérifié (15/12/2026 — règle CONTENT_RULES.md, sources en ligne confirmées) =====
+(function(){
+  var push = function(sec, items){
+    Object.keys(items).forEach(function(id){
+      var arr = window.DATACM2[sec][id] = window.DATACM2[sec][id] || [];
+      items[id].forEach(function(x){ arr.push(x); });
+    });
+  };
+  push('fiches', {
+    cm2gram: [
+      '<h2>Fiche — pièges nature/fonction</h2>',
+      '<p>Un même mot peut changer de nature : « un grand garçon » (adjectif) / « le grand de la classe » (nom). Toujours regarder le mot DANS sa phrase.</p>',
+      '<p>Le pronom remplace un nom pour éviter la répétition : « Marie chante. Elle chante. » (elle = sujet).</p>'
+    ],
+    cm2conj: [
+      '<h2>Fiche — leur/leurs et tout/tous</h2>',
+      '<p><b>leur</b> (singulier) : ils donnent leur avis. <b>leurs</b> (pluriel) : ils donnent leurs avis. Devant un verbe, « leur » est un pronom invariable : on leur parle.</p>',
+      '<p><b>tout</b> peut être adjectif (toute la journée), nom (en tout) ou adverbe (tout content). Au féminin devant une consonne : toute, toutes.</p>'
+    ],
+    cm2nombres: [
+      '<h2>Fiche — multiplier avec des décimaux</h2>',
+      '<p>Multiplier un décimal par un entier : 2,5 × 4 = 10 (25 × 4 = 100, puis on replace la virgule d\'un rang). <b>Piège</b> : multiplier par 0,1, c\'est diviser par 10 (3 × 0,1 = 0,3).</p>',
+      '<p><b>Ordre de grandeur</b> : 4,8 × 6 ≈ 5 × 6 = 30. Le résultat exact (28,8) doit rester proche : sinon, il y a une erreur à chercher.</p>'
+    ],
+    cm2geo: [
+      '<h2>Fiche — unités d\'aire et volume</h2>',
+      '<p>1 m² = 100 dm² = 10 000 cm² ; 1 cm² = 100 mm². Chaque unité d\aire vaut <b>100 fois</b> la suivante (pas 10 !).</p>',
+      '<p>Volume du pavé droit = longueur × largeur × hauteur (cm³, m³). 1 L = 1 dm³.</p>'
+    ],
+    cm2rev: [
+      '<h2>Fiche — de 1789 à la République : les étapes</h2>',
+      '<p>Mai 1789 : le roi convoque les <b>États généraux</b> (noblesse, clergé, tiers état). 20 juin : <b>serment du Jeu de Paume</b>. Nuit du <b>4 août 1789</b> : abolition des privilèges.</p>',
+      '<p><b>Piège d\'examen</b> : Bastille (juillet 1789) avant la République (1792), elle-même avant l\'Empire (1804). Range toujours les dates dans l\'ordre.</p>'
+    ],
+    cm2indus: [
+      '<h2>Fiche — inventions et arrière</h2>',
+      '<p>Fin XIXe : l\'<b>électricité</b> éclaire les villes, l\'<b>automobile</b> et le train rapprochent les distances. Le 25 juillet 1909, <b>Louis Blériot</b> traverse la Manche en avion.</p>',
+      '<p>Grande Guerre : <b>Clémenceau</b> dirige la France à partir de 1917 (« le père la Victoire »). Les femmes remplacent les hommes au front : c\'est l\'arrière.</p>'
     ]
   });
 })();
