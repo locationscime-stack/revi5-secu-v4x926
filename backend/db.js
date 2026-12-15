@@ -107,6 +107,8 @@ function initSchema() {
   try { db.exec("ALTER TABLE profiles ADD COLUMN reward TEXT DEFAULT ''"); } catch (e) {}
   // migration : colonne lvl (niveau scolaire du profil) sur les profils existants
   try { db.exec("ALTER TABLE profiles ADD COLUMN lvl TEXT DEFAULT ''"); } catch (e) {}
+  // migration : colonne plan (offre souscrite : monthly/yearly/family) sur les paiements
+  try { db.exec("ALTER TABLE payments ADD COLUMN plan TEXT DEFAULT ''"); } catch (e) {}
 }
 
 module.exports = { db, initSchema, isPg };
