@@ -299,7 +299,7 @@ generic: {
       {q:'L’eau potable est une ressource :', opts:['précieuse et à préserver','infinie','éternelle'], a:0, e:'L’eau douce est rare : on l’économise.'}
     ]},
     {type:'fill', title:'À retenir', items:[
-      {s:'Une énergie {} se renouvelle rapidement (solde... soleil, vent, eau)', a:['renouvelable'], e:'Soleil, vent, eau : renouvelables.'},
+      {s:'Une énergie {} se renouvelle rapidement (soleil, vent, eau)', a:['renouvelable'], e:'Soleil, vent, eau : renouvelables.'},
       {s:'Le {} est une énergie fossile non renouvelable', a:['charbon'], e:'Charbon, pétrole, gaz : fossiles.'},
       {s:'Un {} mesure les séismes', a:['sismographe'], e:'Sismo = secousse.'},
       {s:'Les trois R : réduire, réutiliser, {}', a:['recycler'], e:'Recycler les déchets.'},
@@ -671,7 +671,7 @@ generic: {
               "ils sont égaux"
             ],
             "a": 0,
-            "e": "5 dixièmes > 45 centièmes ? Non : 4,50 > 4,45."
+            "e": "4,5 = 4,50 et 50 centièmes > 45 centièmes : 4,5 > 4,45."
           },
           {
             "q": "La moitié de 1, c'est :",
@@ -1276,4 +1276,53 @@ generic: {
   }
 }
   );
+})();
+
+/* ===== Enrichissement 6e vérifié (15/12/2026 — règle CONTENT_RULES.md) ===== */
+(function(){
+  var push = function(sec, items){
+    Object.keys(items).forEach(function(id){
+      var arr = window.DATA6[sec][id] = window.DATA6[sec][id] || [];
+      items[id].forEach(function(x){ if(arr.indexOf(x) === -1) arr.push(x); });
+    });
+  };
+  push('fiches', {
+    grammaire6: [
+      '<h2>Fiche — les pièges de la phrase</h2>',
+      '<p><b>Injonctive ou déclarative ?</b> « Tu vas à la gare » déclare ; « Va à la gare ! » ordonne (impératif, sans sujet).</p>',
+      '<p><b>CC ou COD ?</b> Le complément circonstanciel peut être supprimé : « Le chat dort sur le canapé » → « Le chat dort » reste correct. Le COD, non : « Elle lit un livre » → « Elle lit » change le sens.</p>',
+      '<p><b>Accord sujet-verbe</b> : le verbe s\'accorde toujours avec son sujet. « Les enfants (pluriel) jouent ». Piège : « Le tableau noir et la craie » = deux sujets → pluriel.</p>'
+    ],
+    decimaux6: [
+      '<h2>Fiche — réflexes de calcul</h2>',
+      '<p>Multiplier par 10, 100, 1 000 : la virgule part à droite (0,75 × 100 = 75). Diviser : à gauche (75 ÷ 100 = 0,75).</p>',
+      '<p>Multiplier par 0,5 = prendre la moitié (24 × 0,5 = 12). Multiplier par 0,1 = diviser par 10.</p>',
+      '<p><b>Encadrer</b> un décimal entre deux entiers : 3 &lt; 3,7 &lt; 4. Le nombre juste après la virgule dit quel entier est le plus proche (7 &gt; 5 → 4).</p>'
+    ],
+    tobe6: [
+      '<h2>Fiche — contractions et questions</h2>',
+      '<p>Formes contractées : I\'m, you\'re, he\'s, she\'s, it\'s, we\'re, they\'re. À l\'écrit, on préfère les formes contractées dans une phrase courante.</p>',
+      '<p>Questions avec mot interrogatif : <i>What is your name? Where are you from? How old are you? Who is she?</i> Réponse : jamais de contraction dans « Yes, I am » (jamais « Yes, I\'m »).</p>'
+    ],
+    vivant6: [
+      '<h2>Fiche — du réseau à la chaîne</h2>',
+      '<p>Un même animal mange souvent plusieurs proies et a plusieurs prédateurs : les chaînes alimentaires se croisent et forment un <b>réseau alimentaire</b>.</p>',
+      '<p><b>Régimes</b> : herbivore (plantes), carnivore (animaux), omnivore (les deux). Le décomposeur (champignons, bactéries) recycle la matière morte et referme le cycle.</p>'
+    ],
+    antiquite6: [
+      '<h2>Fiche — la démocratie athénienne, en vrai</h2>',
+      '<p>À Athènes (Ve siècle av. J.-C.), seuls les <b>citoyens</b> votent : des hommes adultes nés de parents athéniens. Femmes, esclaves et étrangers (métèques) en sont exclus : c\'est une démocratie limitée.</p>',
+      '<p>Les citoyens se réunissent sur l\'<b>Ecclésia</b> (colline de la Pnyx) pour voter les lois à main levée. Un tribunal et des tirages au sort complètent le système.</p>'
+    ],
+    prog6phychim: [
+      '<h2>Fiche — l\'eau et ses états</h2>',
+      '<p>À 0 °C, la glace fond (fusion) et l\'eau gèle (solidification). À 100 °C (au niveau de la mer), l\'eau bout (vaporisation) et la vapeur se refroidit en pluie (liquéfaction).</p>',
+      '<p><b>Conservation</b> : pendant un changement d\'état, la masse ne change pas (1 kg de glace donne 1 kg d\'eau). Seul le volume varie : la glace prend plus de place.</p>'
+    ],
+    prog6emc: [
+      '<h2>Fiche — voter, c\'est quoi ?</h2>',
+      '<p>Une élection se déroule en several étapes : candidatures, campagne, vote à bulletin secret, dépouillement et proclamation des résultats.</p>',
+      '<p>Le délégué de classe représente les élèves au conseil de classe et porte leurs idées : il agit pour l\'intérêt général, pas pour son avantage personnel.</p>'
+    ]
+  });
 })();
