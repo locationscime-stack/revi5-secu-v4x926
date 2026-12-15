@@ -627,7 +627,7 @@ function renderProfiles(){
     app().innerHTML = '<h1>Bienvenue sur Révi</h1>' +
       '<section class="exo auth-box">' +
       '<p class="s" style="text-align:center">Ta progression, tes Révi points et tes lectures, sauvegardés dans le cloud.</p>' +
-      '<button class="btn auth-apple" onclick="obAuthMsg()">🍎 Continuer avec Apple</button>' +
+      '<button class="btn auth-apple" onclick="obAuthMsg()"><svg class="auth-ic" viewBox="0 0 384 512" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.7-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.1q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-52.1-131.4c26.1-32.4 23.8-61.9 23-71.9-23 1.4-49.5 15.7-64.6 33.3-16.5 18.6-26.3 41.7-24.2 67.7 24.8 1.9 47.5-10.8 65.8-29.1z"/></svg> Continuer avec Apple</button>' +
       '<button class="btn auth-google" onclick="obAuthMsg()">🌐 Continuer avec Google</button>' +
       '<button class="btn sec" onclick="startOnboarding()">Créer un compte avec un email</button>' +
       '<div style="display:' + (window.__authMore === false ? 'block' : 'none') + ';margin-top:.8rem">' +
