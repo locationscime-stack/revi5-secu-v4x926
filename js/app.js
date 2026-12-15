@@ -740,7 +740,7 @@ function renderProfiles(){
   h += '<section class="exo" id="share-box"><h2>🔗 Partager Révi</h2>' +
   '<button class="btn sec" onclick="toggleShare()">Afficher le QR code</button>' +
   '<div id="share-qr" style="display:none;text-align:center;margin-top:.6rem">' +
-  '<img src="assets/qr-revi.svg?v=1" alt="Créer un compte Révi" style="width:220px;height:220px;background:#fff;border-radius:var(--radius)">' +
+  '<img src="assets/qr-revi.svg?v=2" alt="Créer un compte Révi" style="width:220px;height:220px;background:#fff;border-radius:var(--radius)">' +
   '<p class="s">Scanne le code pour créer un compte Révi</p></div></section>';
   app().innerHTML = h;
   window.newCaptcha();
