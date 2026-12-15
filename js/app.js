@@ -810,6 +810,7 @@ window.revi5Refresh = function(){
     .catch(function(){ return false; });
 };
 setInterval(window.revi5Refresh, 10 * 60 * 1000); // renouvellement toutes les 10 min (cookie access 15 min)
+document.addEventListener('visibilitychange', function(){ try { if(document.visibilityState === 'visible') window.revi5Refresh(); } catch(e){} }); // iOS : le timer est gele en arriere-plan, on renouvelle a la reprise
 window.acctLogin = function(){
   window.__lvlAtLogin = getLevel();
   var st = $('acct-status'); st.className = 'fb info show'; st.innerHTML = '⏳ Connexion…';
