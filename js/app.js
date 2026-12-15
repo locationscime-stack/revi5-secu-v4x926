@@ -693,7 +693,9 @@ function renderProfiles(){
     '<select id="rw-amount"><option value="5">5 €</option><option value="8">8 €</option><option value="10">10 €</option><option value="20">20 €</option></select>' +
     '' +
     '<button class="btn" onclick="buyPoints()">Acheter</button></div>' +
-    '<p class="fb ok show" style="text-align:left">✅ Déjà achetés : <b id="rw-bought">' + window.boughtPoints((act && act.lvl) || getLevel()) + ' Révi points</b> pour <b>' + esc(getRewardEnseigne()) + '</b></p></section>';
+    (window.boughtPoints((act && act.lvl) || getLevel()) > 0
+      ? '<p class="fb ok show" style="text-align:left">✅ Déjà achetés : <b id="rw-bought">' + window.boughtPoints((act && act.lvl) || getLevel()) + ' Révi points</b> pour <b>' + esc(getRewardEnseigne()) + '</b></p>'
+      : '') + '</section>';
   }
   // Compte parent (backend) — le code parental est SAISI par le parent, jamais écrit en dur dans le code
   if(window.__acctOK){
@@ -785,6 +787,7 @@ window.revi5Refresh = function(){
 };
 setInterval(window.revi5Refresh, 10 * 60 * 1000); // renouvellement toutes les 10 min (cookie access 15 min)
 window.acctLogin = function(){
+  window.__lvlAtLogin = getLevel();
   var st = $('acct-status'); st.className = 'fb info show'; st.innerHTML = '⏳ Connexion…';
   fetch(API_BASE + '/api/auth/login', { method: 'POST', credentials: 'include', headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ email: $('acct-email').value, password: $('acct-pass').value }) })
@@ -803,6 +806,7 @@ window.acctLogin = function(){
         lp.push(np); saveProfiles(lp);
         try { localStorage.setItem(LEVEL_KEY, np.lvl); } catch(e){}
         if(!getActiveProfile()) setActive(np.id);
+        if(np.lvl && np.lvl !== (window.__lvlAtLogin || getLevel())){ location.reload(); return; }
       }
       window.setBg();
       renderProfiles();
@@ -1413,10 +1417,12 @@ function reallyDeleteProfile(id){
   route();
 };
 window.selectProfile = function(id){
+  var _oldLvl = getLevel();
   setActive(id);
   window.refreshDrawer && window.refreshDrawer();
   window.setBg && window.setBg();
   var l = loadProfiles(); for(var i=0;i<l.length;i++){ if(l[i].id===id && l[i].lvl){ try{ localStorage.setItem(LEVEL_KEY, l[i].lvl); }catch(e){} break; } }
+  if(getLevel() !== _oldLvl){ location.reload(); return; }
   location.hash = '#/'; route();
 };
 window.logoutProfile = function(){
