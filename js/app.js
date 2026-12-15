@@ -949,6 +949,7 @@ function obMascot(){
   return '<div class="ob-mascot"><img src="logo-robot.svg?v=2" alt="Révi"><div class="ob-bubble">' + (OBQ[OB.step] || '') + '</div></div>';
 }
 function renderOnboarding(){
+  window.scrollTo(0,0);
   var h = '<div class="ob-wrap">' + obDots() + obMascot() + '<div class="ob-body">';
   if(OB.step > 1 && OB.step < 9) h += '<button class="btn sec ob-back" onclick="obBack()">← Retour</button>';
   if(OB.step === 1){
