@@ -1123,11 +1123,16 @@ function loadEvals(){ try { return JSON.parse(localStorage.getItem(evalsKey()) |
 function saveEvals(l){ try { localStorage.setItem(evalsKey(), JSON.stringify(l)); } catch(e){} }
 function isoLocal(ts){ var d = new Date(ts); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
 function evalSessions(dv){
-  var days = Math.ceil((new Date(dv + 'T23:59:59') - new Date()) / 86400000);
-  if(days < 1) return [];
+  /* Derniere revision la veille du jour J : les sessions s'etalent sur J-1 au plus tard. */
+  var today = new Date(); today.setHours(0,0,0,0);
+  var exam = new Date(dv + 'T00:00:00');
+  if(isNaN(exam.getTime())) return [];
+  var days = Math.round((exam - today) / 86400000); /* jours restants avant l'eval */
+  if(days < 1) return []; /* eval aujourd'hui ou passee : aucun retro-planning */
   var n = Math.min(7, days), out = [];
   for(var i=0;i<n;i++){
-    var dd = isoLocal(Date.now() + Math.round((i + 1) * days / n) * 86400000);
+    var off = (n === 1) ? (days - 1) : Math.round(i * (days - 1) / (n - 1)); /* de 0 (aujourd'hui) a days-1 (la veille) */
+    var dd = isoLocal(today.getTime() + off * 86400000);
     var diff = n === 1 ? 10 : Math.round(2 + 8 * i / (n - 1));
     out.push({ d: dd, diff: Math.max(2, Math.min(10, diff)), done: false });
   }
