@@ -22,8 +22,6 @@ body.quiet .brand-word-boost{display:inline}
 .footer{display:flex; flex-wrap:nowrap; justify-content:center; align-items:center; gap:.55rem; text-align:center; color:var(--muted); font-size:.78rem; padding:1.5rem .8rem; overflow:hidden}
 .footer-tag{margin:0; white-space:nowrap}
 .footer .footer-link{white-space:nowrap; flex:0 0 auto}
-.footer .footer-tag + .footer-link{margin-left:auto}
-.footer .footer-link + .footer-link{margin-left:auto}
 h1{font-size:1.95rem; font-weight:900; letter-spacing:-.02em; margin:.6rem 0} h2{font-size:1.4rem; font-weight:800; letter-spacing:-.01em; margin:1.3rem 0 .5rem}
 h3{font-size:1.1rem; font-weight:700; margin:1rem 0 .3rem}
 p{margin:.4rem 0}
