@@ -1093,6 +1093,111 @@ function renderEvalSubj(sid){
   } else { h += '<p class="s" style="text-align:center">Aucun sujet disponible dans cette matière pour l\'instant.</p>'; }
   app().innerHTML = h;
 }
+/* ---- Quizz libre : matiere + difficulte 0-10, questions piochees dans les cours ---- */
+window.QZ = { subj: '', diff: 5 };
+function subjName(id){ var S = window.DATA.subjects; for(var i=0;i<S.length;i++){ if(S[i].id === id) return S[i].name; } return id; }
+function renderQuizzMaker(){
+  var h = '<a class="back" href="#/">← Accueil</a><h1 class="banner">Faire un quizz</h1>';
+  h += '<section class="exo"><h2>Choisis ta matière</h2><div class="ob-grid">';
+  var S = window.DATA.subjects, any = false;
+  for(var i=0;i<S.length;i++){
+    if(!S[i].ready) continue; any = true;
+    var on = window.QZ.subj === S[i].id;
+    h += '<button class="ob-cell' + (on ? ' on' : '') + '" onclick="qzSubj(\'' + S[i].id + '\')"><span class="ob-ic">' + (OB_ICONS[S[i].id] || '📘') + '</span><span>' + esc(S[i].name) + '</span></button>';
+  }
+  h += '</div>';
+  if(!any) h += '<p class="s">Aucune matière disponible pour ton niveau.</p>';
+  h += '<h2>Difficulté : <b id="qz-diff-val">' + window.QZ.diff + '</b>/10</h2>' +
+    '<input type="range" id="qz-diff" min="0" max="10" value="' + window.QZ.diff + '" style="width:100%" oninput="qzDiff(this.value)">' +
+    '<p class="s" id="qz-diff-desc"></p>' +
+    '<p id="qz-msg" class="fb"></p>' +
+    '<button class="btn ob-go" onclick="qzStart()">Lancer le quizz</button></section>';
+  app().innerHTML = h;
+  qzDiff(window.QZ.diff);
+}
+window.qzSubj = function(id){ window.QZ.subj = id; renderQuizzMaker(); };
+window.qzDiff = function(v){
+  window.QZ.diff = parseInt(v, 10) || 0;
+  var el = $('qz-diff-val'); if(el) el.textContent = window.QZ.diff;
+  var d = $('qz-diff-desc');
+  if(d){
+    var t = ['Très facile — 5 questions courtes', 'Facile — 6 questions', 'Moyen — 7 questions', 'Costaud — 8 questions', 'Difficile — 9 questions', 'Expert — 10 questions'];
+    var q = window.QZ.diff <= 2 ? 0 : (window.QZ.diff <= 4 ? 1 : (window.QZ.diff <= 6 ? 2 : (window.QZ.diff <= 7 ? 3 : (window.QZ.diff <= 8 ? 4 : 5))));
+    d.textContent = t[q] + ' piochées dans les cours de ton niveau.';
+  }
+};
+function qzPool(subj){
+  var pool = [];
+  var mods = window.DATA.modules[subj] || [];
+  for(var m=0;m<mods.length;m++){
+    var g = window.DATA.generic[mods[m].id]; if(!g) continue;
+    for(var l=0;l<g.lists.length;l++){
+      if(g.lists[l].type !== 'choice') continue;
+      for(var q=0;q<g.lists[l].items.length;q++){
+        var it = g.lists[l].items[q];
+        if(it.q && it.opts && it.opts.length) pool.push(it);
+      }
+    }
+  }
+  return pool;
+}
+window.qzStart = function(){
+  var msg = $('qz-msg');
+  if(!window.QZ.subj){ msg.className = 'fb bad show'; msg.innerHTML = 'Choisis une matière.'; return; }
+  var pool = qzPool(window.QZ.subj);
+  if(pool.length < 3){ msg.className = 'fb bad show'; msg.innerHTML = 'Pas assez de questions dans cette matière pour l\'instant.'; return; }
+  var n = 5 + Math.round(window.QZ.diff / 2);
+  var rnd = Date.now() >>> 0, picked = [], guard = 0;
+  while(picked.length < Math.min(n, pool.length) && guard < 2000){
+    guard++;
+    rnd = (1103515245 * rnd + 12345) >>> 0;
+    var c = pool[rnd % pool.length], dup = false;
+    for(var d=0;d<picked.length;d++){ if(picked[d].q === c.q) dup = true; }
+    if(!dup) picked.push(c);
+  }
+  window.QZ.items = picked;
+  window.QZ.answers = {};
+  renderQuizzRun();
+};
+function renderQuizzRun(){
+  var items = window.QZ.items || [];
+  var h = '<a class="back" href="#/quizz">← Nouveau quizz</a><h1 class="banner">Quizz ' + esc(subjName(window.QZ.subj)) + '</h1>';
+  h += '<section class="exo"><p class="s">Difficulté ' + window.QZ.diff + '/10 — ' + items.length + ' questions. Première bonne réponse du jour dans cette matière : +2 Révi points.</p></section>';
+  for(var i=0;i<items.length;i++){
+    var it = items[i];
+    h += '<section class="exo"><p class="q">' + (i+1) + '. ' + esc(it.q) + '</p><div class="choice" id="qz-choice-' + i + '">';
+    for(var o=0;o<it.opts.length;o++){
+      h += '<button onclick="qzPick(' + i + ',' + o + ')">' + esc(it.opts[o]) + '</button>';
+    }
+    h += '</div><div class="fb" id="qz-fb-' + i + '"></div></section>';
+  }
+  h += '<section class="exo" id="qz-score"></section>';
+  app().innerHTML = h;
+}
+window.qzPick = function(i, o){
+  window.bumpAction();
+  var items = window.QZ.items || [], it = items[i];
+  if(!it || (window.QZ.answers || {})[i] !== undefined) return;
+  window.QZ.answers = window.QZ.answers || {};
+  window.QZ.answers[i] = o;
+  var wrap = $('qz-choice-' + i), buttons = wrap.querySelectorAll('button');
+  for(var b=0;b<buttons.length;b++){ buttons[b].className = (b === it.a) ? 'good' : ''; buttons[b].disabled = true; }
+  if(o !== it.a){ buttons[o].className += ' badpick'; }
+  var fb = $('qz-fb-' + i);
+  fb.className = 'fb ' + (o === it.a ? 'ok' : 'bad');
+  fb.innerHTML = (o === it.a ? 'Bravo ! ' : 'Raté — ') + (it.e || '');
+  if(o === it.a){
+    var isNew = addPoint('quizz' + window.QZ.subj + '.' + todayStr(), 2);
+    fb.innerHTML += isNew ? ' +2 Révi points !' : ' Points déjà gagnés aujourd\'hui dans cette matière.';
+  }
+  var ok = 0, done = 0;
+  for(var k=0;k<items.length;k++){
+    if(window.QZ.answers[k] !== undefined){ done++; if(window.QZ.answers[k] === items[k].a) ok++; }
+  }
+  var sc = $('qz-score');
+  sc.innerHTML = '<h2>' + ok + ' / ' + done + ' bonnes réponses</h2>' +
+    (done === items.length ? '<p>Quizz terminé ! Change de matière ou relance-en un.</p><a class="btn" href="#/quizz" style="display:inline-block;text-decoration:none">Nouveau quizz</a>' : '<p class="s">Continue, il reste ' + (items.length - done) + ' question(s).</p>');
+};
 window.obGoalUpd = function(){
   var moy = OB.moy || 12, goal = parseInt(($('ob-goal')||{}).value || moy, 10);
   var gap = goal - moy, el = $('ob-goal-recap'); if(!el) return;
@@ -1349,7 +1454,7 @@ function home(){
   if(_am){
     h += '<section class="exo menu-today"><h2>On fait quoi aujourd\'hui, ' + esc(_am.name) + ' ?</h2>' +
       '<div class="ob-grid">' +
-      '<a class="ob-cell" href="#/monquizz"><span class="ob-ic">🎮</span><span>Faire un quizz</span></a>' +
+      '<a class="ob-cell" href="#/quizz"><span class="ob-ic">🎮</span><span>Faire un quizz</span></a>' +
       '<a class="ob-cell" href="#/mesrevis"><span class="ob-ic">📸</span><span>Mes Révis</span></a>' +
       '<a class="ob-cell" href="#/eval"><span class="ob-ic">📅</span><span>Préparer une éval</span></a>' +
       '</div></section>';
@@ -1943,6 +2048,10 @@ function route(){
   if(parts[0] === 'lecture'){
     if(!getActiveProfile()){ renderProfiles(); return; } // indisponible en mode invité
     window.renderLecture(); return;
+  }
+  if(parts[0] === 'quizz'){
+    if(!getActiveId()){ renderProfiles(); return; }
+    renderQuizzMaker(); return;
   }
   if(parts[0] === 'eval'){
     if(!getActiveId()){ renderProfiles(); return; }
