@@ -1751,3 +1751,98 @@ generic: {
 }
   );
 })();
+
+
+/* ===== Enrichissement 5e vérifié (15/12/2026 — règle CONTENT_RULES.md : vérification web des points douteux ; faits contrôlés : séisme Myanmar 28/03/2025 M7,7 (USGS), Vésuve/Pompéi 79 apr. J.-C., Thanksgiving Plymouth 1621, Charlemagne couronné empereur en 800) ===== */
+(function(){
+  var push = function(sec, items){
+    Object.keys(items).forEach(function(id){
+      var arr = window.DATA[sec][id] = window.DATA[sec][id] || [];
+      items[id].forEach(function(x){ if(arr.indexOf(x) === -1) arr.push(x); });
+    });
+  };
+  push('fiches', {
+    triangles: [
+      '<h2>Pièges à connaître sur les triangles</h2>',
+      '<p><b>Inégalité triangulaire</b> : dans un triangle, chaque côté est <b>strictement plus petit</b> que la somme des deux autres. Ex. : 4,7 + 3,6 = 8,3 &lt; 9,5, donc le triangle 4,7 / 9,5 / 3,6 cm n’existe pas.</p>',
+      '<p><b>Somme des angles</b> : toujours exactement 180°. Un triangle ne peut donc jamais avoir deux angles droits (90° + 90° = 180°, il resterait 0°).</p>',
+      '<div class="tip"><b>Astuce</b> : triangle isocèle en A → les deux angles à la base sont égaux : (180 − angle au sommet) ÷ 2.</div>'
+    ],
+    relatifs5: [
+      '<h2>Calcul avec les nombres relatifs (5e)</h2>',
+      '<p><b>Addition</b> : mêmes signes → on ajoute les distances à zéro et on garde le signe. Signes contraires → on soustrait les distances à zéro et on prend le signe de la plus grande.</p>',
+      '<p><b>Soustraction</b> : soustraire un nombre, c’est <b>additionner son opposé</b> : 7 − (−3) = 7 + 3 = 10 ; 2 − 5 = 2 + (−5) = −3.</p>',
+      '<p><b>Distance à zéro</b> : |−8| = 8. Deux nombres opposés (ex. −4 et 4) ont la même distance à zéro mais des signes contraires.</p>',
+      '<div class="warn"><b>Attention :</b> « moins entre parenthèses » n’est pas « moins moins » par hasard : −(−5) = +5, car l’opposé de −5 est 5.</div>'
+    ],
+    propor5: [
+      '<h2>Proportionnalité : la boîte à outils (5e)</h2>',
+      '<p><b>Produit en croix</b> : si a/b = c/d alors a × d = b × c. C’est le réflexe pour trouver une valeur manquante dans un tableau.</p>',
+      '<p><b>Coefficient de proportionnalité</b> : on divise les nombres de la deuxième ligne par ceux de la première ; le résultat doit être le même partout.</p>',
+      '<p><b>Pourcentages</b> : prendre 15 % de 80 €, c’est multiplier par 15/100 : 80 × 0,15 = 12 €. Augmenter de 15 % : × 1,15. Diminuer de 15 % : × 0,85.</p>',
+      '<p><b>Échelle</b> : échelle 1/100 000 → 1 cm sur la carte représente 100 000 cm = 1 km en réalité.</p>'
+    ],
+    calcul5: [
+      '<h2>Priorités et distributivité (5e)</h2>',
+      '<p><b>Ordre des opérations</b> : 1) parenthèses ; 2) multiplication et division ; 3) addition et soustraction, de gauche à droite. Ex. : 3 + 4 × 2 = 3 + 8 = 11 (et non 14).</p>',
+      '<p><b>Développer</b> : k × (a + b) = k×a + k×b. Ex. : 7 × (10 + 3) = 70 + 21 = 91.</p>',
+      '<p><b>Factoriser</b> : k×a + k×b = k × (a + b). Ex. : 12 × 7 + 12 × 3 = 12 × (7 + 3) = 120.</p>',
+      '<div class="tip"><b>Astuce</b> : la division par 0 est impossible ; 0 divisé par n’importe quel nombre non nul vaut 0.</div>'
+    ],
+    unites: [
+      '<h2>Conversions : aires et volumes (5e)</h2>',
+      '<p><b>Longueurs</b> : chaque échelon vaut × 10 (1 m = 10 dm = 100 cm).</p>',
+      '<p><b>Aires</b> : chaque échelon vaut × 100 (1 m² = 100 dm² = 10 000 cm²). 1 hectare = 10 000 m².</p>',
+      '<p><b>Volumes</b> : chaque échelon vaut × 1000 (1 m³ = 1 000 dm³ = 1 000 L, car 1 dm³ = 1 L).</p>',
+      '<div class="warn"><b>Piège classique</b> : 4,5 m² = 45 000 cm² (× 10 000), pas 450. On multiplie deux dimensions, donc le facteur est au carré.</div>'
+    ],
+    angles: [
+      '<h2>Notions clés sur les angles (5e)</h2>',
+      '<p><b>Vocabulaire</b> : aigu (&lt; 90°), droit (90°), obtus (entre 90° et 180°), plat (180°).</p>',
+      '<p><b>Complémentaires</b> : somme = 90°. <b>Supplémentaires</b> : somme = 180°.</p>',
+      '<p><b>Opposés par le sommet</b> : deux droites sécantes forment des angles opposés par le sommet, toujours <b>égaux</b>.</p>',
+      '<p><b>Bissectrice</b> : demi-droite qui partage un angle en deux angles égaux (110° → 2 × 55°). Construction au compas.</p>'
+    ],
+    discours: [
+      '<h2>Discours direct / indirect : la concordance des temps</h2>',
+      '<p>Au style indirect, les paroles rapportées obéissent à des transformations : <b>présent → imparfait</b>, <b>« je » → « il/elle »</b>, <b>« te » → « lui »</b>, et les guillemets disparaissent.</p>',
+      '<p>Ex. : « Je suis fatigué » → Paul affirma qu’il <b>était</b> fatigué. « J’ai perdu mes clés » → Marie annonça qu’elle <b>avait perdu</b> ses clés.</p>',
+      '<div class="warn"><b>Attention :</b> le verbe introducteur à l’imparfait (disait, demandait) entraîne aussi le conditionnel : « Je viendrai » → Il disait qu’il <b>viendrait</b>.</div>'
+    ],
+    conjugaison: [
+      '<h2>Passé simple ou imparfait ?</h2>',
+      '<p><b>Imparfait</b> : description, habitude, arrière-plan (« Il faisait beau, les oiseaux chantaient »). Terminaisons : -ais, -ais, -ait, -ions, -iez, -aient.</p>',
+      '<p><b>Passé simple</b> : actions ponctuelles qui font avancer le récit (« Il <b>prit</b> son sac, il <b>vint</b>, il <b>vit</b> »).</p>',
+      '<p><b>Marqueurs utiles</b> : imparfait = toujours, chaque jour, pendant que ; passé simple = soudain, alors, puis, un beau jour.</p>',
+      '<div class="warn"><b>Attention :</b> le passé simple est un temps uniquement <b>écrit</b>. Il se conjugue à la 3e personne dans la quasi-totalité des récits.</div>'
+    ],
+    presente: [
+      '<h2>Present simple ou be + -ing ?</h2>',
+      '<p><b>Present simple</b> : habitudes et vérités générales. Marqueurs : <i>every day, usually, always, never</i>. 3e pers. sing. : <b>-s</b> (she works). Négation : don’t / doesn’t.</p>',
+      '<p><b>Present continuous</b> (be + -ing) : action en cours maintenant ou période actuelle. Marqueurs : <i>now, at the moment, today, Look!</i></p>',
+      '<p>Ex. : I <b>play</b> football every Saturday (habitude) / I <b>am playing</b> football now (en cours).</p>',
+      '<div class="tip"><b>Astuce</b> : verbes d’état (like, know, want, believe) ne se mettent presque jamais au continuous : « I want », pas « I am wanting ».</div>'
+    ],
+    colores: [
+      '<h2>Los colores : l’accord en espagnol</h2>',
+      '<p>Les couleurs s’accordent en <b>genre et en nombre</b> avec le nom : una casa <b>blanca</b>, unos coches <b>rojos</b>.</p>',
+      '<p>Couleurs invariables (terminent par une consonne ou -e) : <i>azul, gris, verde, marrón</i> → unos zapatos <b>azules</b> (seul le pluriel change).</p>',
+      '<p>Vocabulaire de base : rojo (rouge), azul (bleu), verde (vert), amarillo (jaune), negro (noir), blanco (blanc), naranja (orange).</p>',
+      '<div class="warn"><b>Attention :</b> « naranja » et « marrón » restent invariables au féminin : una camiseta naranja.</div>'
+    ],
+    geophono: [
+      '<h2>Séismes et volcans : l’essentiel (5e)</h2>',
+      '<p><b>Séisme</b> : rupture brutale des roches en profondeur, libérant une énergie mesurée en <b>magnitude</b> (échelle de Richter, ouverte). La magnitude ne dépend pas du lieu d’observation, contrairement à l’intensité des dégâts.</p>',
+      '<p>Exemple vérifié : le 28 mars 2025, séisme de <b>magnitude 7,7</b> au Myanmar, à 10 km de profondeur, ressenti jusqu’à Bangkok (~800 km).</p>',
+      '<p><b>Volcans rouges</b> (effusifs) : lave fluide (1 000 à 1 200 °C), coulées, peu de victimes. <b>Volcans gris</b> (explosifs) : lave visqueuse (800 à 1 000 °C), panaches de cendres, nuées ardentes, très dangereux.</p>',
+      '<p><b>Pierre ponce</b> : roche volcanique pleine de bulles de gaz figées, si légère qu’elle flotte sur l’eau.</p>'
+    ],
+    prog5histgeo: [
+      '<h2>Moyen Âge : repères sûrs (5e)</h2>',
+      '<p><b>496</b> : baptême de Clovis à Reims (roi des Francs converti au christianisme).</p>',
+      '<p><b>800</b> : Charlemagne est couronné <b>empereur</b> à Rome par le pape Léon III : fondation de l’Empire carolingien.</p>',
+      '<p><b>Féodalité</b> : société organisée autour de liens vassaliques (hommage, fief). Les <b>serfs</b> cultivent la terre du seigneur et ne sont pas libres ; les vilains sont paysans libres mais soumis aux obligations seigneuriales.</p>',
+      '<div class="tip"><b>Repère méthode</b> : une date en histoire ne s’apprend jamais seule, mais reliée à un personnage et à une conséquence (496 → Clovis → christianisation du royaume franc).</div>'
+    ]
+  });
+})();
