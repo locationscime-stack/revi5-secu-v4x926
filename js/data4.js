@@ -1364,3 +1364,85 @@ daily: { bonus: 2, items: [
 }
   );
 })();
+
+
+/* ===== Enrichissement 4e vérifié (15/12/2026 — règle CONTENT_RULES.md : audit complet du fichier, faits contrôlés : Louis XVI exécuté le 21/01/1793, Terreur Robespierre 1793-1794, coup d’État du 18 Brumaire 1799, DDHC 26/08/1789, triplets pythagoriciens recalculés) ===== */
+(function(){
+  var push = function(sec, items){
+    Object.keys(items).forEach(function(id){
+      var arr = window.DATA4[sec][id] = window.DATA4[sec][id] || [];
+      items[id].forEach(function(x){ if(arr.indexOf(x) === -1) arr.push(x); });
+    });
+  };
+  push('fiches', {
+    pythagore: [
+      '<h2>Pièges Pythagore (4e)</h2>',
+      '<p><b>Réciproque</b> : si BC² = AB² + AC², alors le triangle est rectangle. C’est ainsi qu’on <b>prouve</b> qu’un triangle est rectangle (jamais avec le simple théorème).</p>',
+      '<p><b>Triplets à connaître</b> : 3-4-5, 5-12-13, 7-24-25, 8-15-17, 9-40-41 (et leurs multiples : 6-8-10, 9-12-15...).</p>',
+      '<div class="warn"><b>Attention :</b> l’hypoténuse est le côté <b>opposé à l’angle droit</b>, donc le plus grand. Si le triangle est rectangle en A, l’hypoténuse est BC, jamais AB ou AC.</div>',
+      '<p><b>Rédaction type</b> : « ABC est rectangle en A, donc d’après le théorème de Pythagore : BC² = AB² + AC² = ... = ... ; donc BC = √... = ... cm. »</p>'
+    ],
+    puissances: [
+      '<h2>Puissances : les règles et les pièges (4e)</h2>',
+      '<p><b>a<sup>m</sup> × a<sup>n</sup> = a<sup>m+n</sup></b> (on additionne les exposants) ; <b>a<sup>m</sup> / a<sup>n</sup> = a<sup>m−n</sup></b> ; <b>(a<sup>m</sup>)<sup>n</sup> = a<sup>m×n</sup></b>.</p>',
+      '<p><b>Puissances de 10</b> : 10<sup>n</sup> = 1 suivi de n zéros ; 10<sup>−n</sup> = 0,000...01 (n chiffres après la virgule). Multiplier par 10<sup>3</sup> décale la virgule de 3 rangs vers la droite.</p>',
+      '<div class="warn"><b>Piège classique</b> : 2<sup>3</sup> × 2<sup>2</sup> = 2<sup>5</sup> = 32, <b>pas</b> 4<sup>5</sup>. Et 2<sup>3</sup> + 2<sup>2</sup> ne se simplifie pas : 8 + 4 = 12.</div>',
+      '<p><b>Écriture scientifique</b> : a × 10<sup>n</sup> avec 1 ≤ a &lt; 10. Ex. : 45 000 = 4,5 × 10<sup>4</sup> ; 0,0027 = 2,7 × 10<sup>−3</sup>.</p>'
+    ],
+    fractions: [
+      '<h2>Fractions : les quatre opérations (4e)</h2>',
+      '<p><b>Addition/soustraction</b> : même dénominateur obligatoire. a/b + c/d = (ad + cb)/(bd) ou via un dénominateur commun plus petit.</p>',
+      '<p><b>Multiplication</b> : on multiplie haut avec haut, bas avec bas : a/b × c/d = ac/bd. Pas besoin de même dénominateur. Simplifier <b>avant</b> de multiplier.</p>',
+      '<p><b>Division</b> : multiplier par l’<b>inverse</b> : a/b ÷ c/d = a/b × d/c.</p>',
+      '<div class="warn"><b>Piège</b> : 1/2 + 1/3 = 5/6 (dénominateur commun 6), <b>pas</b> 2/5. Ne jamais additionner les numérateurs et dénominateurs entre eux.</div>'
+    ],
+    subordonnees: [
+      '<h2>Propositions subordonnées (4e)</h2>',
+      '<p><b>Subordonnée relative</b> : introduite par un pronom relatif (qui, que, quoi, dont, où). Ex. : « Le livre <b>que je lis</b> est passionnant. » Elle complète un nom.</p>',
+      '<p><b>Subordonnée conjonctive</b> : introduite par une conjonction (que, quand, parce que, si...). Ex. : « Je pense <b>que tu as raison</b>. »</p>',
+      '<p><b>Subordonnée interrogative indirecte</b> : « Je me demande <b>si tu viendras</b>. »</p>',
+      '<div class="tip"><b>Méthode</b> : une subordonnée ne peut pas être déplacée seule ; elle dépend d’une proposition principale. Le verbe conjugué de la subordonnée a son propre sujet.</div>'
+    ],
+    figures: [
+      '<h2>Figures de style (4e) : les reconnaître</h2>',
+      '<p><b>Comparaison</b> : avec un outil (comme, tel que, semblable à). « Rapide <b>comme</b> l’éclair. »</p>',
+      '<p><b>Métaphore</b> : sans outil. « Cet homme est un renard. »</p>',
+      '<p><b>Personnification</b> : attribuer des traits humains. « Le vent <b>chante</b> sous la porte. »</p>',
+      '<p><b>Hyperbole</b> : exagération. « Je te l’ai dit mille fois. » <b>Anaphore</b> : répétition en début de phrase.</p>',
+      '<div class="tip"><b>Réflexe</b> : chercher d’abord un outil de comparaison → comparaison ; s’il n’y en a pas mais qu’un sens figuré rapproche deux réalités → métaphore.</div>'
+    ],
+    london: [
+      '<h2>London : comparatifs et superlatifs (4e)</h2>',
+      '<p><b>Courts</b> : tall → taller → the tallest. <b>Longs</b> : famous → more famous → the most famous.</p>',
+      '<p><b>Irréguliers</b> : good → better → the best ; bad → worse → the worst ; far → further → the furthest.</p>',
+      '<p><b>Pièges d’orthographe</b> : big → bi<b>gg</b>er (consonne doublée) ; easy → eas<b>i</b>er (y → i).</p>',
+      '<p><b>Than</b> accompagne le comparatif (bigger than), <b>the</b> accompagne le superlatif (the biggest).</p>'
+    ],
+    familia: [
+      '<h2>La familia : possessifs et vocabulaire (4e)</h2>',
+      '<p><b>Possessifs</b> : mi/mis (mon/mes), tu/tus, su/sus, nuestro/a/os/as, vuestro/a/os/as. Accord avec la <b>chose possédée</b> : mis padres, mi madre.</p>',
+      '<p><b>Vocabulaire</b> : el padre, la madre, el hermano, la hermana, el abuelo, la abuela, el tío, la tía, el primo, la prima.</p>',
+      '<div class="warn"><b>Attention :</b> en espagnol, « hermana » s’écrit avec <b>h</b> muette ; « los padres » peut signifier « les parents » (père + mère).</div>'
+    ],
+    ciudad: [
+      '<h2>La ciudad : il y a / négation (4e)</h2>',
+      '<p><b>Hay</b> (= il y a) est invariable : « En mi ciudad <b>hay</b> un museo ». Négation : « <b>No hay</b> ningún parque ».</p>',
+      '<p><b>Vocabulaire</b> : la calle (la rue), la plaza, el museo, el parque, la biblioteca, el hospital, la estación de tren, el ayuntamiento (la mairie).</p>',
+      '<p><b>Où ?</b> : « ¿Dónde está...? » → « Está en la calle... ». Estar (pas ser) pour la localisation.</p>'
+    ],
+    digestion: [
+      '<h2>Système digestif (4e) : l’essentiel</h2>',
+      '<p><b>Trajet</b> : bouche → pharynx → œsophage → estomac → intestin grêle → gros intestin → anus.</p>',
+      '<p><b>Deux types de transformation</b> : mécanique (dents, brassage de l’estomac) et chimique (enzymes digestives qui découpent les grosses molécules en nutriments).</p>',
+      '<p><b>Absorption</b> : les nutriments (glucose, acides aminés...) passent dans le sang au niveau de l’<b>intestin grêle</b>, grâce aux villosités qui augmentent la surface d’échange.</p>',
+      '<p><b>Rôle du gros intestin</b> : réabsorber l’eau et former les selles.</p>'
+    ],
+    revolution: [
+      '<h2>Révolution française : repères sûrs (4e)</h2>',
+      '<p><b>1789</b> : états généraux (5 mai), prise de la Bastille (14 juillet), abolition des privilèges (nuit du 4 août), Déclaration des droits de l’homme et du citoyen (26 août).</p>',
+      '<p><b>1792</b> : proclamation de la Première République (21 septembre). <b>1793</b> : exécution de Louis XVI (21 janvier) ; début de la Terreur (Robespierre et le Comité de salut public, jusqu’en juillet 1794).</p>',
+      '<p><b>1799</b> : coup d’État du 18 Brumaire (Bonaparte) : fin de la Révolution.</p>',
+      '<div class="tip"><b>Méthode</b> : relier chaque date à un acteur et une conséquence (14/07/1789 → le peuple parisien → symbole de la fin de l’arbitraire royal, jour férié depuis 1880).</div>'
+    ]
+  });
+})();
