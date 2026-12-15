@@ -805,10 +805,15 @@ window.acctLogin = function(){
     .catch(function(e){ st.className = 'fb bad show'; st.innerHTML = '❌ ' + e.message; });
 };
 window.acctLogout = function(){
-  localStorage.removeItem('revi5-refresh');
-  fetch(API_BASE + '/api/auth/logout', { method: 'POST', credentials: 'include', headers: { 'Content-Type': 'application/json' }, body: '{}' }).finally(function(){
-    window.__acctOK = false; renderProfiles();
-  });
+  try { localStorage.removeItem('revi5-refresh'); } catch(e){}
+  window.__acctOK = false;
+  setActive('');
+  try { localStorage.removeItem(LEVEL_KEY); } catch(e){}
+  window.refreshDrawer && window.refreshDrawer();
+  window.setBg && window.setBg();
+  refreshChip();
+  location.hash = '#/profil'; route();
+  fetch(API_BASE + '/api/auth/logout', { method: 'POST', credentials: 'include', headers: { 'Content-Type': 'application/json' }, body: '{}' }).catch(function(){});
 };
 window.acctRegister = function(){
   var st = $('acct-status'); st.className = 'fb info show'; st.innerHTML = '⏳ Création du compte…';
