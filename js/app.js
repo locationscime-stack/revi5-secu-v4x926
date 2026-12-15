@@ -1240,7 +1240,7 @@ window.qzPick = function(i, o){
   }
   var sc = $('qz-score');
   sc.innerHTML = '<h2>' + ok + ' / ' + done + ' bonnes réponses</h2>' +
-    (done === items.length ? '<p>Quizz terminé ! Change de matière ou relance-en un.</p><a class="btn" href="#/quizz" style="display:inline-block;text-decoration:none">Nouveau quizz</a>' : '<p class="s">Continue, il reste ' + (items.length - done) + ' question(s).</p>');
+    (done === items.length ? '<p>Quizz terminé ! Change de matière ou relance-en un.</p><button class="btn" onclick="quizzNext()">Nouveau quizz</button>' : '<p class="s">Continue, il reste ' + (items.length - done) + ' question(s).</p>');
 };
 function renderEvalPlan(sid, modId){
   var M = window.DATA.modules[sid] || [], m = null;
