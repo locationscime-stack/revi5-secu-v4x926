@@ -745,7 +745,7 @@ function renderProfiles(){
   '<img src="assets/qr-revi.svg?v=2" alt="Créer un compte Révi" style="width:220px;height:220px;background:#fff;border-radius:var(--radius)">' +
   '<p class="s">Scanne le code pour créer un compte Révi</p></div></section>';
   var _cp = getActiveProfile();
-  if(_cp){
+  if(_cp && window.__acctOK){
     var _LV = [['3','3e'],['4','4e'],['5','5e'],['6','6e'],['cm2','CM2']];
     h += '<section class="exo" id="lvl-box"><h2>🎓 Ta classe</h2>' +
     '<p class="s">Toutes les classes sont accessibles gratuitement : 3 quizz, 1 Mes Révi et 1 éval par jour. Premium : sans limite.</p>' +
@@ -767,7 +767,7 @@ function renderProfiles(){
     .then(function(){
       window.__acctOK = true;
       window.loadPremium(); // APRÈS le refresh : cookie frais, le statut Premium se vérifie toujours
-      if(!prevAcct && (window.location.hash === '#/profil' || !location.hash)) renderProfiles();
+      if((window.location.hash === '#/profil' || !location.hash) && !prevAcct) renderProfiles();
     })
     .catch(function(){ window.__acctOK = false; });
   if(window.__acctOK){ window.loadPremium(); }
@@ -801,6 +801,7 @@ window.freeBlock = function(kind, msgEl){
 window.changeLvl = function(l){
   var ok = { '3':1, '4':1, '5':1, '6':1, 'cm2':1 };
   if(!ok[l]) return;
+  if(!window.__acctOK){ alert('Connecte-toi à ton compte pour changer de classe.'); return; }
   var pid = getActiveId(), list = loadProfiles();
   for(var i=0;i<list.length;i++){ if(list[i].id === pid) list[i].lvl = l; }
   saveProfiles(list);
