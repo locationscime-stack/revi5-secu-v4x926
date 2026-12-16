@@ -2450,6 +2450,19 @@ try {
     }
   }
 } catch(e){}
+/* ---- Sortie du Mode Daron : retour au programme du profil actif ---- */
+window.daronExit = function(){
+  var p = getActiveProfile();
+  setLevel((p && p.lvl) || 'cm2');
+};
+setInterval(function(){
+  try {
+    if(getLevel() !== 'daron') return;
+    var ap = document.getElementById('app');
+    if(!ap || document.getElementById('daron-exit')) return;
+    ap.insertAdjacentHTML('beforeend', '<p id="daron-exit" style="text-align:center;margin:1.2rem 0"><button class="btn sec" onclick="daronExit()">🚪 Sortie des Darons</button></p>');
+  } catch(e){}
+}, 900);
 
 /* ---------- auto-refresh : toujours la derniere version ---------- */
 try {
