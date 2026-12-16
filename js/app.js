@@ -1,5 +1,5 @@
 (function(){
-var R5_VERSION = '2026-12-16.3';
+var R5_VERSION = '2026-12-16.4';
 window.R5_VERSION = R5_VERSION;
 var PRONOUNS = ['je','tu','il/elle','nous','vous','ils/elles'];
 var PROFILES_KEY = 'revi5-profiles-v1';
@@ -65,6 +65,7 @@ var REV_THEMES = {
   mesrevis: { bg: '#e9eddc', bar: '#5f7a1f' },
   eval:     { bg: '#ddf0ee', bar: '#0d9488' },
   creatif:  { bg: '#fbe5ef', bar: '#db2777' },
+  lecture:  { bg: '#eef4ff', bar: '#2563eb' },
   defaut:   { bg: '#f4f5fb', bar: '#4f46e5' }
 };
 window.setBg = function(){
@@ -74,6 +75,7 @@ window.setBg = function(){
   if(!getActiveProfile()) th = REV_THEMES.login;
   else if(p0 === '') th = REV_THEMES.home;
   else if(p0 === 'quizz' || p0 === 'monquizz') th = REV_THEMES.quizz;
+  else if(p0 === 'lecture') th = REV_THEMES.lecture;
   else if(p0 === 'mesrevis') th = REV_THEMES.mesrevis;
   else if(p0 === 'eval') th = REV_THEMES.eval;
   else if(p0 === 'creatif') th = REV_THEMES.creatif;
