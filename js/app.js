@@ -1,5 +1,5 @@
 (function(){
-var R5_VERSION = '2026-12-16.13';
+var R5_VERSION = '2026-12-16.14';
 window.R5_VERSION = R5_VERSION;
 var PRONOUNS = ['je','tu','il/elle','nous','vous','ils/elles'];
 var PROFILES_KEY = 'revi5-profiles-v1';
@@ -741,7 +741,7 @@ function renderProfiles(){
   // Pas de compte de paiement : uniquement l'abonnement et les Révi points (si profil actif)
   if(connected){
   h += '<section class="exo" id="premium-box"><h2>⭐ Révi Premium</h2>' +
-    '<p class="s">290 fiches de cours et d\'exercices, du CM2 à la 3e, Révi Créatif illimité et Lecture adaptée sans limites.</p>' +
+    '<p class="s">290 fiches de cours et d\'exercices, du CM2 à la 3e, autant de Révi Créatifs et de Lectures adaptées que tu veux.</p>' +
     '<p class="fb info show" id="premium-status">Vérification du statut…</p>' +
     '<div class="row" style="flex-wrap:wrap;gap:.4rem">' +
     '<button class="btn" id="premium-buy-monthly" onclick="buyPremium(\'monthly\')">Mensuel — 4,99 €/mois</button>' +
@@ -1132,7 +1132,7 @@ function renderOnboarding(){
       '<button class="btn ob-go" onclick="obFinish()">Créer mon compte</button>';
   } else {
     h += '<div class="ob-sell">290 fiches de cours et d\'exercices du CM2 à la 3e.</div>' +
-      '<div class="ob-sell">Révi Créatif illimité et Lecture adaptée sans limites.</div>' +
+      '<div class="ob-sell">Autant de Révi Créatifs et de Lectures adaptées que tu veux.</div>' +
       '<div class="ob-sell" style="color:var(--primary)"><b>4,99 €/mois</b> ou <b>39,99 €/an</b> (3,33 €/mois) — <b>7 jours offerts</b>, sans carte.</div>' +
       '<button class="btn ob-go" onclick="buyPremium(\'monthly\')">Passer Premium — 4,99 €/mois</button>' +
       '<button class="btn sec" onclick="buyPremium(\'yearly\')">Annuel — 39,99 €/an</button>' +
