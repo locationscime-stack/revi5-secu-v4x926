@@ -257,6 +257,25 @@ npm run dev
 
 **Lecture adaptée (dyslexie)** : OCR serveur → mode Lecture (syllabes, TTS) ; fiche LLM débloquée après 80 % de lecture.
 
+## v5.x — Session du 16/12/2026 (front v144–v151)
+
+**Lecture adaptée + Révi Calm réactivés** :
+- Route `#/lecture` active (profil requis) ; entrée « Lecture adaptée » dans le menu déroulant uniquement (pas sur l'accueil), avec mini-logo SVG dédié (assets/logo-lecture.svg).
+- Thème dédié page lecture (bleu #2563eb) : bandeau, bouton menu et panneau accordés via setBg().
+- Voix TTS au choix Femme / Homme (localStorage revi5-tts-voice), lecture par phrases (plus fluide), sélecteur 🎙️ dans la barre Mode Lecture.
+- Lectures sauvegardées : boutons icônes 📂 ouvrir / 🗑️ supprimer intégrés dans le bloc.
+
+**Révi Boost renommé « Révi Calm »** partout (header, tiroir, messages) : mode noir et blanc sans son, bouton ON/OFF dans le menu déroulant, désactivé à chaque rechargement.
+
+**Règle immuable des couleurs de boutons** (figée en fin de css/style.css) :
+- Bouton violet (dégradé Révi) → écriture et icônes blanches.
+- Bouton clair .sec (fond blanc) → écriture et icôs noires #1e1e1e.
+- Exceptions : Apple (noir/blanc), Google (blanc/noir).
+
+**Pied de page épuré** : la version seule reste en footer global ; la devise « Réviser Malin, réviser partout. » puis les boutons FAQ / Qui sommes-nous ? / Confidentialité (empilés, centrés, texte noir) n'apparaissent que sur la page profil/connexion et l'écran de création de compte. Footers de faq.html et about.html épurés pareil.
+
+**Versions** : app.js?v=151, style.css?v=59, lecture.js?v=12, index.html v151.
+
 ## Ajouter un module
 
 Tout le contenu est dans `js/data.js` (5e), `js/data4.js` (4e) et `js/data_daron.js` (Daron) : ajouter une entrée dans `modules`, `fiches`, `lessons` et `generic` (ou `exos`) du niveau concerné.
