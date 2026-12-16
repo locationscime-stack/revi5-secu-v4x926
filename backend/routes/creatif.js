@@ -1,6 +1,6 @@
 // routes/creatif.js — PROXY SÉCURISÉ vers l'API Mistral (Révi Créatif)
 // La clé API reste côté serveur. Le client envoie la photo, reçoit du JSON SANITISÉ.
-// Gratuit : 3 analyses par semaine. Premium : illimité.
+// Gratuit : 3 analyses par semaine. Premium : autant que tu veux.
 'use strict';
 const express = require('express');
 const rateLimit = require('express-rate-limit');
@@ -12,12 +12,12 @@ const { sanitizeCoursData } = require('../sanitize');
 const router = express.Router();
 const upload = multer({ limits: { fileSize: 8 * 1024 * 1024 } }); // 8 Mo max
 
-// Rate-limit : gratuit = N analyses par SEMAINE, premium = illimité
+// Rate-limit : gratuit = N analyses par SEMAINE, premium = autant que voulu
 const FREE = parseInt(process.env.FREE_ANALYSES_PER_WEEK || '3', 10);
 const iaLimit = rateLimit({
   windowMs: 7 * 24 * 3600 * 1000, // fenêtre glissante de 7 jours
   max: (req) => isPremium(req) ? 1000 : FREE,
-  message: { error: 'Limite de 3 analyses gratuites atteinte pour cette semaine (passe Premium pour illimité).' }
+  message: { error: 'Limite de 3 analyses gratuites atteinte pour cette semaine (passe Premium pour en créer autant que tu veux).' }
 });
 
 function isPremium(req) {
