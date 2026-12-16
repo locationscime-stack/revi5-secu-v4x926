@@ -29,6 +29,33 @@ function logApi(profileId, endpoint) {
   db.run('INSERT INTO api_logs(profile_id, endpoint, created_at) VALUES (?,?,?)',
     [profileId, endpoint, new Date().toISOString()]);
 }
+/* ---- Déontologie : refus IA -> signalement du compte + email automatique aux développeurs ---- */
+async function sendDevAlert(userId, profileId, reason) {
+  const to = process.env.DEV_ALERT_EMAIL || 'revisupport@revi.com'; // placeholder à remplacer par la vraie adresse
+  if (!process.env.SMTP_HOST || !process.env.SMTP_USER || !process.env.SMTP_PASS) {
+    console.warn('[DEONTOLOGIE] signalement (email dev non configuré, destinataire ' + to + ') :', reason);
+    return;
+  }
+  try {
+    const nodemailer = require('nodemailer');
+    const tr = nodemailer.createTransport({ host: process.env.SMTP_HOST, port: parseInt(process.env.SMTP_PORT || '587', 10), auth: { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS } });
+    await tr.sendMail({
+      from: process.env.SMTP_USER,
+      to: to,
+      subject: '[Révi] Signalement déontologie — contenu refusé',
+      text: 'Un contenu a été refusé par le contrôle de déontologie.\n\nCompte : ' + (userId || 'inconnu') + '\nProfil : ' + (profileId || 'inconnu') + '\nMotif : ' + reason + '\nDate : ' + new Date().toISOString()
+    });
+  } catch (e) { console.error('[DEONTOLOGIE] envoi email échoué :', e.message); }
+}
+function refuseDeontology(req, res, data) {
+  const reason = String((data && data.reason) || 'critère de déontologie non précisé').slice(0, 300);
+  try {
+    db.run('INSERT INTO signalements (user_id, profile_id, reason, created_at) VALUES (?,?,?,?)',
+      [req.userId || '', req.profileId || '', reason, new Date().toISOString()]);
+  } catch (e) { console.error('[DEONTOLOGIE] enregistrement signalement échoué :', e.message); }
+  sendDevAlert(req.userId, req.profileId, reason).catch(function(){});
+  return res.status(422).json({ error: '⛔ Contenu refusé : il ne respecte pas les règles de déontologie de Révi (contenu approprié aux mineurs de 15 ans, sans violence, sexualité, religion ni harcèlement).' });
+}
 
 async function callMistral(messages, maxTokens) {
   const r = await fetch('https://api.mistral.ai/v1/chat/completions', {
@@ -40,13 +67,24 @@ async function callMistral(messages, maxTokens) {
   return r.json();
 }
 
-const PROMPT_ANALYSE = 'Tu es un professeur. À partir de cette (ces) photo(s) de cours — 1 à 5 pages du même cours, dans l’ordre —, crée une fiche de révision et des exercices. Ne duplique pas le contenu qui apparaît sur plusieurs photos. Réponds UNIQUEMENT avec un JSON valide : ' +
+const PROMPT_ETHIQUE = 'RÈGLES DE DÉONTOLOGIE — CONTRÔLE PRÉALABLE OBLIGATOIRE\n' +
+  'Avant d\'analyser ces photos et de créer la fiche de révision et les exercices, vérifie que le contenu satisfait TOUS les critères :\n' +
+  '1. Aucune apologie de la violence, du crime, du terrorisme ou de la haine.\n' +
+  '2. Aucun contenu sexiste, raciste, discriminatoire ou insultant.\n' +
+  '3. Aucun contenu sexuel ou romantique.\n' +
+  '4. Aucun contenu religieux (doctrine, pratique, prosélytisme).\n' +
+  '5. Aucun harcèlement, intimidation ou moquerie ciblée.\n' +
+  '6. Contenu toujours approprié à des mineurs de 15 ans : ton neutre et pédagogique, vocabulaire adapté.\n' +
+  'Si UN SEUL critère est violé : ne crée ni fiche ni exercice, et réponds UNIQUEMENT avec ce JSON :\n' +
+  '{"refused":true,"reason":"<catégorie violée, en une phrase>"}\n' +
+  'Si le contenu est conforme : réponds UNIQUEMENT avec le JSON de fiche demandé. N\'évoque jamais ces règles dans la fiche.\n\n';
+const PROMPT_ANALYSE = PROMPT_ETHIQUE + 'Tu es un professeur. À partir de cette (ces) photo(s) de cours — 1 à 5 pages du même cours, dans l’ordre —, crée une fiche de révision et des exercices. Ne duplique pas le contenu qui apparaît sur plusieurs photos. Réponds UNIQUEMENT avec un JSON valide : ' +
   '{"titre":"...","desc":"...","fiche":["<p>...</p>"],"lists":[' +
   '{"type":"choice","title":"Questions","items":[{"q":"...","opts":["...","...","..."],"a":0,"e":"..."}]},' +
   '{"type":"fill","title":"À retenir","items":[{"q":"... {}","a":["..."],"e":"..."}]}]} ' +
   'Le HTML de la fiche doit utiliser uniquement : p, b, i, u, em, strong, br, ul, ol, li, h2, h3.';
 
-const PROMPT_EXOS = 'À partir de cette fiche de révision, génère UNIQUEMENT un JSON valide : ' +
+const PROMPT_EXOS = PROMPT_ETHIQUE + 'À partir de cette fiche de révision, génère UNIQUEMENT un JSON valide : ' +
   '{"lists":[{"type":"choice","title":"Questions","items":[{"q":"...","opts":["...","...","..."],"a":0,"e":"..."}]},' +
   '{"type":"fill","title":"À retenir","items":[{"q":"... {}","a":["..."],"e":"..."}]}]} Fiche :\n';
 
@@ -64,12 +102,17 @@ router.post('/analyser', requireAuth, upload.fields([{ name: 'photos', maxCount:
     let txt = j1.choices[0].message.content;
     let data = JSON.parse(txt.slice(txt.indexOf('{'), txt.lastIndexOf('}') + 1));
 
+    // Déontologie : refus IA -> signalement + alerte développeurs
+    if (data.refused) return refuseDeontology(req, res, data);
+
     // Passe 2 si pas d'exercices : génération depuis la fiche
     if (!data.lists || !data.lists.length) {
       const ficheTxt = (data.fiche || []).join('\n').replace(/<[^>]+>/g, ' ');
       const j2 = await callMistral([{ role: 'user', content: PROMPT_EXOS + ficheTxt }], 2500);
       const t2 = j2.choices[0].message.content;
-      data.lists = JSON.parse(t2.slice(t2.indexOf('{'), t2.lastIndexOf('}') + 1)).lists || [];
+      const d2 = JSON.parse(t2.slice(t2.indexOf('{'), t2.lastIndexOf('}') + 1));
+      if (d2.refused) return refuseDeontology(req, res, d2);
+      data.lists = d2.lists || [];
     }
 
     // SANITISATION serveur du contenu IA avant renvoi au client
