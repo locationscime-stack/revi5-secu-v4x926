@@ -327,3 +327,7 @@ button.btn.sec svg,label.btn.sec svg,a.btn.sec svg{fill:#1e1e1e !important}
 /* ---- Révi Calm (quiet) : placé APRÈS la règle immuable — boutons noirs sur blanc ---- */
 body.quiet .btn,body.quiet .lvl-switch button.on,body.quiet .lvl-panel button.on{background:#fff !important;color:#000 !important;border:2px solid #000 !important}
 body.quiet .btn svg{fill:#000 !important}
+
+/* ---- Règle : aucune barre de défilement visible (le défilement reste possible au doigt/souris) ---- */
+html,body{scrollbar-width:none;-ms-overflow-style:none}
+html::-webkit-scrollbar,body::-webkit-scrollbar,#app::-webkit-scrollbar{width:0;height:0;display:none}
