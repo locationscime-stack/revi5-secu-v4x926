@@ -11,14 +11,20 @@ function bump(name, by) {
   );
 }
 
-function bumpAccount() {
+function logEvent(type, userId, profileId) {
+  db.run('INSERT INTO events(id, type, user_id, profile_id, created_at) VALUES (?,?,?,?,?)',
+    ['E' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), String(type).slice(0, 40), userId || null, profileId || null, new Date().toISOString()]);
+}
+function bumpAccount(userId) {
   const day = new Date().toISOString().slice(0, 10);
   bump('accounts_total'); bump('accounts_day_' + day);
+  logEvent('account_created', userId || null, null);
 }
 
-function bumpLogin() {
+function bumpLogin(userId) {
   const day = new Date().toISOString().slice(0, 10);
   bump('logins_total'); bump('logins_day_' + day);
+  logEvent('login', userId || null, null);
 }
 
 // Lecture des compteurs (totaux + jour courant)
@@ -35,4 +41,7 @@ function readStats() {
   return out;
 }
 
-module.exports = { bumpAccount, bumpLogin, readStats };
+function readEvents(limit) {
+  return db.all('SELECT type, user_id, profile_id, created_at FROM events ORDER BY created_at DESC LIMIT ?', [Math.min(1000, parseInt(limit, 10) || 500)]);
+}
+module.exports = { bumpAccount, bumpLogin, readStats, logEvent, readEvents };
