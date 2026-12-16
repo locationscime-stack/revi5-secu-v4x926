@@ -1,5 +1,5 @@
 (function(){
-var R5_VERSION = '2026-12-16.14';
+var R5_VERSION = '2026-12-16.15';
 window.R5_VERSION = R5_VERSION;
 var PRONOUNS = ['je','tu','il/elle','nous','vous','ils/elles'];
 var PROFILES_KEY = 'revi5-profiles-v1';
@@ -173,9 +173,47 @@ window.syncProfilesFromCloud = function (cb) {
       for(var k2=0;k2<next.length;k2++) if(String(next[k2].id) === act) ok = true;
       if(!ok && next.length) setActive(next[0].id);
       window.refreshDrawer && window.refreshDrawer();
+      window.revi5SyncPull && window.revi5SyncPull(getActiveId());
       cb && cb(next);
     })
     .catch(function(){ cb && cb(null); });
+};
+// ---- Mémoire du compte : photo, réglages et Révi points suivis en base (/api/sync) ----
+window.revi5SyncPush = function(){
+  if(!window.__acctOK) return;
+  var p = getActiveProfile(); if(!p) return;
+  var payload = { score: loadScore(), photo: p.photo || '', moy: p.moy || '', goal: p.goal || '', fav: p.fav || [], weak: p.weak || [], lvl: p.lvl || '' };
+  fetch(API_BASE + '/api/sync', { method: 'POST', credentials: 'include', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ profileId: p.id, data: JSON.stringify(payload) }) }).catch(function(){});
+};
+window.revi5SyncPull = function(pid){
+  if(!window.__acctOK || !pid || pid === 'invite') return;
+  fetch(API_BASE + '/api/sync?profileId=' + encodeURIComponent(pid), { credentials: 'include' })
+    .then(function(r){ if(!r.ok) throw 0; return r.json(); })
+    .then(function(j){
+      var pay = null;
+      try { pay = j && j.data ? JSON.parse(j.data) : null; } catch(e){}
+      if(pay){
+        var l = loadProfiles();
+        for(var i=0;i<l.length;i++){
+          if(String(l[i].id) === String(pid)){
+            if(pay.photo && !l[i].photo) l[i].photo = pay.photo;
+            if(pay.moy) l[i].moy = pay.moy;
+            if(pay.goal) l[i].goal = pay.goal;
+            if(pay.fav && pay.fav.length) l[i].fav = pay.fav;
+            if(pay.weak && pay.weak.length) l[i].weak = pay.weak;
+            if(pay.lvl) l[i].lvl = pay.lvl;
+            break;
+          }
+        }
+        saveProfiles(l);
+        // points : on garde toujours le total le plus élevé (jamais de perte)
+        var remotePts = 0; for(var k2 in (pay.score || {})) remotePts += pay.score[k2];
+        if(remotePts > countPoints('') && String(pid) === String(getActiveId())) saveScore(pay.score || {});
+      }
+      window.revi5SyncPush();
+    })
+    .catch(function(){});
 };
 function getActiveId(){ try { return localStorage.getItem(ACTIVE_KEY) || ''; } catch(e){ return ''; } }
 function setActive(id){ try { localStorage.setItem(ACTIVE_KEY, id); } catch(e){} }
@@ -242,6 +280,7 @@ function addPoint(id, val){
   if(!s[id]){
     var before = countPoints('');
     s[id] = val || 1; saveScore(s);
+    window.revi5SyncPush && setTimeout(window.revi5SyncPush, 400);
     window.levelUpToast(before);
     return true;
   }
