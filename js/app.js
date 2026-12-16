@@ -1,5 +1,5 @@
 (function(){
-var R5_VERSION = '2026-12-16.2';
+var R5_VERSION = '2026-12-16.3';
 window.R5_VERSION = R5_VERSION;
 var PRONOUNS = ['je','tu','il/elle','nous','vous','ils/elles'];
 var PROFILES_KEY = 'revi5-profiles-v1';
@@ -1769,7 +1769,6 @@ function home(){
       '<div class="ob-grid">' +
       '<a class="ob-cell" href="#/quizz"><span class="ob-ic">🎮</span><span>Faire un quizz</span></a>' +
       '<a class="ob-cell" href="#/mesrevis"><span class="ob-ic">📸</span><span>Mes Révis</span></a>' +
-      '<a class="ob-cell" href="#/lecture"><span class="ob-ic">📖</span><span>Lecture adaptée</span></a>' +
       '<a class="ob-cell" href="#/eval"><span class="ob-ic">📅</span><span>Préparer une éval</span></a>' +
       '</div></section>';
   var _evs = evalUpcoming();
@@ -2505,7 +2504,7 @@ window.refreshDrawer = function(){
     if(p){
       h += '<a href="#/lecture" onclick="lvlDrawerClose()">📖 Lecture adaptée</a>';
       h += '<a href="#/mesrevis" onclick="lvlDrawerClose()">📸 Mes Révis</a>';
-      h += '<button class="btn sec" style="width:100%;margin-top:.4rem" onclick="toggleQuiet();refreshDrawer()">' + (isQuiet() ? '⚡ Révi Boost : ON' : '⚡ Révi Boost : OFF') + '</button>';
+      h += '<button class="btn sec" style="width:100%;margin-top:.4rem" onclick="toggleQuiet();refreshDrawer()">' + (isQuiet() ? '🌙 Révi Calm : ON' : '🌙 Révi Calm : OFF') + '</button>';
     }
   }
   dyn.innerHTML = h;
