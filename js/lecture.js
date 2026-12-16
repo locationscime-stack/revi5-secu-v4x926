@@ -22,6 +22,7 @@ window.renderLecture = function () {
     '<div id="lect-zone"></div>' +
     '<div id="lect-saved"></div>';
   app().innerHTML = h;
+  window.setBg && window.setBg();
   renderLectZone();
   lectRenderSaved();
 };
