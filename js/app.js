@@ -1,5 +1,5 @@
 (function(){
-var R5_VERSION = '2026-12-16.9';
+var R5_VERSION = '2026-12-16.10';
 window.R5_VERSION = R5_VERSION;
 var PRONOUNS = ['je','tu','il/elle','nous','vous','ils/elles'];
 var PROFILES_KEY = 'revi5-profiles-v1';
@@ -681,9 +681,9 @@ function renderProfiles(){
       '<p class="s" style="text-align:center;margin-top:.8rem">En créant un compte, j\'accepte la <a class="footer-link" style="color:#111" href="#/confidentialite">politique de confidentialité</a>. Le compte utilise l\'email d\'un parent.</p>' +
       '<p class="s" style="text-align:center;margin-top:.9rem">Réviser Malin, réviser partout.</p>' +
       '<div style="display:flex;flex-direction:column;align-items:center;gap:.4rem;margin-top:.4rem">' +
-      '<a class="btn sec" style="text-decoration:none;width:100%;color:#111" href="faq.html">FAQ</a>' +
-      '<a class="btn sec" style="text-decoration:none;width:100%;color:#111" href="about.html">Qui sommes-nous ?</a>' +
-      '<a class="btn sec" style="text-decoration:none;width:100%;color:#111" href="#/confidentialite">Confidentialité</a></div>' + '</section>';
+      '<a class="btn sec" style="text-decoration:none;width:100%;color:#111;text-align:center" href="faq.html">FAQ</a>' +
+      '<a class="btn sec" style="text-decoration:none;width:100%;color:#111;text-align:center" href="about.html">Qui sommes-nous ?</a>' +
+      '<a class="btn sec" style="text-decoration:none;width:100%;color:#111;text-align:center" href="#/confidentialite">Confidentialité</a></div>' + '</section>';
     return;
   }
   if(act){
@@ -757,9 +757,9 @@ function renderProfiles(){
   '<p class="s">Scanne le code pour créer un compte Révi</p></div></section>' +
   '<p class="s" style="text-align:center;margin-top:.9rem">Réviser Malin, réviser partout.</p>' +
       '<div style="display:flex;flex-direction:column;align-items:center;gap:.4rem;margin-top:.4rem">' +
-      '<a class="btn sec" style="text-decoration:none;width:100%;color:#111" href="faq.html">FAQ</a>' +
-      '<a class="btn sec" style="text-decoration:none;width:100%;color:#111" href="about.html">Qui sommes-nous ?</a>' +
-      '<a class="btn sec" style="text-decoration:none;width:100%;color:#111" href="#/confidentialite">Confidentialité</a></div>';
+      '<a class="btn sec" style="text-decoration:none;width:100%;color:#111;text-align:center" href="faq.html">FAQ</a>' +
+      '<a class="btn sec" style="text-decoration:none;width:100%;color:#111;text-align:center" href="about.html">Qui sommes-nous ?</a>' +
+      '<a class="btn sec" style="text-decoration:none;width:100%;color:#111;text-align:center" href="#/confidentialite">Confidentialité</a></div>';
   app().innerHTML = h;
   window.newCaptcha();
   window.loadStats();
