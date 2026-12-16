@@ -1356,7 +1356,7 @@ window.qzStart = function(){
 };
 function renderQuizzRun(){
   var items = window.QZ.items || [];
-  var h = '<button class="btn" style="width:100%" onclick="quizzNext()">Quizz suivant</button>';
+  var h = '<button class="btn" style="width:100%" onclick="quizzNext()">Retour</button>';
   window.quizzNext = function(){ location.hash = '#/quizz'; route(); };
   h += '<section class="exo"><p class="s">Difficulté ' + window.QZ.diff + '/10 — ' + items.length + ' questions. Première bonne réponse du jour dans cette matière : +2 Révi points.</p></section>';
   for(var i=0;i<items.length;i++){
@@ -1369,6 +1369,7 @@ function renderQuizzRun(){
   }
   h += '<section class="exo" id="qz-score"></section>';
   app().innerHTML = h;
+  window.scrollTo(0,0);
 }
 window.qzPick = function(i, o){
   window.bumpAction();
