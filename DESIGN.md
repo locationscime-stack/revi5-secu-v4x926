@@ -23,7 +23,7 @@ Document de référence pour toute évolution de l'interface. À adapter (et met
 | `--ok / --ok-bg` | #16a34a / #f0fdf4 | messages .fb.ok |
 | `--bad / --bad-bg` | #dc2626 / #fef2f2 | messages .fb.bad |
 | `--radius` | 14px | coins des cartes |
-| Fluo violet | #E100FF → #7A00FF | accents saison/boutons flashy (dégradé 135deg) |
+| Fluo flashy (Saison 2) | #ff00de → #8b00ff → #ff0066, texte #ffe600, bordure #00ff88 | bouton/bannière saison 2 |
 | Noir login | #000 | body.login-screen |
 
 Règles : une seule couleur d'action primaire par écran ; l'état sélectionné = `outline:3px solid var(--primary)` + ✅.
@@ -43,11 +43,33 @@ Règles : une seule couleur d'action primaire par écran ; l'état sélectionné
 
 ## 4. Composants
 
-### Boutons
-- `.btn` : action primaire, pleine largeur dans les parcours (`.ob-go`, weight 900).
-- `.btn.sec` : action secondaire (Retour, Continuer gratuitement).
-- `.linklike` : lien-bouton texte (souligné, sans bordure) — TOUJOURS un `<button>`, jamais `<a href="javascript:...">` (bloqué par certains navigateurs).
-- Auth : `.auth-apple` (noir, texte blanc), `.auth-google` (blanc, bordure grise).
+### Boutons — inventaire complet (dédoublonné v153 : UN SEUL bloc CSS par sélecteur)
+Tous les boutons respectent la RÈGLE IMMUABLE (§2) : violet → texte blanc ; clair → texte noir #1e1e1e.
+
+| Sélecteur | Forme | Fond | Police | Couleur texte | Taille |
+|---|---|---|---|---|---|
+| `.btn` (button, label, a — unifiés) | pilule 999px | dégradé Révi #6d28d9→#9333ea | système, weight 700 | #fff | 1rem, padding .75/1.35rem |
+| `.btn.sec` | pilule 999px | #fff, bordure #e5e7eb | weight 700 | #1e1e1e | 1rem |
+| `.linklike` | texte souligné, sans bordure | aucun | weight 700 | #475569 | .85rem — TOUJOURS un `<button>`, jamais `<a href="javascript:...">` |
+| `.auth-apple` | pilule `btn` | #000 | weight 700 | #fff | 1rem |
+| `.auth-google` | pilule `btn sec` | #fff, bordure #d1d5db | weight 700 | #1e1e1e | 1rem |
+| `.tabs button` | pilule 999px, flex:1 | #94a3b8, inset bas | weight 800, uppercase | #fff | .78rem |
+| `.tabs button.act` | idem | dégradé #38bdf8→#2563eb | idem | #fff | idem |
+| `.choice button` (QCM) | 12px | #fff, bordure rgba(30,41,59,.1) | weight 700 | --ink | .9rem, min-width 120px |
+| `.choice button.good` | idem | --ok-bg, bordure --ok | weight 700 | --ok | idem |
+| `.choice button.badpick` | idem | --bad-bg, bordure --bad | weight 700 | --bad | idem |
+| `.lvl-switch button` | pilule 999px | transparent, bordure #cbd5e1 | weight 700 | --ink | .75rem |
+| `.lvl-switch button.on` / `.lvl-panel button.on` | pilule | --primary / --primary-dark | weight 700-800 | #fff | .75-.85rem |
+| `.lvl-panel button` | pilule | rgba(255,255,255,.15) sur bandeau coloré | weight 800 | #fff | .85rem |
+| `.top-lvl button` | hérite lvl-switch | idem | idem | idem | .8rem |
+| `.eggopts button` | 12px | #fff | weight 700 | #1e293b | 1rem |
+| `.ob-cell` (tuiles de choix) | 14px, bordure #e2e8f0 | #fff | weight 800 | #1e293b | .88rem (icône .ob-ic 1.9rem) |
+| `.prof-chip` (bandeau) | pilule | rgba(255,255,255,.18) | weight 700 | #fff | .85rem |
+| `.footer-link` | pilule 999px | #eef2ff, bordure #c7d2fe | weight 700 | --primary-dark | .85rem |
+| `#saison2-btn` (flashy) | pilule | dégradé #ff00de→#8b00ff→#ff0066, bordure #00ff88, glow animé | weight 900 | #ffe600 | .85rem |
+
+- Révi Calm (`body.quiet`) : placé APRÈS la règle immuable — tous les boutons passent en noir sur blanc, bordure 2px #000 (svg #000).
+- Les états `act`/`on` gardent la même forme que leur bouton de base, seul le fond change.
 
 ### Cartes
 - `.exo` : carte blanche standard (radius 14, ombre, padding 1/1.1rem). Tout contenu de page vit dans des .exo.
