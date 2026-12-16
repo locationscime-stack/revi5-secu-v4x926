@@ -1,5 +1,5 @@
 (function(){
-var R5_VERSION = '2026-12-16.12';
+var R5_VERSION = '2026-12-16.13';
 window.R5_VERSION = R5_VERSION;
 var PRONOUNS = ['je','tu','il/elle','nous','vous','ils/elles'];
 var PROFILES_KEY = 'revi5-profiles-v1';
@@ -59,7 +59,7 @@ else if(_lvl0 === 'cm2' && window.DATACM2){ window.DATA5 = window.DATA; window.D
 /* ---- Fond d'ecran aleatoire : change a chaque chargement de page / changement de niveau ---- */
 /* ---- Fond par page : couleurs (plus d'images) — 15/12/2026 ---- */
 var REV_THEMES = {
-  login:    { bg: '#101116', bar: '#1c1d26' },
+  login:    { bg: '#000000', bar: '#000000' },
   home:     { bg: '#e9e7fb', bar: '#4f46e5' },
   quizz:    { bg: '#fdeada', bar: '#d97706' },
   mesrevis: { bg: '#e9eddc', bar: '#5f7a1f' },
