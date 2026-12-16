@@ -323,7 +323,11 @@ section.menu-today .ob-ic{font-size:1.7rem}
 .auth-ic-g{width:18px;height:18px;vertical-align:-3px;margin-right:.45rem}
 .login-screen .footer,.login-screen .footer *{color:#fff !important}
 
-/* ---- Règle figée : toute capsule à fond violet s'écrit en blanc (hors boutons clairs .sec) ---- */
-button.btn:not(.sec),label.btn:not(.sec),.lvl-switch button.on,.lvl-panel button.on{color:#fff !important}
-button.btn:not(.sec) svg,label.btn:not(.sec) svg{fill:#fff}
-button.btn.sec,label.btn.sec{color:#1e1e1e !important}
+/* ---- RÈGLE IMMUABLE — COULEURS DES 2 TYPES DE BOUTONS — NE PAS MODIFIER ----
+   Type 1 : bouton violet (dégradé Révi) → écriture BLANCHE.
+   Type 2 : bouton clair (.sec, fond blanc) → écriture NOIRE (#1e1e1e). ---- */
+button.btn,label.btn,a.btn,.lvl-switch button.on,.lvl-panel button.on{color:#fff !important}
+button.btn svg,label.btn svg,a.btn svg{fill:#fff !important}
+button.btn.sec,label.btn.sec,a.btn.sec,.auth-google{color:#1e1e1e !important}
+button.btn.sec svg,label.btn.sec svg,a.btn.sec svg{fill:#1e1e1e !important}
+.auth-apple{color:#fff !important}
