@@ -1852,3 +1852,53 @@ generic: {
     ]
   });
 })();
+
+/* ===== Exercices — Día de los Muertos + PC 5e chapitres 3-4 (16/12/2026) ===== */
+(function(){
+  var D = window.DATA;
+  D.generic = D.generic || {};
+  var add = function(items){ Object.keys(items).forEach(function(id){ if(!D.generic[id]) D.generic[id] = items[id]; }); };
+  add({
+    prog5espagnol2: { lists: [
+      { type: "choice", title: "Comprensión", items: [
+        { q: "El Día de los Muertos se celebra :", opts: ["el 31 de octubre", "el 1 y el 2 de noviembre", "el 25 de diciembre"], a: 1, e: "El 1 y el 2 de noviembre, en México." },
+        { q: "Para los mexicanos, la fiesta es :", opts: ["triste", "aburrida", "alegre"], a: 2, e: "Es un recuerdo feliz de los difuntos : no es triste, sino alegre." },
+        { q: "El personaje femenino emblemático de la fiesta es :", opts: ["La Catrina", "Frida Kahlo", "La Virgen"], a: 0, e: "La Catrina, con su sombrero y su vestido largo." },
+        { q: "El Catrín lleva :", opts: ["un vestido largo y vistoso", "un traje formal de color oscuro", "un uniforme de fútbol"], a: 1, e: "Traje oscuro : pantalón, camisa blanca, chaqueta, sombrero y bastón." },
+        { q: "Ambos se pintan el rostro imitando :", opts: ["una flor", "un gato", "una calavera"], a: 2, e: "Se maquillan imitando una calavera." }
+      ]},
+      { type: "fill", title: "Vocabulario y verbos", items: [
+        { s: "Los mexicanos {} las tumbas con flores. (decorar)", a: ["decoran"], e: "Presente, 3ª persona del plural." },
+        { s: "La fête n'est pas triste sino {}.", a: ["alegre"], e: "No es triste, sino alegre." },
+        { s: "El encens tradicional del altar se llama {}.", a: ["copal"], e: "El copal." },
+        { s: "El papel découpé coloré se dice {}.", a: ["papel picado"], e: "El papel picado decora el altar." },
+        { s: "El crâne en sucre se dice {} de azúcar.", a: ["calavera"], e: "La calavera de azúcar." }
+      ]}
+    ]},
+    prog5phychim2: { lists: [
+      { type: "choice", title: "Question de cours", items: [
+        { q: "Au contact de l'eau, le sulfate de cuivre anhydre devient :", opts: ["blanc", "bleu", "rouge"], a: 1, e: "Blanc sans eau, bleu en présence d'eau." },
+        { q: "Dans un café sucré, le soluté est :", opts: ["le café", "le sucre", "la tasse"], a: 1, e: "Soluté = la substance dissoute ; solvant = le liquide qui dissout." },
+        { q: "On dissout 12 g de sel dans 150 g d'eau. La masse de la solution est :", opts: ["138 g", "150 g", "162 g"], a: 2, e: "Conservation de la masse : 150 + 12 = 162 g." },
+        { q: "Le gaz dissous dans les boissons pétillantes est :", opts: ["le dioxygène", "le dioxyde de carbone", "le diazote"], a: 1, e: "Il trouble l'eau de chaux : c'est le CO2." },
+        { q: "Quand le solvant ne peut plus dissoudre de soluté, la solution est :", opts: ["saturée", "homogène", "purifiée"], a: 0, e: "L'excès de soluté reste au fond : la solution est saturée." }
+      ]},
+      { type: "fill", title: "À retenir", items: [
+        { s: "Le {} est le liquide qui dissout le soluté.", a: ["solvant"], e: "Souvent l'eau." },
+        { s: "Le solide qui se dissout s'appelle le {}.", a: ["soluté"], e: "Sel, sucre..." },
+        { s: "Une solution dont le solvant est l'eau est une solution {}.", a: ["aqueuse"], e: "Solution aqueuse." },
+        { s: "L'eau de chaux devient {} au contact du dioxyde de carbone.", a: ["trouble"], e: "Test d'identification du CO2." },
+        { s: "Pour recueillir un gaz, on utilise la méthode par {} d'eau.", a: ["déplacement"], e: "Le gaz s'accumule en haut du tube retourné." }
+      ]}
+    ]}
+  });
+  if (D.generic.prog5phychim && !D.generic.prog5phychim.lists.some(function(l){ return l.title === "Températures et mélanges"; })) {
+    D.generic.prog5phychim.lists.push({ type: "choice", title: "Températures et mélanges", items: [
+      { q: "À 20 °C, le dioxygène est :", opts: ["solide", "liquide", "gazeux"], a: 2, e: "20 > −183 °C (vaporisation) : gazeux." },
+      { q: "Au congélateur (−17 °C), l'eau est :", opts: ["solide", "liquide", "gazeuse"], a: 0, e: "−17 < 0 °C (fusion) : solide (glace)." },
+      { q: "La température de vaporisation de l'éthanol est :", opts: ["78 °C", "100 °C", "232 °C"], a: 0, e: "Éthanol : fusion −117 °C, vaporisation 78 °C." },
+      { q: "Le palier de température s'observe :", opts: ["pour tout mélange", "seulement pour un corps pur", "jamais"], a: 1, e: "Un mélange change d'état sans palier net." },
+      { q: "Le sel dissous dans l'eau :", opts: ["abaisse la température de fusion", "fait monter la température de fusion", "ne change rien"], a: 0, e: "L'eau salée reste liquide en dessous de 0 °C : d'où le salage des routes." }
+    ]});
+  }
+})();
