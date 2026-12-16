@@ -1,5 +1,5 @@
 (function(){
-var R5_VERSION = '2026-12-16.6';
+var R5_VERSION = '2026-12-16.7';
 window.R5_VERSION = R5_VERSION;
 var PRONOUNS = ['je','tu','il/elle','nous','vous','ils/elles'];
 var PROFILES_KEY = 'revi5-profiles-v1';
@@ -2514,7 +2514,7 @@ window.refreshDrawer = function(){
   if(p || lvl === 'daron'){
     h += '<button class="on" data-lvl="' + lvl + '" style="pointer-events:none">' + (names[lvl] || lvl) + '</button>';
     if(p){
-      h += '<a href="#/lecture" onclick="lvlDrawerClose()">📖 Lecture adaptée</a>';
+      h += '<a href="#/lecture" onclick="lvlDrawerClose()"><img src="assets/logo-lecture.svg?v=1" alt="" style="width:22px;height:22px;border-radius:7px;vertical-align:-5px;margin-right:.35rem">Lecture adaptée</a>';
       h += '<a href="#/mesrevis" onclick="lvlDrawerClose()">📸 Mes Révis</a>';
       h += '<button class="btn sec" style="width:100%;margin-top:.4rem" onclick="toggleQuiet();refreshDrawer()">' + (isQuiet() ? '🌙 Révi Calm : ON' : '🌙 Révi Calm : OFF') + '</button>';
     }
