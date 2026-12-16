@@ -88,6 +88,13 @@ function initSchema() {
       endpoint TEXT NOT NULL,
       created_at TEXT NOT NULL
     );
+    CREATE TABLE IF NOT EXISTS signalements (
+      id INTEGER PRIMARY KEY ${isPg ? '' : 'AUTOINCREMENT'},
+      user_id TEXT,
+      profile_id TEXT,
+      reason TEXT NOT NULL,
+      created_at TEXT NOT NULL
+    );
     CREATE TABLE IF NOT EXISTS metrics (
       name TEXT PRIMARY KEY,
       value INTEGER NOT NULL DEFAULT 0,
