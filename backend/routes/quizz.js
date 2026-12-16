@@ -7,7 +7,7 @@ const router = express.Router();
 // Pas d'auth requise (profil local possible) : limite par IP, généreuse mais contrôlée
 const genLimit = rateLimit({ windowMs: 15 * 60 * 1000, max: 40, message: { error: 'Trop de quizz générés, réessaie dans un instant.' } });
 
-const LEVELS = { cm2: 'CM2', '6': '6e', '5': '5e', '4': '4e', '3': '3e' };
+const LEVELS = { cm2: 'CM2', '6': '6e', '5': '5e', '4': '4e', '3': '3e', daron: 'adulte (Mode Daron)' };
 /* Règle de déontologie (Mode Daron inclus) : contenu approprié à des mineurs de 15 ans */
 const PROMPT_ETHIQUE = 'RÈGLES DE DÉONTOLOGIE — CONTRÔLE PRÉALABLE OBLIGATOIRE\n' +
   'Avant de créer ce quizz, vérifie que le contenu satisfait TOUS les critères :\n' +
