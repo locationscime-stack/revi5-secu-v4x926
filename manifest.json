@@ -1,0 +1,15 @@
+{
+  "name": "Révi — Réviser Malin",
+  "short_name": "Révi",
+  "description": "Réviser Malin, réviser partout. Fiches, quizz et lectures hors ligne.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0a0a12",
+  "theme_color": "#0a0a12",
+  "icons": [
+    { "src": "assets/logo-calme.jpg", "sizes": "192x192", "type": "image/jpeg", "purpose": "any" },
+    { "src": "assets/logo-calme.jpg", "sizes": "512x512", "type": "image/jpeg", "purpose": "any" }
+  ]
+}
