@@ -323,6 +323,7 @@ section.menu-today .ob-ic{font-size:1.7rem}
 .auth-ic-g{width:18px;height:18px;vertical-align:-3px;margin-right:.45rem}
 .login-screen .footer,.login-screen .footer *{color:#fff !important}
 
-/* ---- Règle figée : toute capsule à fond violet s'écrit en blanc ---- */
-button.btn,label.btn,.lvl-switch button.on,.lvl-panel button.on{color:#fff !important}
-button.btn svg,label.btn svg{fill:#fff}
+/* ---- Règle figée : toute capsule à fond violet s'écrit en blanc (hors boutons clairs .sec) ---- */
+button.btn:not(.sec),label.btn:not(.sec),.lvl-switch button.on,.lvl-panel button.on{color:#fff !important}
+button.btn:not(.sec) svg,label.btn:not(.sec) svg{fill:#fff}
+button.btn.sec,label.btn.sec{color:#1e1e1e !important}
