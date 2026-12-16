@@ -13,13 +13,13 @@ const upload = multer({ limits: { fileSize: 8 * 1024 * 1024 } }); // 8 Mo max
 const ficheLimit = rateLimit({
   windowMs: 7 * 24 * 3600 * 1000,
   max: (req) => isPremium(req) ? 50 : 3,
-  message: { error: 'Limite de fiches atteinte cette semaine (Premium : illimité).' }
+  message: { error: 'Limite de fiches atteinte cette semaine (Premium : autant que tu veux).' }
 });
 
 const ocrLimit = rateLimit({
   windowMs: 7 * 24 * 3600 * 1000,
   max: (req) => isPremium(req) ? 100 : 5,
-  message: { error: 'Limite d’analyses photo atteinte cette semaine (Premium : illimité).' }
+  message: { error: 'Limite d’analyses photo atteinte cette semaine (Premium : autant que tu veux).' }
 });
 
 function isPremium(req) {
