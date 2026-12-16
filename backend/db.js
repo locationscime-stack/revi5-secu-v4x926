@@ -63,6 +63,13 @@ function initSchema() {
       updated_at TEXT NOT NULL,
       PRIMARY KEY (profile_id, mod_id)
     );
+    CREATE TABLE IF NOT EXISTS events (
+      id TEXT PRIMARY KEY,
+      type TEXT NOT NULL,
+      user_id TEXT,
+      profile_id TEXT,
+      created_at TEXT NOT NULL
+    );
     CREATE TABLE IF NOT EXISTS lectures (
       profile_id TEXT NOT NULL REFERENCES profiles(id) ON DELETE CASCADE,
       lect_id TEXT NOT NULL,
