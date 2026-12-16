@@ -1207,7 +1207,7 @@ function renderEvalNew(){
     '<section class="exo"><h2>📅 Nouvelle éval</h2>';
   if(!window.EV.date){
     h += '<p class="s" style="text-align:center">Étape 1/3 — C\'est pour quand ?</p>' +
-      '<p><input type="date" id="ev-date" class="ob-field" style="width:100%" onchange="evalPreview()"></p>' +
+      '<p style="text-align:center"><input type="date" id="ev-date" class="ob-field" style="width:50%" onchange="evalPreview()"></p>' +
       '<div id="ev-preview"></div>' +
       '<p id="ev-msg" class="fb"></p>' +
       '<button class="btn ob-go" onclick="evalDateNext()">Continuer</button>';
