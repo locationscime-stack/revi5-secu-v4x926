@@ -331,3 +331,30 @@ body.quiet .btn svg{fill:#000 !important}
 /* ---- Règle : aucune barre de défilement visible (le défilement reste possible au doigt/souris) ---- */
 html,body{scrollbar-width:none;-ms-overflow-style:none}
 html::-webkit-scrollbar,body::-webkit-scrollbar,#app::-webkit-scrollbar{width:0;height:0;display:none}
+
+/* ---- Révi Calm : inversion couleurs (16/12/2026) — fond noir, écriture blanche, placé en dernier ---- */
+body.quiet{background:#000 !important}
+body.quiet .topbar,body.quiet .bottombar,body.quiet .lvl-toggle{background:#000 !important;color:#fff !important;border:2px solid #fff !important}
+body.quiet .lvl-panel{background:#000 !important;color:#fff !important;border:2px solid #fff !important}
+body.quiet .lvl-panel button,body.quiet .lvl-panel a{color:#fff !important;border:1.5px solid #fff !important;background:#000 !important}
+body.quiet .brand-name,body.quiet .brand-sub{color:#fff !important}
+body.quiet .brand-logo.logo-calme{border:2px solid #fff !important}
+body.quiet .exo,body.quiet .card,body.quiet .prof-card,body.quiet .capsule,body.quiet .lesson{background:#000 !important;color:#fff !important;border:2px solid #fff !important;box-shadow:none !important}
+body.quiet .hero{background:#000 !important;color:#fff !important;border:2px solid #fff !important}
+body.quiet .hero-tag{background:#fff !important;color:#000 !important}
+body.quiet h1,body.quiet h2,body.quiet h3,body.quiet .t,body.quiet b{color:#fff !important}
+body.quiet .s,body.quiet p{color:#eee !important}
+body.quiet .fb.ok,body.quiet .fb.bad,body.quiet .fb.info{background:#000 !important;color:#fff !important;border:1.5px solid #fff !important}
+body.quiet .footer-tag,body.quiet .footer-link{color:#fff !important}
+body.quiet .pbar{background:#222 !important;border:1.5px solid #fff !important}
+body.quiet .pbar span{background:#fff !important}
+body.quiet .badge.on{background:#fff !important;color:#000 !important}
+body.quiet .badge.off{background:#000 !important;color:#fff !important;border:1.5px solid #fff !important}
+body.quiet .adv-banner,body.quiet .egg-banner{background:#000 !important;color:#fff !important;border:2px solid #fff !important}
+body.quiet .adv-banner a,body.quiet .egg-banner a{color:#fff !important}
+body.quiet .rw-banner{background:#000 !important;color:#fff !important;border:2px solid #fff !important}
+body.quiet .adv-cell{background:#000 !important;color:#fff !important;border:1.5px solid #fff !important}
+body.quiet .dys-texte{background:#000 !important;color:#fff !important;border:2px solid #fff !important}
+body.quiet .dys-texte .mot{background:#333 !important;color:#fff !important}
+body.quiet .btn,body.quiet .lvl-switch button.on,body.quiet .lvl-panel button.on{background:#fff !important;color:#000 !important;border:2px solid #fff !important}
+body.quiet .btn svg{fill:#000 !important}
