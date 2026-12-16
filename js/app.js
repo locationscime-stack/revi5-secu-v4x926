@@ -1,5 +1,5 @@
 (function(){
-var R5_VERSION = '2026-12-16.5';
+var R5_VERSION = '2026-12-16.6';
 window.R5_VERSION = R5_VERSION;
 var PRONOUNS = ['je','tu','il/elle','nous','vous','ils/elles'];
 var PROFILES_KEY = 'revi5-profiles-v1';
@@ -679,7 +679,11 @@ function renderProfiles(){
       '<p id="acct-status" class="fb"></p></div>' +
       '<p style="text-align:center;margin-top:.8rem"><button class="linklike" onclick="window.__authMore=false;renderProfiles()">Déjà un compte ? Se connecter</button></p>' +
       '<p class="s" style="text-align:center;margin-top:.8rem">En créant un compte, j\'accepte la <a class="footer-link" href="#/confidentialite">politique de confidentialité</a>. Le compte utilise l\'email d\'un parent.</p>' +
-      '<p class="s" style="text-align:center;margin-top:.8rem">Réviser Malin, réviser partout. · <a class="footer-link" href="faq.html">FAQ</a> · <a class="footer-link" href="about.html">Qui sommes-nous ?</a> · <a class="footer-link" href="#/confidentialite">Confidentialité</a></p>' + '</section>';
+      '<p class="s" style="text-align:center;margin-top:.9rem">Réviser Malin, réviser partout.</p>' +
+      '<div style="display:flex;flex-direction:column;gap:.4rem;margin-top:.4rem">' +
+      '<a class="btn sec" style="text-decoration:none;width:100%" href="faq.html">FAQ</a>' +
+      '<a class="btn sec" style="text-decoration:none;width:100%" href="about.html">Qui sommes-nous ?</a>' +
+      '<a class="btn sec" style="text-decoration:none;width:100%" href="#/confidentialite">Confidentialité</a></div>' + '</section>';
     return;
   }
   if(act){
@@ -751,7 +755,11 @@ function renderProfiles(){
   '<div id="share-qr" style="display:none;text-align:center;margin-top:.6rem">' +
   '<img src="assets/qr-revi.svg?v=2" alt="Créer un compte Révi" style="width:220px;height:220px;background:#fff;border-radius:var(--radius)">' +
   '<p class="s">Scanne le code pour créer un compte Révi</p></div></section>' +
-  '<p class="s" style="text-align:center;margin-top:.8rem">Réviser Malin, réviser partout. · <a class="footer-link" href="faq.html">FAQ</a> · <a class="footer-link" href="about.html">Qui sommes-nous ?</a> · <a class="footer-link" href="#/confidentialite">Confidentialité</a></p>';
+  '<p class="s" style="text-align:center;margin-top:.9rem">Réviser Malin, réviser partout.</p>' +
+      '<div style="display:flex;flex-direction:column;gap:.4rem;margin-top:.4rem">' +
+      '<a class="btn sec" style="text-decoration:none;width:100%" href="faq.html">FAQ</a>' +
+      '<a class="btn sec" style="text-decoration:none;width:100%" href="about.html">Qui sommes-nous ?</a>' +
+      '<a class="btn sec" style="text-decoration:none;width:100%" href="#/confidentialite">Confidentialité</a></div>';
   app().innerHTML = h;
   window.newCaptcha();
   window.loadStats();
