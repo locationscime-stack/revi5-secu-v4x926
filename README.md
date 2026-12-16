@@ -56,7 +56,9 @@ Maths financières (intérêts simples/composés, règle de 72, emprunts, TAEG, 
 
 - **Service** : `revi5-secu-backend` (dashboard.render.com → service → Events pour l'état des déploiements)
 - **URL** : https://revi5-secu-backend.onrender.com/ (front + API sur le même domaine, cookies first-party)
-- **Version en cours** : commit [`7380f99`](https://github.com/locationscime-stack/revi5-secu-v4x926/commit/7380f99fe8284db01ef3e5d7414082686f16df42) — « chore : bump app.js v63 — compte unique » (14/12/2026, 10:19)
+- **Version en cours** : commit [`0d1a4ec`](https://github.com/locationscime-stack/revi5-secu-v4x926/commit/0d1a4ec62cf2b430faa968ef3880c8600ab7ccb5) — « Tiroir latéral accordé au bandeau » (16/12/2026, 07:29)
+- **Versions des fichiers** : `app.js` v139 · `style.css` v55 · `sound.js` v8 · `data.js` v5 · `data3.js` v6 · `data4.js` v4 · `data6.js` v6 · `cm2.js` v4 · pied de page v139
+- **Nouveautés récentes** (déc. 2026) : fonds et bandeau colorés par page · design arrondi (SF Pro Rounded) · offre Famille 59,99 €/an · QR code « Partager Révi » (page Profil) · limites compte gratuit (3 quiz / 1 Mes Révi / 1 éval par jour, Premium sans limite) · classe fixe par compte · onboarding 2 matières max · déconnexion totale (profil + compte parent, session serveur supprimée) · logo « Révi compose… » partout · FAQ (faq.html) · contrôle de déontologie IA (mineurs 15 ans) avec signalement compte + alerte email développeurs
 - **Précédents** : `5b3dde5` (fix URL de retour Stripe), `cbd6793` (désactivation CSP front), `5180992` (fix apostrophe prompts)
 - **Historique récent** :
   - `5180992` (14/12, 00:24) : fix apostrophe dans les prompts backend (photos multiples) — déploiement `Live` à 00:24 GMT
