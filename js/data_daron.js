@@ -5,7 +5,8 @@ subjects: [
   {id:'philo', name:'Philosophie', color:'#8b5cf6', ready:true},
   {id:'sport', name:'Entraînement sportif', color:'#10b981', ready:true},
   {id:'apero', name:'Cocktails & Dardons', color:'#ec4899', ready:true},
-  {id:'plages', name:'Plages & météo', color:'#06b6d4', ready:true}
+  {id:'plages', name:'Plages & météo', color:'#06b6d4', ready:true},
+  {id:'porsche', name:'Porsche', color:'#d4af37', ready:true}
 ],
 modules: {
   apero: [
@@ -13,6 +14,9 @@ modules: {
   ],
   plages: [
     {id:'plagesmonde', title:'Les plus belles plages', desc:'Asie, Pacifique, Europe, Amériques : quand y aller', ic:'P', color:'#06b6d4'}
+  ],
+  porsche: [
+    {id:'porscheworld', title:'Porsche : la légende', desc:'De la 356 à la Taycan : histoire, modèles, mythe 911', ic:'P', color:'#d4af37'}
   ],
   sport: [
     {id:'entrainement', title:'S’entraîner malin', desc:'Course à pied, marche, triathlon : zones FC, allures, enchaînements', ic:'S', color:'#10b981'}
@@ -214,6 +218,15 @@ lessons: {
     '<p><b>Spinoza</b> : comprendre les causes qui nous déterminent, c’est déjà augmenter sa liberté. <b>Sartre</b> : « L’existence précède l’essence », aucun destin écrit : nous sommes « condamnés à être libres », donc entièrement responsables de ce que nous faisons de notre situation.</p>',
     '<h2>4. Application Daron</h2>',
     '<p>Sur ce qui dépend de vous (décisions, effort, discipline patrimoniale), agissez à fond. Sur le reste (taux, conjoncture, opinion des autres), stoïcisme : ni plainte ni panique.</p>'
+  ],
+  porscheworld: [
+    '<h2>Fiche — Porsche : la légende</h2>',
+    '<p><b>Les origines (1931-1948)</b> : Ferdinand Porsche fonde son bureau d\'ingénierie à Stuttgart en 1931. Il conçoit aussi la Coccinelle pour Volkswagen. Après-guerre, son fils Ferry lance la <b>356</b> en 1948 à Gmünd (Autriche) : première voiture de série portant le nom Porsche, moteur 4 cylindres à plat refroidi par air en porte-à-faux arrière, la philosophie de la marque est née.</p>',
+    '<p><b>La 911, colonne vertébrale (1963)</b> : dessinée par « Butzi » Porsche, présentée comme type 901 au salon de Francfort 1963, rebaptisée <b>911</b> (Peugeot réserve les zéros centraux). Son <b>6 cylindres à plat</b> (flat-six) refroidi par air jusqu\'à la génération 993 (1998), sa silhouette invariable et son moteur en porte-à-faux arrière en font l\'icône absolue. Le principe de la marque : faire évoluer la 911 sans jamais la trahir.</p>',
+    '<p><b>Turbo et course (années 70)</b> : la <b>930 Turbo</b> (1975), première Porsche de série à turbocompresseur, surnommée « veuve noire » pour son caractère. En endurance, Porsche détient le <b>record de victoires aux 24 Heures du Mans</b> (19 succès), dont la légendaire 917 (1970).</p>',
+    '<p><b>Élargissement de gamme</b> : Boxster (1996, roadster moteur central), Cayenne (2002, premier SUV), Carrera GT (2003), Panamera (2009, berline), 918 Spyder hybride (2013), <b>Taycan</b> (2019, première 100 % électrique). Chaque fois le même pari : rester Porsche malgré le segment.</p>',
+    '<p><b>L\'écusson</b> : écu du Land de Bade-Wurtemberg surmonté du <b>cheval rampant</b> de Stuttgart — « Stutengarten », le jardin des juments, donna son nom à la ville et au cheval.</p>',
+    '<p><b>Trois chiffres à retenir</b> : 1931 (fondation), 1948 (356), 1963 (911).</p>'
   ]
 },
 generic: {
@@ -440,5 +453,27 @@ daily: { bonus: 2, items: [
   {q:'L’allégorie de la caverne est de :', opts:['Platon','Aristote','Épictète'], a:0, e:'Platon, La République, livre VII.', mod:'Philosophie'},
   {q:'Pour les stoïciens, nos jugements dépendent-ils de nous ?', opts:['oui','non'], a:0, e:'Nos jugements et actes, oui ; le reste, non.', mod:'Philosophie'},
   {q:'La règle de 72 : à 9 % par an, un capital double en environ :', opts:['8 ans','9 ans','72 ans'], a:0, e:'72 / 9 = 8 ans.', mod:'Maths financières'}
-]}
+]},
+  porscheworld: { lists: [
+    {type:'choice', title:'Question de cours', items:[
+      {q:'Porsche est fondée en 1931 par :', opts:['Ferdinand Porsche','Ferry Porsche','Ferdinand Piëch'], a:0, e:'Ferdinand Porsche ouvre son bureau d\'études à Stuttgart ; Ferry, son fils, lancera la 356.', mod:'Porsche'},
+      {q:'La première Porsche de série est la :', opts:['356','911','924'], a:0, e:'La 356, produite dès 1948 à Gmünd, Autriche.', mod:'Porsche'},
+      {q:'La 911 est présentée en :', opts:['1955','1963','1974'], a:1, e:'Salon de Francfort 1963, sous le nom de type 901.', mod:'Porsche'},
+      {q:'Pourquoi le type 901 devient-il 911 ?', opts:['Peugeot réserve les zéros centraux','Un caprice de Ferry','Homonymie avec BMW'], a:0, e:'Peugeot déposa une réclamation : les nombres à trois chiffres avec zéro central sont sa marque.', mod:'Porsche'},
+      {q:'Le moteur emblématique de la 911 est un :', opts:['4 cylindres en ligne','6 cylindres à plat','V8'], a:1, e:'Le flat-six, refroidi par air jusqu\'à la 993 (1998).', mod:'Porsche'},
+      {q:'La première Porsche de série à turbo est la :', opts:['930 Turbo (1975)','959 (1986)','911 GT1 (1996)'], a:0, e:'La 930, surnommée « veuve noire » pour son comportement limite.', mod:'Porsche'},
+      {q:'Sur l\'écusson Porsche figure :', opts:['un cheval rampant','un taureau','un lion'], a:0, e:'Le cheval rampant de Stuttgart, sur les armes du Bade-Wurtemberg.', mod:'Porsche'},
+      {q:'Le premier SUV Porsche est le :', opts:['Cayenne (2002)','Macan (2014)','Taycan (2019)'], a:0, e:'Le Cayenne, produit à Leipzig, sauva financièrement la marque.', mod:'Porsche'},
+      {q:'La première Porsche 100 % électrique est la :', opts:['Taycan','918 Spyder','Mission E'], a:0, e:'La Taycan (2019) ; Mission E était le nom du concept-car.', mod:'Porsche'},
+      {q:'Porsche détient le record de victoires :', opts:['aux 24 Heures du Mans','au rallye Monte-Carlo','en Formule 1'], a:0, e:'19 victoires au Mans, dont la 917 de 1970.', mod:'Porsche'}
+    ]},
+    {type:'fill', title:'À retenir', items:[
+      {s:'La 356 entre en production en {réponse}', a:['1948'], e:'À Gmünd, en Autriche, dès l\'après-guerre.'},
+      {s:'La 911 originelle porte le numéro de type {réponse}', a:['901'], e:'Devenu 911 à cause de Peugeot.'},
+      {s:'Le flat-six de la 911 est refroidi par {réponse} jusqu\'à la 993', a:['air'], e:'Le refroidissement liquide arrive avec la 996, en 1998.'},
+      {s:'Le siège et l\'usine historique sont à {réponse}, dans le Bade-Wurtemberg', a:['stuttgart'], e:'Stuttgart, « Stutengarten », d\'où le cheval de l\'écusson.'},
+      {s:'La {réponse} (2002), premier SUV, fut produite à Leipzig', a:['cayenne'], e:'Un pari commercial gagnant qui sécurisa la marque.'},
+      {s:'La supercar hybride de 2013, la {réponse}, précède la Taycan', a:['918', '918 spyder'], e:'La 918 Spyder : V8 + deux moteurs électriques.'}
+    ]}
+  ]}
 };
