@@ -15,9 +15,9 @@ Document de référence pour toute évolution de l'interface. À adapter (et met
 |---|---|---|
 | `--bg` | #f4f5fb | fond général app |
 | `--card` | #ffffff | cartes .exo, bulles |
-| `--ink` | #1e293b | texte principal |
+| `--ink` | #1e1e1e | texte principal |
 | `--muted` | #64748b | texte secondaire (.s) |
-| `--primary` | #6366f1 | actions, sélection, barres |
+| `--primary` | #7c3aed | actions, sélection, barres |
 | `--primary-dark` | #4f46e5 | texte sur fond clair lié au primaire |
 | `--cyan` | #22d3ee | dégradé topbar |
 | `--ok / --ok-bg` | #16a34a / #f0fdf4 | messages .fb.ok |
@@ -28,10 +28,15 @@ Document de référence pour toute évolution de l'interface. À adapter (et met
 
 Règles : une seule couleur d'action primaire par écran ; l'état sélectionné = `outline:3px solid var(--primary)` + ✅.
 
+**RÈGLE IMMUABLE — couleurs des 2 types de boutons (figée en fin de style.css, ne pas modifier)** :
+- Type 1, bouton violet (dégradé Révi `#6d28d9→#9333ea`) : écriture et icônes BLANCHES (`!important`).
+- Type 2, bouton clair `.sec` (fond blanc) : écriture et icôs NOIRES `#1e1e1e` (`!important`).
+- Exceptions explicites : `.auth-apple` (fond noir → texte blanc), `.auth-google` (fond blanc → texte noir).
+
 ## 3. Typographie
 
 - Police système : -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial.
-- Base 16 px (html). Titres : h1 1.35rem, h2 1.1rem, h3 1rem.
+- Base 14 px (html, réduit de 16 en déc. 2026). Titres : h1 1.35rem, h2 1.1rem, h3 1rem.
 - Secondaire : `.s` = 0.78rem, --muted.
 - Boutons : .9–1rem, weight 700–900.
 - Fond noir (login/onboarding) : texte principal #e2e8f0, secondaire #cbd5e1, champs de saisie texte #1e293b (fond blanc).
@@ -67,10 +72,10 @@ Règles : une seule couleur d'action primaire par écran ; l'état sélectionné
 
 ## 5. Structure d'écran
 
-- **Topbar** : dégradé --primary→--cyan, logo robot + « Révi / Révi Boost / classe », sticky.
-- **Menu déroulant (droite, #lvl-drawer)** : statique = Profil, Saison 2, Support. Dynamique (#drawer-dyn, via refreshDrawer()) : avec profil actif → niveau du compte (non cliquable) + Lecture adaptée + Mes Révis + Révi Boost ; sans profil → rien. JAMAIS de liens `javascript:` ; fermeture via lvlDrawerClose().
+- **Topbar** : dégradé --primary→--cyan, logo robot + « Révi / Révi Calm / classe », sticky. Thème par page via setBg() (barre + tiroir accordés ; page lecture = bleu #2563eb).
+- **Menu déroulant (droite, #lvl-drawer)** : statique = Profil, Saison 2, Support. Dynamique (#drawer-dyn, via refreshDrawer()) : avec profil actif → niveau du compte (non cliquable) + 📖 Lecture adaptée (mini-logo assets/logo-lecture.svg) + 📸 Mes Révis + bouton 🌙 Révi Calm ON/OFF (toggleQuiet) ; sans profil → rien. La Lecture adaptée n'est PAS sur l'accueil, uniquement ici. JAMAIS de liens `javascript:` ; fermeture via lvlDrawerClose().
 - **Barre du bas** : Profil, Révi Créatif 📸, Certificat 🎓, Musique (injection sound.js), Accueil 🏠.
-- **Pied de page** : version vN (à incrémenter à CHAQUE push), « Qui sommes-nous ? », Confidentialité.
+- **Pied de page** : version vN seule (à incrémenter à CHAQUE push). La devise « Réviser Malin, réviser partout. » puis les boutons FAQ / Qui sommes-nous ? / Confidentialité (type clair, texte noir, centrés, empilés) n'apparaissent QUE sur la page profil/connexion et l'écran de création de compte.
 
 ## 6. Parcours
 
@@ -94,6 +99,12 @@ Données profil : name, photo, gender, moy, goal, fav, weak, lvl.
 ### Accueil (profil actif — fond image aléatoire, setBg())
 - Hero saison + menu « On fait quoi aujourd'hui, [prénom] ? » : 🎮 Faire un quizz · 📸 Mes Révis · 📅 Préparer une éval.
 - « Ma progression » : barre + Niveau/rang + points + lien Certificat d'Études (les détails vivent dans le Certificat, pas sur l'accueil).
+
+### Lecture adaptée (#/lecture — réactivée déc. 2026)
+- En-tête : logo SVG appli (assets/logo-lecture.svg, dégradé violet + livre blanc) + titre, thème bleu #2563eb.
+- Voix TTS au choix 🎙️ Femme / Homme (localStorage `revi5-tts-voice`), lecture par phrases (débit 0,95, tonalité selon la voix), plus fluide que l'ancien mot-à-mot.
+- Lectures sauvegardées : boutons icônes 📂 ouvrir / 🗑️ supprimer DANS le bloc, taille compacte.
+- Révi Calm (ex « Révi Boost » / Mode Zen) : noir et blanc, coupe le son, désactivé à chaque rechargement (réactivation manuelle), indisponible en invité.
 
 ### Préparer une éval (#/eval)
 Matière (grille logos) → sujet (modules) → module ouvert directement sur l'onglet Exercices (window.__eval).
