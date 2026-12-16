@@ -86,6 +86,10 @@ window.setBg = function(){
     document.body.style.background = th.bg;
     var tb = document.querySelector('header.topbar');
     if(tb) tb.style.background = th.bar;
+    var tg = document.querySelector('.lvl-toggle');
+    if(tg) tg.style.background = th.bar;
+    var pn = document.querySelector('.lvl-panel');
+    if(pn) pn.style.background = th.bar;
   } catch(e){}
 };
 window.setBg();
