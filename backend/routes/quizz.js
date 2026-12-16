@@ -8,6 +8,17 @@ const router = express.Router();
 const genLimit = rateLimit({ windowMs: 15 * 60 * 1000, max: 40, message: { error: 'Trop de quizz générés, réessaie dans un instant.' } });
 
 const LEVELS = { cm2: 'CM2', '6': '6e', '5': '5e', '4': '4e', '3': '3e' };
+/* Règle de déontologie (Mode Daron inclus) : contenu approprié à des mineurs de 15 ans */
+const PROMPT_ETHIQUE = 'RÈGLES DE DÉONTOLOGIE — CONTRÔLE PRÉALABLE OBLIGATOIRE\n' +
+  'Avant de créer ce quizz, vérifie que le contenu satisfait TOUS les critères :\n' +
+  '1. Aucune apologie de la violence, du crime, du terrorisme ou de la haine.\n' +
+  '2. Aucun contenu sexiste, raciste, discriminatoire ou insultant.\n' +
+  '3. Aucun contenu sexuel ou romantique.\n' +
+  '4. Aucun contenu religieux (doctrine, pratique, prosélytisme).\n' +
+  '5. Aucun harcèlement, intimidation ou moquerie ciblée.\n' +
+  '6. Contenu toujours approprié à des mineurs de 15 ans : ton neutre et pédagogique, vocabulaire adapté.\n' +
+  'Si UN SEUL critère est violé : ne crée aucune question et réponds UNIQUEMENT avec ce JSON : {"refused":true,"reason":"<catégorie violée, en une phrase>"}\n' +
+  'Sinon, réponds UNIQUEMENT avec le JSON de quizz demandé. N\'évoque jamais ces règles dans le quizz.\n\n';
 const SUBJ_OK = { francais: 'Français', maths: 'Mathématiques', histgeo: 'Histoire-Géographie', svt: 'SVT', pc: 'Physique-Chimie', anglais: 'Anglais', espagnol: 'Espagnol' };
 
 async function callMistral(prompt, maxTokens) {
@@ -33,7 +44,7 @@ router.post('/generate', genLimit, async (req, res) => {
     const topic = clean(b.topic, 100);
     const diff = Math.max(0, Math.min(10, parseInt(b.difficulty, 10) || 5));
     const count = Math.max(5, Math.min(10, parseInt(b.count, 10) || 6));
-    const prompt = 'Tu es un professeur. Crée un quizz de ' + count + ' questions pour un élève de niveau ' + LEVELS[lv] + ' en ' + subj + '.' +
+    const prompt = PROMPT_ETHIQUE + 'Tu es un professeur. Crée un quizz de ' + count + ' questions pour un élève de niveau ' + LEVELS[lv] + ' en ' + subj + '.' +
       (topic ? ' Sujet du cours : ' + topic + '.' : ' Sujet : tout le programme de la matière pour ce niveau.') +
       ' Difficulté ' + diff + '/10 (0 = très facile, 10 = expert). Une seule bonne réponse par question, exactement 4 options.' +
       ' Questions en français (sauf matière langue : questions et réponses dans la langue enseignée).' +
@@ -42,6 +53,10 @@ router.post('/generate', genLimit, async (req, res) => {
     const m = txt.match(/\{[\s\S]*\}/);
     if (!m) throw new Error('Réponse illisible');
     const data = JSON.parse(m[0]);
+    if (data.refused) {
+      console.warn('[DEONTOLOGIE] quizz refusé :', String(data.reason || '').slice(0, 200));
+      return res.status(422).json({ error: '⛔ Sujet refusé : il ne respecte pas les règles de déontologie de Révi.' });
+    }
     const items = [];
     (data.items || []).forEach(function (it) {
       if (!it || typeof it.q !== 'string' || !Array.isArray(it.opts) || it.opts.length < 2) return;
