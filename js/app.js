@@ -1,5 +1,5 @@
 (function(){
-var R5_VERSION = '2026-12-16.15';
+var R5_VERSION = '2026-12-16.16';
 window.R5_VERSION = R5_VERSION;
 var PRONOUNS = ['je','tu','il/elle','nous','vous','ils/elles'];
 var PROFILES_KEY = 'revi5-profiles-v1';
@@ -2438,11 +2438,20 @@ function genUpdateScore(modId, li){
   }
   $('gsc-' + li).innerHTML = done + ' / ' + L.items.length + ' réussies' + (done === L.items.length ? ' — parfait !' : '');
 }
+window.revi5Track = function(tool){
+  if(!window.__acctOK) return;
+  try {
+    fetch(API_BASE + '/api/auth/stats/event', { method: 'POST', credentials: 'include', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ type: tool, profileId: getActiveId() || null }) }).catch(function(){});
+  } catch(e){}
+};
 function route(){
   window.scrollTo(0,0);
   var h = location.hash.replace(/^#\/?/, '');
   var parts = h.split('/');
   refreshChip();
+  var _trk = { quizz: 'quizz', monquizz: 'quizz', eval: 'eval', mesrevis: 'mesrevis', creatif: 'creatif', lecture: 'lecture' };
+  if(_trk[parts[0]]) window.revi5Track(_trk[parts[0]]);
   if(parts[0] === 'confidentialite'){ renderPrivacy(); return; }
   if(parts[0] === 'certificat'){ renderCertificate(); return; }
   if(parts[0] === 'creatif'){
