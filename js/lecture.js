@@ -12,7 +12,9 @@ function esc(s){ return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;')
 var LECT = { id: '', img: null, texte: '', niveau: 1, taille: 20, interligne: 1.8, lu: 0, ficheDebloquee: false, fiche: null, tts: null, motEnCours: -1 };
 
 window.renderLecture = function () {
-  var h = '<h1>📖 Lecture adaptée</h1>' +
+  var h = '<div style="display:flex;align-items:center;gap:.7rem;margin:.4rem 0">' +
+    '<img src="assets/logo-lecture.svg?v=1" alt="" style="width:44px;height:44px;border-radius:12px;box-shadow:0 2px 6px rgba(0,0,0,.18)">' +
+    '<h1 style="margin:0">Lecture adaptée</h1></div>' +
     '<div class="capsule"><p class="s">📷 Photographie une à cinq pages de cours : le texte est lu adapté à ta lecture (syllabes, audio).</p></div>' +
     '<div class="row">' +
     '<label class="btn sec">📷 Prendre des photos (1 à 5)<input type="file" accept="image/*" capture="environment" multiple style="display:none" onchange="lecturePhoto(this)"></label>' +
