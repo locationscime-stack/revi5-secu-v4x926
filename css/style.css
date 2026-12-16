@@ -234,7 +234,7 @@ body.quiet, body.quiet *{font-family:'OpenDyslexic','Segoe UI',sans-serif !impor
 .lvl-drawer:hover .lvl-panel,.lvl-drawer.open .lvl-panel{transform:translate(0,0)}
 .lvl-panel button{border:1px solid rgba(255,255,255,.5); background:rgba(255,255,255,.15); color:#fff; font-weight:800; border-radius:999px; padding:.42rem .8rem; font-size:.85rem}
 .lvl-panel a{display:block; text-align:center; border:1px solid rgba(255,255,255,.5); background:rgba(255,255,255,.15); color:#fff; font-weight:800; border-radius:999px; padding:.42rem .8rem; font-size:.85rem; text-decoration:none}
-.lvl-panel button.on{background:#fff; color:var(--primary-dark)}
+.lvl-panel button.on{background:var(--primary-dark); color:#fff; border-color:rgba(255,255,255,.85)}
 /* ---- Bannieres Accueil (Easter Egg, Avent) : meme style que Saison 2 ---- */
 .home-banner{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center;justify-content:center;margin:.6rem 0}
 .egg-banner,.adv-banner{display:inline-block;padding:.55rem 1rem;border-radius:999px;background:linear-gradient(135deg,#ff00de,#8b00ff 55%,#ff0066);color:#ffe600;font-weight:900;border:2px solid #00ff88;box-shadow:0 0 14px #ff00de,0 0 30px rgba(139,0,255,.8);animation:s2flash 1s ease-in-out infinite;text-shadow:0 0 6px #ff00de;letter-spacing:.02em;font-size:.85rem}
