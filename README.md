@@ -279,3 +279,25 @@ npm run dev
 ## Ajouter un module
 
 Tout le contenu est dans `js/data.js` (5e), `js/data4.js` (4e) et `js/data_daron.js` (Daron) : ajouter une entrée dans `modules`, `fiches`, `lessons` et `generic` (ou `exos`) du niveau concerné.
+
+
+## Hors ligne (PRÉPARÉ, NON ACTIVÉ) — 16/12/2026
+
+Objectif : utiliser Révi hors ligne et à l'école. Tout le contenu pédagogique (fiches, leçons, exercices) est déjà dans les fichiers `js/data*.js` : l'app est 100 % fonctionnelle sans réseau une fois le shell mis en cache.
+
+**Ce qui est prêt dans le repo :**
+- `sw.js` — service worker cache-first sur l'app shell. Le backend `/api` n'est jamais caché. `CACHE` versionné : bump à chaque release (même n° que le footer), l'ancien cache est purgé à l'activation.
+- `manifest.json` — PWA standalone (Ajouter à l'écran d'accueil). Icônes provisoires : `assets/logo-calme.jpg` ; prévoir de vraies icônes 192/512.
+
+**Rien n'est branché** : aucune page n'enregistre le service worker, le comportement de l'app est inchangé.
+
+**Pour activer (phase 1) :**
+1. Ajouter dans `index.html` : `<link rel="manifest" href="manifest.json">` et l'enregistrement :
+   ```
+   if ('serviceWorker' in navigator) { navigator.serviceWorker.register('sw.js').catch(function(){}); }
+   ```
+2. Bump `CACHE` dans `sw.js` + footer vN à chaque release.
+
+**Phase 2 (à faire) : file d'attente de synchronisation.** `revi5SyncPush` échoue silencieusement hors ligne : les points gagnés hors ligne ne remontent pas. Prévu : queue `localStorage` (`revi5-sync-queue`), flush sur event `online` / `navigator.onLine`. Le pull garde déjà le total le plus élevé : pas de conflit.
+
+**Reste impossible hors ligne** : compte, connexion, achat Premium, traçage events (actions ponctuelles, à faire en ligne).
