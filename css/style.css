@@ -50,8 +50,6 @@ p{margin:.4rem 0}
 .mod .ic{width:44px; height:44px; border-radius:10px; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:1.2rem; color:#fff; flex:none}
 .mod .mt{font-weight:700} .mod .md{font-size:.8rem; color:var(--muted)}
 .tabs{display:flex; gap:.4rem; margin:.8rem 0; background:#e2e8f0; border-radius:10px; padding:.3rem}
-.tabs button{flex:1; border:0; background:transparent; padding:.55rem .4rem; border-radius:8px; font-weight:700; font-size:.85rem; color:var(--muted)}
-.tabs button.act{background:var(--card); color:var(--primary-dark); box-shadow:var(--shadow)}
 .lesson{background:var(--card); border:1px solid var(--border); border-radius:var(--radius); box-shadow:var(--shadow); padding:1rem 1.1rem 1.3rem}
 .lesson table{width:100%; border-collapse:collapse; margin:.7rem 0; font-size:.85rem}
 .lesson th,.lesson td{border:1px solid #e2e8f0; padding:.4rem .5rem; text-align:left}
@@ -72,7 +70,7 @@ input[type=text]{flex:1; min-width:150px; padding:.55rem .7rem; border:1.5px sol
 input[type=text]:focus{outline:2px solid var(--primary); border-color:var(--primary)}
 button.btn{border:0; background:var(--grad); color:#fff; font-weight:700; padding:.75rem 1.35rem; border-radius:999px; font-size:1rem; box-shadow:var(--btn-shadow)}
 button.btn.sec{background:#fff; color:var(--ink); border:1px solid #e5e7eb; box-shadow:none}
-label.btn{display:inline-block; cursor:pointer; background:var(--primary); color:#fff}
+label.btn{display:inline-block; cursor:pointer; background:var(--grad); color:#fff; border:0; font-weight:700; font-size:1rem; padding:.75rem 1.35rem; border-radius:999px; box-shadow:var(--btn-shadow)}
 label.btn.sec{background:#fff; color:var(--ink); border:1px solid #e5e7eb; box-shadow:none}
 button.btn:active{transform:scale(.97)}
 .fb{margin-top:.5rem; font-size:.9rem; border-radius:8px; padding:.5rem .7rem; display:none}
@@ -81,7 +79,6 @@ button.btn:active{transform:scale(.97)}
 .fb.info{display:block; background:#f1f5f9; color:var(--ink)}
 .score{font-weight:700; color:var(--primary-dark); margin:.6rem 0; font-size:.95rem}
 .choice{display:flex; gap:.5rem; flex-wrap:wrap; margin:.4rem 0}
-.choice button{flex:1; min-width:120px; padding:.6rem; border-radius:10px; border:1.5px solid #cbd5e1; background:#fff; font-weight:700; font-size:.9rem}
 .choice button.good{background:var(--ok-bg); border-color:var(--ok); color:var(--ok)}
 .choice button.badpick{background:var(--bad-bg); border-color:var(--bad); color:var(--bad)}
 .expl{display:none; margin-top:.5rem; font-size:.85rem; background:#f8fafc; border-left:3px solid var(--primary); padding:.5rem .7rem; border-radius:0 8px 8px 0}
@@ -123,13 +120,12 @@ h1.banner{margin:.8rem 0; padding:.7rem 1rem; border-radius:16px; color:#fff; fo
 .mod:hover{transform:translateY(-2px); box-shadow:0 12px 22px rgba(30,41,59,.22), inset 0 -4px 0 rgba(0,0,0,.08)}
 .ic{width:46px; height:46px; border-radius:13px; font-size:1.15rem; box-shadow:inset 0 -4px 0 rgba(0,0,0,.2), 0 4px 10px rgba(30,41,59,.2); flex:none; display:inline-flex; align-items:center; justify-content:center}
 .tabs{gap:.5rem}
-.tabs button{border-radius:999px; font-weight:800; text-transform:uppercase; letter-spacing:.05em; font-size:.78rem; padding:.45rem 1rem; border:none; color:#fff; background:#94a3b8; box-shadow:inset 0 -3px 0 rgba(0,0,0,.2), 0 3px 8px rgba(30,41,59,.18); cursor:pointer}
+.tabs button{flex:1; border-radius:999px; font-weight:800; text-transform:uppercase; letter-spacing:.05em; font-size:.78rem; padding:.45rem 1rem; border:none; color:#fff; background:#94a3b8; box-shadow:inset 0 -3px 0 rgba(0,0,0,.2), 0 3px 8px rgba(30,41,59,.18); cursor:pointer}
 .tabs button.act{background:linear-gradient(120deg,#38bdf8,#2563eb); box-shadow:0 5px 12px rgba(37,99,235,.4), inset 0 -3px 0 rgba(0,0,0,.2)}
-.choice button{border-radius:12px; border:1px solid rgba(30,41,59,.1); box-shadow:0 4px 10px rgba(30,41,59,.14), inset 0 -4px 0 rgba(0,0,0,.12); font-weight:700; transition:transform .12s}
+.choice button{flex:1; min-width:120px; padding:.6rem; border-radius:12px; border:1px solid rgba(30,41,59,.1); background:#fff; box-shadow:0 4px 10px rgba(30,41,59,.14), inset 0 -4px 0 rgba(0,0,0,.12); font-weight:700; font-size:.9rem; transition:transform .12s}
 .choice button:hover:not(:disabled){transform:translateY(-1px)}
-.btn{border-radius:12px; border:none; box-shadow:0 4px 10px rgba(30,41,59,.16), inset 0 -4px 0 rgba(0,0,0,.16); font-weight:800; text-transform:uppercase; letter-spacing:.04em; font-size:.85rem; padding:.55rem 1.1rem}
+.btn{border-radius:999px; border:0; font-weight:700; font-size:1rem; padding:.75rem 1.35rem}
 .btn:hover{transform:translateY(-1px)}
-.choice button.good{background:linear-gradient(120deg,#22c55e,#15803d); color:#fff; border-color:transparent}
 .pbar{height:16px; border-radius:999px; box-shadow:inset 0 2px 4px rgba(30,41,59,.2)}
 .pbar span{background:linear-gradient(90deg,#f59e0b,#facc15); border-radius:999px; box-shadow:0 0 8px rgba(250,204,21,.6)}
 .badge{border-radius:999px; font-weight:800; letter-spacing:.04em}
@@ -149,7 +145,6 @@ body.daron{background:linear-gradient(rgba(15,18,38,.45),rgba(15,18,38,.6)),url(
 .gf-in{width:100%}
 .choice button:disabled{opacity:.7;cursor:default}
 .btn:disabled{opacity:.6;cursor:default}
-.choice button.good{border-color:var(--ok);background:rgba(46,204,64,.15)}
 
 /* niveaux XP style Pokemon */
 .xpline{display:flex;align-items:center;gap:.5rem;margin:.8rem 0 .2rem}
@@ -255,8 +250,6 @@ body.quiet .brand-name,body.quiet .brand-sub{color:#000 !important}
 body.quiet .brand-logo.logo-normal{display:none}
 body.quiet .brand-logo.logo-calme{display:block; filter:none; box-shadow:none; border:2px solid #000}
 body.quiet .exo,body.quiet .card,body.quiet .prof-card,body.quiet .capsule{background:#fff !important;color:#000 !important;border:2px solid #000 !important;box-shadow:none !important}
-body.quiet .btn{background:#fff !important;color:#000 !important;border:2px solid #000 !important}
-body.quiet .btn.sec{background:#fff !important;color:#000 !important}
 body.quiet .hero{background:#fff !important;color:#000 !important;border:2px solid #000}
 body.quiet .hero-tag{background:#000 !important;color:#fff !important}
 body.quiet h1,body.quiet h2,body.quiet h3,body.quiet .t,body.quiet b{color:#000 !important}
@@ -331,3 +324,6 @@ button.btn svg,label.btn svg,a.btn svg{fill:#fff !important}
 button.btn.sec,label.btn.sec,a.btn.sec,.auth-google{color:#1e1e1e !important}
 button.btn.sec svg,label.btn.sec svg,a.btn.sec svg{fill:#1e1e1e !important}
 .auth-apple{color:#fff !important}
+/* ---- Révi Calm (quiet) : placé APRÈS la règle immuable — boutons noirs sur blanc ---- */
+body.quiet .btn,body.quiet .lvl-switch button.on,body.quiet .lvl-panel button.on{background:#fff !important;color:#000 !important;border:2px solid #000 !important}
+body.quiet .btn svg{fill:#000 !important}
