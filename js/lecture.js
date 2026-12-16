@@ -27,9 +27,10 @@ window.renderLecture = function () {
 };
 
 function isQuiet() { try { return localStorage.getItem('revi5-quiet-v1') === '1'; } catch (e) { return false; } }
+function lectVoice() { try { return localStorage.getItem('revi5-tts-voice') || 'f'; } catch (e) { return 'f'; } }
 window.toggleQuiet = function () {
   var aid = null; try { aid = localStorage.getItem('revi5-active-v1') || null; } catch (e) {}
-  if (!aid || aid === 'invite') { alert('Crée un profil pour utiliser le Mode Révi Boost (indisponible en mode invité).'); return; }
+  if (!aid || aid === 'invite') { alert('Crée un profil pour utiliser le Mode Révi Calm (indisponible en mode invité).'); return; }
   var on = !isQuiet();
   try { localStorage.setItem('revi5-quiet-v1', on ? '1' : '0'); } catch (e) {}
   document.body.classList.toggle('quiet', on);
@@ -99,6 +100,7 @@ function renderLectZone() {
     '<option value="2"' + (LECT.niveau === 2 ? ' selected' : '') + '>Syllabes (pho·to)</option></select></label>' +
     '<label class="s">Taille : <input type="range" min="14" max="28" value="' + LECT.taille + '" oninput="LECT.taille=+this.value;renderLectZone()"></label>' +
     '<label class="s">Interligne : <input type="range" min="15" max="25" value="' + Math.round(LECT.interligne * 10) + '" oninput="LECT.interligne=this.value/10;renderLectZone()"></label>' +
+    '<label class="s">🎙️ Voix : <select onchange="localStorage.setItem(\'revi5-tts-voice\',this.value)"><option value="f"' + (lectVoice() === 'f' ? ' selected' : '') + '>Femme</option><option value="h"' + (lectVoice() === 'h' ? ' selected' : '') + '>Homme</option></select></label>' +
     '<button class="btn sec" onclick="lectTts()">🔊 Lire</button><button class="btn sec" onclick="lectStop()">⏹</button>' +
     '</div>' +
     '<div class="pbar"><span style="width:' + pct + '%"></span></div><p class="s">Progression : ' + pct + ' %</p>' +
@@ -134,18 +136,34 @@ function lectFicheHtml(f) {
 window.lectTts = function () {
   if (!LECT.texte) return;
   window.speechSynthesis && speechSynthesis.cancel();
-  var mots = LECT.texte.split(/(\s+)/);
+  var vf = lectVoice();
+  var v = null;
+  try {
+    var vs = speechSynthesis.getVoices ? speechSynthesis.getVoices() : [];
+    for (var k = 0; k < vs.length; k++) {
+      if (!vs[k] || !vs[k].lang || vs[k].lang.toLowerCase().indexOf('fr') !== 0) continue;
+      var n = (vs[k].name || '').toLowerCase();
+      var male = /thomas|nicolas|paul|henri|claude|olivier|jean|guillaume|jerome|homme|male/.test(n);
+      if ((vf === 'h') === male) { v = vs[k]; break; }
+    }
+    if (!v) { for (var k2 = 0; k2 < vs.length; k2++) { if (vs[k2] && vs[k2].lang && vs[k2].lang.toLowerCase().indexOf('fr') === 0) { v = vs[k2]; break; } } }
+  } catch (e) {}
+  var ph = LECT.texte.match(/[^.!?\n]+[.!?]*/g) || [LECT.texte];
   var pos = 0, idx = 0;
   var speakNext = function () {
-    if (idx >= mots.length) return;
-    var u = new SpeechSynthesisUtterance(mots[idx]);
-    u.lang = 'fr-FR'; u.rate = 1;
-    LECT.motEnCours = idx; idx += 2; pos += mots[idx - 2] ? mots[idx - 2].length : 0;
-    LECT.lu = Math.max(LECT.lu, pos);
+    if (idx >= ph.length) return;
+    var chunk = ph[idx];
+    var u = new SpeechSynthesisUtterance(chunk);
+    u.lang = 'fr-FR'; u.rate = .95;
+    u.pitch = vf === 'h' ? .8 : 1.05;
+    if (v) u.voice = v;
+    pos += chunk.length; LECT.lu = Math.max(LECT.lu, pos);
+    idx++;
     u.onend = speakNext;
     speechSynthesis && speechSynthesis.speak(u);
   };
   speakNext();
+  try { speechSynthesis.getVoices && speechSynthesis.getVoices(); } catch (e) {}
 };
 window.lectStop = function () { window.speechSynthesis && speechSynthesis.cancel(); };
 
@@ -187,8 +205,9 @@ function lectRenderSaved(){
       list.forEach(function (it) {
         h2 += '<div class="prof-line"><div style="flex:1"><b>' + esc(it.title || 'Lecture') + '</b><br><span class="s">' +
           (it.updated_at ? new Date(it.updated_at).toLocaleDateString('fr-FR') : '') + ((it.data && it.data.fiche) ? ' — fiche incluse' : '') + '</span></div>' +
-          '<button class="btn sec" data-lid="' + esc(it.lectId) + '" onclick="lectOpen(this.dataset.lid)">Ouvrir</button> ' +
-          '<button class="btn sec" data-lid="' + esc(it.lectId) + '" onclick="lectDel(this.dataset.lid)">Supprimer</button></div>';
+          '<div style="display:flex;gap:.4rem;align-items:center;flex:none">' +
+          '<button class="btn sec" style="padding:.35rem .6rem" title="Ouvrir" data-lid="' + esc(it.lectId) + '" onclick="lectOpen(this.dataset.lid)">📂</button>' +
+          '<button class="btn sec" style="padding:.35rem .6rem" title="Supprimer" data-lid="' + esc(it.lectId) + '" onclick="lectDel(this.dataset.lid)">🗑️</button></div></div>';
       });
       box.innerHTML = h2 + '</section>';
     })
@@ -218,7 +237,7 @@ window.lectDel = function (lid) {
     .catch(function () { alert('Suppression impossible.'); });
 };
 
-// init au chargement : départ TOUJOURS en mode normal (le Mode Zen/Révi Boost se réactive manuellement)
+// init au chargement : départ TOUJOURS en mode normal (le Mode Zen/Révi Calm se réactive manuellement)
 document.addEventListener('DOMContentLoaded', function () {
   try { localStorage.setItem('revi5-quiet-v1', '0'); } catch (e) {}
   document.body.classList.remove('quiet');
