@@ -1,5 +1,5 @@
 (function(){
-var R5_VERSION = '2026-12-16.11';
+var R5_VERSION = '2026-12-16.12';
 window.R5_VERSION = R5_VERSION;
 var PRONOUNS = ['je','tu','il/elle','nous','vous','ils/elles'];
 var PROFILES_KEY = 'revi5-profiles-v1';
@@ -150,6 +150,33 @@ function match(v, item){
 /* ---------- profils ---------- */
 function loadProfiles(){ try { return JSON.parse(localStorage.getItem(PROFILES_KEY)) || []; } catch(e){ return []; } }
 function saveProfiles(l){ try { localStorage.setItem(PROFILES_KEY, JSON.stringify(l)); } catch(e){} }
+// La mémoire des comptes/profils vit dans la base de données : le localStorage n'est qu'un cache.
+window.syncProfilesFromCloud = function (cb) {
+  fetch(API_BASE + '/api/auth/profiles', { credentials: 'include' })
+    .then(function(r){ if(!r.ok) throw 0; return r.json(); })
+    .then(function(j){
+      var remote = j.profiles || [];
+      if(!remote.length) return;
+      var local = loadProfiles();
+      var byId = {}; for(var q=0;q<local.length;q++) byId[String(local[q].id)] = local[q];
+      var next = [];
+      for(var i2=0;i2<remote.length;i2++){
+        var sp = remote[i2];
+        var np = byId[String(sp.id)] || { photo:'', moy:'', goal:'', fav:[], weak:[], created:Date.now() };
+        np.id = String(sp.id); np.name = String(sp.name || 'Élève');
+        np.code = String(sp.code || genCode()); np.reward = sp.reward || '';
+        if(sp.lvl) np.lvl = sp.lvl;
+        next.push(np);
+      }
+      saveProfiles(next);
+      var act = getActiveId(); var ok = false;
+      for(var k2=0;k2<next.length;k2++) if(String(next[k2].id) === act) ok = true;
+      if(!ok && next.length) setActive(next[0].id);
+      window.refreshDrawer && window.refreshDrawer();
+      cb && cb(next);
+    })
+    .catch(function(){ cb && cb(null); });
+};
 function getActiveId(){ try { return localStorage.getItem(ACTIVE_KEY) || ''; } catch(e){ return ''; } }
 function setActive(id){ try { localStorage.setItem(ACTIVE_KEY, id); } catch(e){} }
 function getActiveProfile(){
@@ -771,6 +798,7 @@ function renderProfiles(){
     .then(function(r){ if(!r.ok) throw 0; return r.json(); })
     .then(function(){
       window.__acctOK = true;
+      window.syncProfilesFromCloud();
       window.loadPremium(); // APRÈS le refresh : cookie frais, le statut Premium se vérifie toujours
       if((window.location.hash === '#/profil' || !location.hash) && !prevAcct) renderProfiles();
     })
@@ -876,6 +904,7 @@ window.acctLogin = function(){
       if(o.j.refreshToken) localStorage.setItem('revi5-refresh', o.j.refreshToken);
       window.__acctOK = true;
       st.className = 'fb ok show'; st.innerHTML = '✅ Connecté — ' + (o.j.profiles || []).length + ' profil(s).';
+      window.syncProfilesFromCloud();
       var sp = (o.j.profiles || [])[0];
       var lp = loadProfiles();
       var deja = false;
@@ -898,6 +927,7 @@ window.acctLogout = function(){
   window.__acctOK = false;
   window.__fullLogout = true;
   setActive('');
+  try { localStorage.removeItem(PROFILES_KEY); } catch(e){}
   try { localStorage.removeItem(LEVEL_KEY); } catch(e){}
   window.refreshDrawer && window.refreshDrawer();
   window.setBg && window.setBg();
