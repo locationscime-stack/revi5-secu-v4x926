@@ -411,7 +411,7 @@ window.eggPick = function(i, o){
   var good = it.a === o;
   if (good) {
     addPoint('egg.' + i, 2);
-    fb.innerHTML = 'Bravo ! +2 Révi points (+2 min de jeu)';
+    fb.innerHTML = 'Bravo ! +2 Révi points';
   } else {
     fb.innerHTML = 'Raté ! ' + it.e;
   }
@@ -433,25 +433,7 @@ function usedTimeKey(){ return 'revi5-time-used-' + (getActiveId() || 'invite');
 function loadUsedMinutes(){ try { return parseInt(localStorage.getItem(usedTimeKey()) || '0', 10) || 0; } catch(e){ return 0; } }
 function minutesLeft(){ return Math.max(0, Math.min(countPoints(''), 120) - loadUsedMinutes()); }
 window.useMyTime = function(){
-  var avail = minutesLeft();
-  if (avail <= 0){ alert('Aucune minute à utiliser pour l\'instant : révise d\'abord pour gagner du temps de jeu !'); return; }
-  var m;
-  if (loadUsedMinutes() <= 0){
-    m = Math.min(20, avail);
-    if (!confirm('Première utilisation : valider ' + m + ' minutes de jeu ?')) return;
-  } else {
-    var t = prompt('Temps supplémentaire : combien de minutes utiliser ? (par tranches de 10, il te reste ' + avail + ' min)', '10');
-    if (t === null) return;
-    m = parseInt(t, 10);
-    if (isNaN(m) || m <= 0 || m % 10 !== 0){ alert('Choisis un multiple de 10 minutes.'); return; }
-    if (m > avail){ alert('Il ne te reste que ' + avail + ' min.'); return; }
-  }
-  var code = prompt('Entre le code parent pour valider les ' + m + ' minutes :');
-  if (code === null) return;
-  var nc = normPin(code); if (nc !== 'R56667'){ alert('Code parent incorrect : temps non validé.'); return; }
-  try { localStorage.setItem(usedTimeKey(), String(loadUsedMinutes() + m)); } catch(e){}
-  alert('🎉 ' + m + ' minutes de jeu validées ! Amuse-toi bien.');
-  renderCertificate();
+  alert('🎁 Révi points : ' + countPoints('') + '.\nIls seront convertis en récompense plus tard.');
 };
 window.boughtPoints = function(lv){
   try { return parseInt(localStorage.getItem('revi5-bought-' + (lv || getLevel())) || '0', 10) || 0; } catch(e){ return 0; }
@@ -486,13 +468,13 @@ function renderCertificate(){
       '<div class="cert-stats">' +
         '<div class="cstat"><b>' + g.pts + '</b><span>Révi points</span></div>' +
         '<div class="cstat"><b>' + L.rank.e + ' ' + L.rank.t + '</b><span>Niveau ' + L.level + '</span></div>' +
-        '<div class="cstat"><b>' + minutesLeft() + ' min</b><span>Temps de jeu dispo</span></div>' +
+        '<div class="cstat"><b>' + countPoints('') + '</b><span>Révi points</span></div>' +
         '<div class="cstat"><b>' + eg + ' 🥚</b><span>Easter Eggs trouvés</span></div>' +
         (getActiveId() && getActiveId() !== 'invite'
           ? '<div class="cstat"><b>' + (g.pts / 10).toFixed(2) + ' €</b><span>Convertibles en crédit <b id="cert-monnaie">…</b></span></div>'
           : '') +
       '</div>' +
-      '<div class="cert-actions" style="text-align:center; margin:.8rem 0"><button class="btn" onclick="useMyTime()" style="width:100%">🎮 Utiliser mon temps (' + minutesLeft() + ' min)</button>' +
+      '<div class="cert-actions" style="text-align:center; margin:.8rem 0"><button class="btn" onclick="useMyTime()" style="width:100%">🎁 Mes Révi points (' + countPoints('') + ')</button>' +
       '<button class="btn" onclick="receiveReward()" style="width:100%; margin-top:.5rem">' + '🎁 Recevoir ma récompense</button></div>' +
       '<p class="cert-sign">Signature de l’Académie — <i>Révi</i></p>' +
     '</section>';
@@ -1870,7 +1852,7 @@ function home(){
   var pct = Math.round(g.pts / g.total * 100);
   var p = getActiveProfile();
   var h = '<section class="hero"><span class="hero-tag">PRÉQUELL — NOUVELLES QUÊTES</span><h1>Bienvenue sur Révi</h1>' +
-    '<p>Ta nouvelle appli de révisions !!<br>Choisis ta classe ici <svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" aria-hidden=\"true\" style=\"vertical-align:middle\"><circle cx=\"5\" cy=\"5\" r=\"2.2\" fill=\"#fff\"/><circle cx=\"5\" cy=\"12\" r=\"2.2\" fill=\"#fff\"/><circle cx=\"5\" cy=\"19\" r=\"2.2\" fill=\"#fff\"/><path d=\"M10.5 5h10M10.5 12h10M10.5 19h10\" stroke=\"#fff\" stroke-width=\"2.2\" stroke-linecap=\"round\"/></svg><br>1 bonne réponse = 1 min de temps de jeu gagné.</p></section>';
+    '<p>Ta nouvelle appli de révisions !!<br>Choisis ta classe ici <svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" aria-hidden=\"true\" style=\"vertical-align:middle\"><circle cx=\"5\" cy=\"5\" r=\"2.2\" fill=\"#fff\"/><circle cx=\"5\" cy=\"12\" r=\"2.2\" fill=\"#fff\"/><circle cx=\"5\" cy=\"19\" r=\"2.2\" fill=\"#fff\"/><path d=\"M10.5 5h10M10.5 12h10M10.5 19h10\" stroke=\"#fff\" stroke-width=\"2.2\" stroke-linecap=\"round\"/></svg><br>1 bonne réponse = 1 Révi point gagné.</p></section>';
   var _am = getActiveProfile();
   if(_am){
     h += '<section class="exo menu-today"><h2>On fait quoi aujourd\'hui, ' + esc(_am.name) + ' ?</h2>' +
@@ -2040,7 +2022,7 @@ window.checkTransform = function(key, i){
   fb.className = 'fb ' + (ok ? 'ok' : 'bad');
   if(ok){
     var isNew = addPoint('fr.discours.' + key + '.' + i);
-    fb.innerHTML = 'Bravo, c’est exactement ça !' + (isNew ? ' +1 Révi point (+1 min de jeu)' : '');
+    fb.innerHTML = 'Bravo, c’est exactement ça !' + (isNew ? ' +1 Révi point' : '');
   } else if(norm(v)){
     fb.innerHTML = 'Raté, réponse figée. Vérifie : mots de liaison, pronoms, temps, indicateurs de temps et de lieu.';
   } else {
@@ -2082,7 +2064,7 @@ window.checkType = function(i){
   fb.className = 'fb ' + (ok ? 'ok' : 'bad');
   if(ok){
     var isNew = addPoint('fr.discours.type.' + i);
-    fb.innerHTML = 'Parfait ! ' + it.e + (isNew ? ' +1 Révi point (+1 min de jeu)' : '');
+    fb.innerHTML = 'Parfait ! ' + it.e + (isNew ? ' +1 Révi point' : '');
   } else if(norm(v)){
     fb.innerHTML = 'Raté, réponse figée. Réponse : <b>' + it.a + '</b><br><i>' + it.e + '</i>';
   } else {
@@ -2158,7 +2140,7 @@ window.pickChoice = function(i, t){
   var gained = '';
   if(good){
     var isNew = addPoint('fr.conj.choix.' + i);
-    gained = isNew ? ' +1 Révi point (+1 min de jeu)' : '';
+    gained = isNew ? ' +1 Révi point' : '';
   }
   ex.innerHTML = (good ? '<b>Correct !</b> ' : '<b>Raté.</b> ') + it.e + gained;
   var done = 0, all = window.DATA.exos.conjugaison.choix;
@@ -2200,7 +2182,7 @@ window.checkFill = function(i){
     var btnOk = $('fill-btn-' + i);
     if(btnOk) btnOk.disabled = true;
     for(var q2=0;q2<inputs.length;q2++){ inputs[q2].readOnly = true; }
-    fb.innerHTML = 'Parfait ! ' + it.e + (isNew ? ' +1 Révi point (+1 min de jeu)' : '');
+    fb.innerHTML = 'Parfait ! ' + it.e + (isNew ? ' +1 Révi point' : '');
   } else {
     var anyVal = false;
     for(var z=0;z<inputs.length;z++){ if(norm(inputs[z].value)) anyVal = true; }
@@ -2258,7 +2240,7 @@ window.checkTrainer = function(){
   if(ok===6){
     var isNew = addPoint('fr.trainer.' + tense + '.' + verb);
     fb.className = 'fb ok';
-    fb.innerHTML = 'Sans faute, bravo !' + (isNew ? ' +1 Révi point (+1 min de jeu)' : ' (point déjà gagné sur ce tableau)');
+    fb.innerHTML = 'Sans faute, bravo !' + (isNew ? ' +1 Révi point' : ' (point déjà gagné sur ce tableau)');
   } else {
     fb.className = 'fb bad';
     fb.innerHTML = ok + ' / 6 formes correctes. Les encadrées en rouge sont à revoir.';
@@ -2370,7 +2352,7 @@ window.checkGenTransform = function(subj, modId, li, i){
   if(ok){
     var isNew = addPoint(genKey(subj, modId, li, i));
     window.genLock(subj, modId, li, i);
-    fb.innerHTML = 'Bravo !' + (isNew ? ' +1 Révi point (+1 min de jeu)' : '') + (it.e ? ' ' + it.e : '');
+    fb.innerHTML = 'Bravo !' + (isNew ? ' +1 Révi point' : '') + (it.e ? ' ' + it.e : '');
   } else if(norm(v)){
     window.genFail(subj, modId, li, i);
     fb.innerHTML = 'Raté, réponse figée.' + (it.hint ? ' <i>Indice : ' + it.hint + '</i>' : '');
@@ -2394,7 +2376,7 @@ window.checkGenChoice = function(subj, modId, li, i, o){
   if(good){
     var isNew = addPoint(genKey(subj, modId, li, i));
     window.genLock(subj, modId, li, i);
-    gained = isNew ? ' +1 Révi point (+1 min de jeu)' : '';
+    gained = isNew ? ' +1 Révi point' : '';
   } else {
     window.genFail(subj, modId, li, i);
   }
@@ -2442,7 +2424,7 @@ window.checkGenFill = function(subj, modId, li, i){
   if(allOk){
     var isNew = addPoint(genKey(subj, modId, li, i));
     window.genLock(subj, modId, li, i);
-    fb.innerHTML = 'Parfait ! ' + it.e + (isNew ? ' +1 Révi point (+1 min de jeu)' : '');
+    fb.innerHTML = 'Parfait ! ' + it.e + (isNew ? ' +1 Révi point' : '');
   } else {
     var anyVal = false;
     for(var z=0;z<inputs.length;z++){ if(norm(inputs[z].value)) anyVal = true; }
@@ -2711,3 +2693,5 @@ window.refreshDrawer();
   mountFab();
   setInterval(function(){ mountFab(); applyDys(); }, 800);
 })();
+
+/* ===== Révi points : plus aucune référence aux minutes (17/12/2026) — valeur en argent connectée plus tard ===== */
