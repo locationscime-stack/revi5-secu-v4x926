@@ -369,3 +369,7 @@ body.quiet .btn svg{fill:#000 !important}
 body.quiet #dys-fab{background:#000 !important; color:#fff !important; border-color:#fff !important}
 body.quiet .dys-lesson b{background:#222 !important; color:#fff !important}
 body.quiet .dys-kw{background:#222 !important; color:#fff !important}
+
+/* ===== Fix 17/12/2026 : champs >= 16px — iOS ne zoome plus automatiquement à la sélection (écrans connexion/onboarding) ===== */
+input,select,textarea{font-size:16px !important; max-width:100%}
+input[type=checkbox],input[type=radio],input[type=file]{font-size:inherit !important}
