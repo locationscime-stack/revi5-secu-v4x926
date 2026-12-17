@@ -2528,7 +2528,7 @@ try {
     }
   }
   var _sub = document.querySelector('.brand-sub');
-  if(_sub){ _sub.textContent = (_lvl === '4') ? 'Révisions 4e' : (_lvl === '6') ? 'Révisions 6e' : (_lvl === '3') ? 'Révisions 3e' : (_lvl === 'daron' ? 'Mode Daron' : (_lvl === 'cm2' ? 'CM2' : 'Révisions 5e')); }
+  if(_sub){ _sub.textContent = ''; _sub.style.display = 'none'; }
   document.title = (_lvl === 'daron') ? 'Révi — Mode Daron' : 'Saison 1 — Révi';
   document.body.className = (document.body.className || '').replace(' daron', '') + (_lvl === 'daron' ? ' daron' : '');
   var _creaBtn = document.getElementById('bar-crea');
