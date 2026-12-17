@@ -202,7 +202,7 @@ body.quiet #snd-toggle svg path{fill:#000 !important; stroke:#000 !important}
 /* Mode Zen : adaptation dyslexie globale */
 @font-face{font-family:'OpenDyslexic'; src:url('../assets/fonts/OpenDyslexic-Regular.woff') format('woff'); font-weight:400; font-display:swap}
 @font-face{font-family:'OpenDyslexic'; src:url('../assets/fonts/OpenDyslexic-Bold.woff') format('woff'); font-weight:700; font-display:swap}
-body.quiet, body.quiet *{font-family:'OpenDyslexic','Segoe UI',sans-serif !important; letter-spacing:.05em !important; word-spacing:.16em !important; line-height:1.7 !important}
+/* Mode calme : police du mode normal conservée (17/12/2026) — seules les couleurs changent */
 
 /* ===== revi creatif ===== */
 .crea-preview{display:block; max-width:100%; max-height:260px; margin:.6rem auto; border-radius:12px; border:2px solid #e2e8f0}
@@ -358,3 +358,14 @@ body.quiet .dys-texte{background:#000 !important;color:#fff !important;border:2p
 body.quiet .dys-texte .mot{background:#333 !important;color:#fff !important}
 body.quiet .btn,body.quiet .lvl-switch button.on,body.quiet .lvl-panel button.on{background:#fff !important;color:#000 !important;border:2px solid #fff !important}
 body.quiet .btn svg{fill:#000 !important}
+
+/* ===== DysPlay : mode lecture adaptée (dyslexie) — espacement, mots clés, verbes ===== */
+.dys-lesson{font-family:Verdana,Geneva,sans-serif !important; font-size:1.12rem !important; letter-spacing:.045em !important; word-spacing:.22em !important; line-height:1.85 !important}
+.dys-lesson b{background:#fff8d6; border-radius:4px; padding:0 .15em}
+#dys-fab{position:fixed; right:12px; bottom:74px; z-index:60; border-radius:999px; padding:.55rem .8rem; font-weight:700; border:1.5px solid var(--border); background:var(--card); color:var(--ink); cursor:pointer; box-shadow:var(--shadow)}
+#dys-fab:active{transform:scale(.95)}
+.dys-kw{display:inline-block; margin:.2rem; background:#e0e7ff; border-radius:8px; padding:.25rem .5rem; font-weight:700; font-size:.95rem}
+.dys-panel{margin-top:.8rem}
+body.quiet #dys-fab{background:#000 !important; color:#fff !important; border-color:#fff !important}
+body.quiet .dys-lesson b{background:#222 !important; color:#fff !important}
+body.quiet .dys-kw{background:#222 !important; color:#fff !important}
