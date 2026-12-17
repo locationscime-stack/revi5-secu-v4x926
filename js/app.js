@@ -1641,6 +1641,17 @@ window.obFinish = function(){
     try { var s0 = loadScore(); if(s0['beta-start'] === undefined){ s0['beta-start'] = 20; saveScore(s0); } } catch(e){} /* Bêta : 20 points offerts */
       window.setBg();
       try { localStorage.setItem(LEVEL_KEY, p.lvl); } catch(e){}
+      try { /* Bêta : applique immédiatement le niveau choisi (le swap window.DATA ne se fait qu'au chargement sinon -> profil 5e bloqué en CM2) */
+        var lvx = p.lvl || '5';
+        if(window.DATA5 === undefined) window.DATA5 = window.DATA;
+        if(lvx === '4' && window.DATA4){ window.DATA = window.DATA4; }
+        else if(lvx === '6' && window.DATA6){ window.DATA = window.DATA6; }
+        else if(lvx === '3' && window.DATA3){ window.DATA = window.DATA3; }
+        else if(lvx === 'daron' && window.DATAD){ window.DATA = window.DATAD; }
+        else if(lvx === 'cm2' && window.DATACM2){ window.DATA = window.DATACM2; }
+        else { window.DATA = window.DATA5; }
+      } catch(e){}
+      window.refreshDrawer && window.refreshDrawer();
       window._pfPhoto = '';
       OB.step = 9;
       renderOnboarding();
