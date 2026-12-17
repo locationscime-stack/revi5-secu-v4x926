@@ -261,6 +261,7 @@ window.askPin = function(onDone, creating){
 };
 function pkey(){ return 'revi5-progress-' + (getActiveId() || 'invite'); }
 function avatarHtml(p, size){
+  if(p && p.photo && String(p.photo).indexOf('emoji:') === 0) return '<span class="avatar av-txt" style="width:' + size + 'px;height:' + size + 'px;line-height:' + size + 'px;font-size:' + Math.round(size*0.55) + 'px">' + esc(p.photo.slice(6)) + '</span>';
   if(p && p.photo) return '<img class="avatar" src="' + p.photo + '" alt="" style="width:' + size + 'px;height:' + size + 'px">';
   var n = p ? esc(p.name.charAt(0).toUpperCase()) : '?';
   return '<span class="avatar av-txt" style="width:' + size + 'px;height:' + size + 'px;font-size:' + Math.round(size*0.45) + 'px;line-height:' + size + 'px">' + n + '</span>';
@@ -847,7 +848,7 @@ function renderProfiles(){
 }
 /* ---- Limites compte gratuit : 3 quizz/jour, 1 Mes Révi/jour, 1 éval/jour — Premium sans limite ---- */
 window.freeMax = { quizz: 3, mr: 1, eval: 1 };
-window.isPremiumUser = function(){ return window.__premium === true; };
+window.isPremiumUser = function(){ return true; }; /* Bêta : accès complet pour tous */
 window.freeCount = function(kind){
   try {
     var k = 'revi5-free-' + kind + '-' + (getActiveId() || 'x') + '-' + todayStr();
@@ -997,6 +998,7 @@ window.loadPremium = function(){
   fetch(API_BASE + '/api/payment/status', { credentials: 'include' })
     .then(function(r){ if(!r.ok) throw new Error('http ' + r.status); return r.json(); })
     .then(function(j){
+      j.premium = true; j.trial = false; /* Bêta : accès complet */
       el.className = 'fb ' + (j.premium ? 'ok' : 'info') + ' show';
       el.innerHTML = j.premium
         ? (j.trial
@@ -1123,7 +1125,25 @@ function renderOnboarding(){
     h += '<div class="prof-line" style="align-items:flex-start"><div id="pf-preview">' +
       '<span class="avatar av-txt" style="width:56px;height:56px;line-height:56px;font-size:24px">?</span></div>' +
       '<div style="flex:1"><input type="text" id="pf-name" placeholder="Ton prénom ou pseudo" style="width:100%">' +
-      '<p><label class="btn sec" style="display:inline-block">Choisir une photo<input type="file" id="pf-file" accept="image/*" style="display:none" onchange="previewPhoto(this)"></label></p>' +
+      '<p class="s" style="margin:.6rem 0 .2rem">Choisis ton avatar :</p>' +
+      '<div id="pf-avatars" style="display:flex;flex-wrap:wrap;gap:.45rem;margin:.2rem 0 .5rem">' +
+      '<button type="button" class="btn sec" style="padding:.3rem .55rem;font-size:1.5rem;line-height:1" data-e="🐶" onclick="pickAvatar(this)">🐶</button>' +
+      '<button type="button" class="btn sec" style="padding:.3rem .55rem;font-size:1.5rem;line-height:1" data-e="🐱" onclick="pickAvatar(this)">🐱</button>' +
+      '<button type="button" class="btn sec" style="padding:.3rem .55rem;font-size:1.5rem;line-height:1" data-e="🦊" onclick="pickAvatar(this)">🦊</button>' +
+      '<button type="button" class="btn sec" style="padding:.3rem .55rem;font-size:1.5rem;line-height:1" data-e="🐼" onclick="pickAvatar(this)">🐼</button>' +
+      '<button type="button" class="btn sec" style="padding:.3rem .55rem;font-size:1.5rem;line-height:1" data-e="🦁" onclick="pickAvatar(this)">🦁</button>' +
+      '<button type="button" class="btn sec" style="padding:.3rem .55rem;font-size:1.5rem;line-height:1" data-e="🐯" onclick="pickAvatar(this)">🐯</button>' +
+      '<button type="button" class="btn sec" style="padding:.3rem .55rem;font-size:1.5rem;line-height:1" data-e="🐨" onclick="pickAvatar(this)">🐨</button>' +
+      '<button type="button" class="btn sec" style="padding:.3rem .55rem;font-size:1.5rem;line-height:1" data-e="🐸" onclick="pickAvatar(this)">🐸</button>' +
+      '<button type="button" class="btn sec" style="padding:.3rem .55rem;font-size:1.5rem;line-height:1" data-e="🦉" onclick="pickAvatar(this)">🦉</button>' +
+      '<button type="button" class="btn sec" style="padding:.3rem .55rem;font-size:1.5rem;line-height:1" data-e="🐙" onclick="pickAvatar(this)">🐙</button>' +
+      '<button type="button" class="btn sec" style="padding:.3rem .55rem;font-size:1.5rem;line-height:1" data-e="🦄" onclick="pickAvatar(this)">🦄</button>' +
+      '<button type="button" class="btn sec" style="padding:.3rem .55rem;font-size:1.5rem;line-height:1" data-e="🦋" onclick="pickAvatar(this)">🦋</button>' +
+      '<button type="button" class="btn sec" style="padding:.3rem .55rem;font-size:1.5rem;line-height:1" data-e="🐢" onclick="pickAvatar(this)">🐢</button>' +
+      '<button type="button" class="btn sec" style="padding:.3rem .55rem;font-size:1.5rem;line-height:1" data-e="🤖" onclick="pickAvatar(this)">🤖</button>' +
+      '<button type="button" class="btn sec" style="padding:.3rem .55rem;font-size:1.5rem;line-height:1" data-e="👻" onclick="pickAvatar(this)">👻</button>' +
+      '<button type="button" class="btn sec" style="padding:.3rem .55rem;font-size:1.5rem;line-height:1" data-e="⚽" onclick="pickAvatar(this)">⚽</button>' +
+      '</div>' +
       '<p class="s" id="pf-cap-q"></p>' +
       '<input type="text" id="pf-cap-in" inputmode="numeric" placeholder="Ta réponse" style="width:100%"></div></div>' +
       '<p id="pf-msg" class="fb"></p>' +
@@ -1170,14 +1190,9 @@ function renderOnboarding(){
       '<p id="pf-msg" class="fb"></p>' +
       '<button class="btn ob-go" onclick="obFinish()">Créer mon compte</button>';
   } else {
-    h += '<div class="ob-sell">290 fiches de cours et d\'exercices du CM2 à la 3e.</div>' +
-      '<div class="ob-sell">Autant de Révi Créatifs et de Lectures adaptées que tu veux.</div>' +
-      '<div class="ob-sell" style="color:var(--primary)"><b>4,99 €/mois</b> ou <b>39,99 €/an</b> (3,33 €/mois) — <b>7 jours offerts</b>, sans carte.</div>' +
-      '<button class="btn ob-go" onclick="buyPremium(\'monthly\')">Passer Premium — 4,99 €/mois</button>' +
-      '<button class="btn sec" onclick="buyPremium(\'yearly\')">Annuel — 39,99 €/an</button>' +
-      '<button class="btn sec" onclick="buyPremium(\'family\')">Famille — 59,99 €/an · 3 profils</button>' +
-      '<button class="btn sec" onclick="obDoneFree()">Continuer gratuitement</button>' +
-      '<p class="s" style="text-align:center">Gratuit : 3 analyses IA par semaine. Sans engagement.</p>';
+    h += '<div class="ob-sell">✅ Compte créé ! Pendant la bêta, tout Révi est <b>débloqué</b> : quizz, Révi Créatif, Lecture adaptée, sans limite.</div>' +
+      '<div class="ob-sell">🎁 20 Révi points offerts pour démarrer.</div>' +
+      '<button class="btn ob-go" onclick="obDoneFree()">Commencer à réviser</button>';
   }
   h += '</div></div>';
   app().innerHTML = h;
@@ -1623,6 +1638,7 @@ window.obFinish = function(){
       var l = loadProfiles();
       var p = { id: pid, name: OB.name, photo: window._pfPhoto || '', code: (o.j.profileCode) ? String(o.j.profileCode) : ((sp && sp.code) ? String(sp.code) : genCode()), fav: OB.fav, weak: OB.weak, gender: OB.gender || '', moy: OB.moy || 0, goal: OB.goal || 0, lvl: OB.lvl || 'cm2', created: Date.now() };
       l.push(p); saveProfiles(l); setActive(p.id);
+    try { var s0 = loadScore(); if(s0['beta-start'] === undefined){ s0['beta-start'] = 20; saveScore(s0); } } catch(e){} /* Bêta : 20 points offerts */
       window.setBg();
       try { localStorage.setItem(LEVEL_KEY, p.lvl); } catch(e){}
       window._pfPhoto = '';
@@ -2600,4 +2616,87 @@ window.refreshDrawer = function(){
   dyn.innerHTML = h;
 };
 window.refreshDrawer();
+})();
+
+/* ===== Bêta : avatars emoji + mode DysPlay (lecture adaptée dyslexie) ===== */
+(function(){
+  window.pickAvatar = function(btn){
+    var e = btn.getAttribute('data-e');
+    window._pfPhoto = 'emoji:' + e;
+    var pv = document.getElementById('pf-preview');
+    if(pv) pv.innerHTML = '<span class="avatar av-txt" style="width:56px;height:56px;line-height:56px;font-size:32px">' + e + '</span>';
+    var g = document.getElementById('pf-avatars');
+    if(g){ for(var i=0;i<g.children.length;i++) g.children[i].style.outline = ''; }
+    btn.style.outline = '3px solid var(--primary)';
+  };
+  /* ---- DysPlay ---- */
+  var DYS_KEY = 'revi5-dys-v1';
+  var VERBS = [
+    { v: 'justifier', ic: '💬', def: 'Expliquer pourquoi, avec les infos du texte ou du cours.', ex: 'Justifie que le triangle ABC est rectangle.' },
+    { v: 'comparer', ic: '⚖️', def: 'Dire ce qui est pareil et ce qui est différent.', ex: 'Compare les volcans rouges et les volcans gris.' },
+    { v: 'déduire', ic: '🧠', def: 'Trouver la réponse à partir d\u2019indices ou de calculs.', ex: 'Déduis la masse de la solution.' },
+    { v: 'citer', ic: '📌', def: 'Donner des exemples précis pris dans le texte.', ex: 'Cite deux changements d\u2019état.' },
+    { v: 'décrire', ic: '📝', def: 'Dire avec ses mots ce qui se passe ou comment c\u2019est fait.', ex: 'Décris le graphique : titre, axes, palier.' },
+    { v: 'expliquer', ic: '🗣️', def: 'Faire comprendre le comment et le pourquoi.', ex: 'Explique pourquoi il y a un palier.' },
+    { v: 'montrer', ic: '👀', def: 'Prouver avec un exemple ou un calcul.', ex: 'Montre que la masse se conserve.' },
+    { v: 'relever', ic: '🔍', def: 'Chercher et recopier des éléments du texte.', ex: 'Releve la température de fusion de l\u2019éthanol.' },
+    { v: 'classer', ic: '🗂️', def: 'Ranger dans des groupes qui vont ensemble.', ex: 'Classe : solide, liquide ou gaz.' },
+    { v: 'associer', ic: '🔗', def: 'Relier chaque chose à celle qui va avec.', ex: 'Associe chaque test à son résultat.' },
+    { v: 'compléter', ic: '✏️', def: 'Remplir les trous avec les mots qui manquent.', ex: 'Complète la phrase.' },
+    { v: 'calculer', ic: '🧮', def: 'Faire les opérations pour trouver un nombre.', ex: 'Calcule la masse de la solution.' },
+    { v: 'conclure', ic: '🏁', def: 'Donner la réponse finale en une phrase.', ex: 'Conclus : le gaz est du CO2.' },
+    { v: 'souligner', ic: '🖊️', def: 'Passer une ligne sous le mot pour le rendre visible.', ex: 'Souligne les verbes de la consigne.' }
+  ];
+  function isOn(){ try { return localStorage.getItem(DYS_KEY) === '1'; } catch(e){ return false; } }
+  function uniq(a){ var o = {}, r = []; for(var i=0;i<a.length;i++){ var k = a[i].toLowerCase().replace(/[^a-zà-ÿ0-9 ]/g,'').trim(); if(k && k.length > 2 && !o[k]){ o[k] = 1; r.push(a[i].replace(/<[^>]+>/g,'').trim()); } } return r; }
+  window.dysPanel = function(lesson){
+    var old = document.getElementById('dys-panel');
+    if(old){ old.parentNode.removeChild(old); return; }
+    var d = document.createElement('div');
+    d.id = 'dys-panel'; d.className = 'exo dys-panel';
+    var bs = lesson.querySelectorAll('b');
+    var kws = uniq([].map.call(bs, function(b){ return b.textContent; })).slice(0, 8);
+    var h = '<h2>🔤 DysPlay — Résumé express</h2>';
+    if(kws.length){ h += '<p><b>Mots clés de la leçon :</b></p><p>' + kws.map(function(k){ return '<span class="dys-kw">' + k + '</span>'; }).join(' ') + '</p>'; }
+    var body = lesson.textContent.toLowerCase();
+    var found = [];
+    VERBS.forEach(function(vb){
+      var stem = vb.v.slice(0, 5);
+      if(body.indexOf(stem) !== -1) found.push(vb);
+    });
+    if(found.length){
+      h += '<p style="margin-top:.6rem"><b>Verbes de consigne de cette leçon :</b></p>';
+      found.forEach(function(vb){ h += '<p style="margin:.35rem 0">' + vb.ic + ' <b>' + vb.v + '</b> : ' + vb.def + ' <span class="s">Ex. ' + vb.ex + '</span></p>'; });
+    } else {
+      h += '<p class="s">Aucun verbe de consigne repéré dans cette leçon.</p>';
+    }
+    d.innerHTML = h;
+    lesson.parentNode.insertBefore(d, lesson.nextSibling);
+  };
+  window.toggleDysplay = function(){
+    try { localStorage.setItem(DYS_KEY, isOn() ? '0' : '1'); } catch(e){}
+    applyDys(true);
+  };
+  function applyDys(openPanel){
+    var on = isOn();
+    document.body.classList.toggle('dys-mode', on);
+    var l = document.querySelector('.lesson');
+    if(l) l.classList.toggle('dys-lesson', on);
+    var b = document.getElementById('dys-fab');
+    if(b) b.textContent = on ? '✅ DysPlay' : '🔤 DysPlay';
+    var p = document.getElementById('dys-panel');
+    if(p && !on) p.parentNode.removeChild(p);
+    if(l && on && openPanel && !p) window.dysPanel(l);
+  }
+  function mountFab(){
+    if(document.getElementById('dys-fab')) return;
+    var b = document.createElement('button');
+    b.id = 'dys-fab'; b.type = 'button';
+    b.setAttribute('aria-label', 'Mode DysPlay : lecture adaptée');
+    b.onclick = window.toggleDysplay;
+    document.body.appendChild(b);
+  }
+  window.addEventListener('hashchange', function(){ setTimeout(applyDys, 80); });
+  mountFab();
+  setInterval(function(){ mountFab(); applyDys(); }, 800);
 })();
