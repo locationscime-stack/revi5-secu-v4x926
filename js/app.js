@@ -1126,23 +1126,23 @@ function renderOnboarding(){
       '<span class="avatar av-txt" style="width:56px;height:56px;line-height:56px;font-size:24px">?</span></div>' +
       '<div style="flex:1"><input type="text" id="pf-name" placeholder="Ton prénom ou pseudo" style="width:100%">' +
       '<p class="s" style="margin:.6rem 0 .2rem">Choisis ton avatar :</p>' +
-      '<div id="pf-avatars" style="display:flex;flex-wrap:wrap;gap:.45rem;margin:.2rem 0 .5rem">' +
-      '<button type="button" class="btn sec" style="padding:.3rem .55rem;font-size:1.5rem;line-height:1" data-e="🐶" onclick="pickAvatar(this)">🐶</button>' +
-      '<button type="button" class="btn sec" style="padding:.3rem .55rem;font-size:1.5rem;line-height:1" data-e="🐱" onclick="pickAvatar(this)">🐱</button>' +
-      '<button type="button" class="btn sec" style="padding:.3rem .55rem;font-size:1.5rem;line-height:1" data-e="🦊" onclick="pickAvatar(this)">🦊</button>' +
-      '<button type="button" class="btn sec" style="padding:.3rem .55rem;font-size:1.5rem;line-height:1" data-e="🐼" onclick="pickAvatar(this)">🐼</button>' +
-      '<button type="button" class="btn sec" style="padding:.3rem .55rem;font-size:1.5rem;line-height:1" data-e="🦁" onclick="pickAvatar(this)">🦁</button>' +
-      '<button type="button" class="btn sec" style="padding:.3rem .55rem;font-size:1.5rem;line-height:1" data-e="🐯" onclick="pickAvatar(this)">🐯</button>' +
-      '<button type="button" class="btn sec" style="padding:.3rem .55rem;font-size:1.5rem;line-height:1" data-e="🐨" onclick="pickAvatar(this)">🐨</button>' +
-      '<button type="button" class="btn sec" style="padding:.3rem .55rem;font-size:1.5rem;line-height:1" data-e="🐸" onclick="pickAvatar(this)">🐸</button>' +
-      '<button type="button" class="btn sec" style="padding:.3rem .55rem;font-size:1.5rem;line-height:1" data-e="🦉" onclick="pickAvatar(this)">🦉</button>' +
-      '<button type="button" class="btn sec" style="padding:.3rem .55rem;font-size:1.5rem;line-height:1" data-e="🐙" onclick="pickAvatar(this)">🐙</button>' +
-      '<button type="button" class="btn sec" style="padding:.3rem .55rem;font-size:1.5rem;line-height:1" data-e="🦄" onclick="pickAvatar(this)">🦄</button>' +
-      '<button type="button" class="btn sec" style="padding:.3rem .55rem;font-size:1.5rem;line-height:1" data-e="🦋" onclick="pickAvatar(this)">🦋</button>' +
-      '<button type="button" class="btn sec" style="padding:.3rem .55rem;font-size:1.5rem;line-height:1" data-e="🐢" onclick="pickAvatar(this)">🐢</button>' +
-      '<button type="button" class="btn sec" style="padding:.3rem .55rem;font-size:1.5rem;line-height:1" data-e="🤖" onclick="pickAvatar(this)">🤖</button>' +
-      '<button type="button" class="btn sec" style="padding:.3rem .55rem;font-size:1.5rem;line-height:1" data-e="👻" onclick="pickAvatar(this)">👻</button>' +
-      '<button type="button" class="btn sec" style="padding:.3rem .55rem;font-size:1.5rem;line-height:1" data-e="⚽" onclick="pickAvatar(this)">⚽</button>' +
+      '<div id="pf-avatars" style="display:grid;grid-template-columns:repeat(4,1fr);gap:.45rem;margin:.2rem 0 .5rem">' +
+      '<button type="button" class="btn sec" style="padding:.35rem 0;font-size:1.3rem;line-height:1;text-align:center" data-e="🐶" onclick="pickAvatar(this)">🐶</button>' +
+      '<button type="button" class="btn sec" style="padding:.35rem 0;font-size:1.3rem;line-height:1;text-align:center" data-e="🐱" onclick="pickAvatar(this)">🐱</button>' +
+      '<button type="button" class="btn sec" style="padding:.35rem 0;font-size:1.3rem;line-height:1;text-align:center" data-e="🦊" onclick="pickAvatar(this)">🦊</button>' +
+      '<button type="button" class="btn sec" style="padding:.35rem 0;font-size:1.3rem;line-height:1;text-align:center" data-e="🐼" onclick="pickAvatar(this)">🐼</button>' +
+      '<button type="button" class="btn sec" style="padding:.35rem 0;font-size:1.3rem;line-height:1;text-align:center" data-e="🦁" onclick="pickAvatar(this)">🦁</button>' +
+      '<button type="button" class="btn sec" style="padding:.35rem 0;font-size:1.3rem;line-height:1;text-align:center" data-e="🐯" onclick="pickAvatar(this)">🐯</button>' +
+      '<button type="button" class="btn sec" style="padding:.35rem 0;font-size:1.3rem;line-height:1;text-align:center" data-e="🐨" onclick="pickAvatar(this)">🐨</button>' +
+      '<button type="button" class="btn sec" style="padding:.35rem 0;font-size:1.3rem;line-height:1;text-align:center" data-e="🐸" onclick="pickAvatar(this)">🐸</button>' +
+      '<button type="button" class="btn sec" style="padding:.35rem 0;font-size:1.3rem;line-height:1;text-align:center" data-e="🦉" onclick="pickAvatar(this)">🦉</button>' +
+      '<button type="button" class="btn sec" style="padding:.35rem 0;font-size:1.3rem;line-height:1;text-align:center" data-e="🐙" onclick="pickAvatar(this)">🐙</button>' +
+      '<button type="button" class="btn sec" style="padding:.35rem 0;font-size:1.3rem;line-height:1;text-align:center" data-e="🦄" onclick="pickAvatar(this)">🦄</button>' +
+      '<button type="button" class="btn sec" style="padding:.35rem 0;font-size:1.3rem;line-height:1;text-align:center" data-e="🦋" onclick="pickAvatar(this)">🦋</button>' +
+      '<button type="button" class="btn sec" style="padding:.35rem 0;font-size:1.3rem;line-height:1;text-align:center" data-e="🐢" onclick="pickAvatar(this)">🐢</button>' +
+      '<button type="button" class="btn sec" style="padding:.35rem 0;font-size:1.3rem;line-height:1;text-align:center" data-e="🤖" onclick="pickAvatar(this)">🤖</button>' +
+      '<button type="button" class="btn sec" style="padding:.35rem 0;font-size:1.3rem;line-height:1;text-align:center" data-e="👻" onclick="pickAvatar(this)">👻</button>' +
+      '<button type="button" class="btn sec" style="padding:.35rem 0;font-size:1.3rem;line-height:1;text-align:center" data-e="⚽" onclick="pickAvatar(this)">⚽</button>' +
       '</div>' +
       '<p class="s" id="pf-cap-q"></p>' +
       '<input type="text" id="pf-cap-in" inputmode="numeric" placeholder="Ta réponse" style="width:100%"></div></div>' +
