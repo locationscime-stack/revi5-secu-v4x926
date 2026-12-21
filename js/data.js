@@ -456,7 +456,8 @@ generic: {
       {s:'Dans un triangle, deux angles mesurent 50° et 60°. Le troisième mesure {réponse en °}°.', a:['70'], e:'180 − (50 + 60) = 70°.'},
       {s:'Un triangle équilatéral a des côtés de 6 cm. Le segment qui joint les milieux de deux côtés mesure {réponse en cm} cm.', a:['3'], e:'Droite des milieux : la moitié du troisième côté, 6 ÷ 2 = 3 cm.'},
       {s:'Un triangle a pour côtés 3 cm, 4 cm et 8 cm. Ce triangle est-il possible ? Écris oui ou non : {oui / non}', a:['non'], e:'3 + 4 = 7, plus petit que 8 : l’inégalité triangulaire n’est pas respectée.'},
-      {s:'Un triangle possède un angle droit et un angle de 35°. Le troisième angle mesure {réponse en °}°.', a:['55'], e:'180 − (90 + 35) = 55°.'}
+      {s:'Un triangle possède un angle droit et un angle de 35°. Le troisième angle mesure {réponse en °}°.', a:['55'], e:'180 − (90 + 35) = 55°.'},
+      {s:'Un triangle isocèle a deux angles de base de 55°. L’angle du sommet principal mesure {réponse en °}°.', a:['70'], e:'180 − (55 + 55) = 70°.'}
     ]}
   ]},
   unites: { lists: [
@@ -468,7 +469,8 @@ generic: {
       {s:'1,5 L = {en mL} mL', a:['1500'], e:'1 L = 1 000 mL.'},
       {s:'45 min = {en s} s', a:['2700'], e:'45 × 60 = 2 700 s.'},
       {s:'3 m² = {en dm²} dm²', a:['300'], e:'1 m² = 100 dm².'},
-      {s:'2 t = {en kg} kg', a:['2000'], e:'1 tonne = 1 000 kg.'}
+      {s:'2 t = {en kg} kg', a:['2000'], e:'1 tonne = 1 000 kg.'},
+      {s:'0,75 kg = {en g} g', a:['750'], e:'0,75 × 1 000 = 750 g.'}
     ]},
     {type:'choice', title:'Question de cours', items:[
       {q:'1 hm correspond à :', opts:['10 m','100 m','1 000 m'], a:1, e:'hecto = × 100, donc 1 hm = 100 m.'},
@@ -560,7 +562,8 @@ generic: {
       {q:'un chat noir', a:'un gato negro', hint:'l’adjectif se place après le nom'},
       {q:'une maison blanche', a:'una casa blanca', hint:'la couleur s’accorde au féminin'},
       {q:'une voiture rouge', a:'un coche rojo'},
-      {q:'des fleurs jaunes', a:'unas flores amarillas', hint:'attention au pluriel et au féminin'}
+      {q:'des fleurs jaunes', a:'unas flores amarillas', hint:'attention au pluriel et au féminin'},
+      {q:'des livres verts', a:'unos libros verdes', hint:'l’accord en genre et en nombre'}
     ]}
   ]},
   presente: { lists: [
@@ -596,7 +599,8 @@ generic: {
       {s:'L’appareil qui enregistre les ondes sismiques s’appelle le {mot attendu}.', a:['sismographe','sismometre','sismomètre','seismographe','séismographe'], e:'Le sismographe enregistre les ondes sismiques.'},
       {s:'La lithosphère est découpée en {mot attendu}.', a:['plaques'], e:'Une quinzaine de grandes plaques lithosphériques.'},
       {s:'Les continents dérivent selon la théorie d’Alfred {nom}.', a:['wegener'], e:'Alfred Wegener, et le supercontinent s’appelle la Pangée.'},
-      {s:'Les plaques se déplacent de quelques {mot attendu} par an.', a:['centimetres','centimètres','cm','cms'], e:'Quelques centimètres par an, portées par la convection du manteau.'}
+      {s:'Les plaques se déplacent de quelques {mot attendu} par an.', a:['centimetres','centimètres','cm','cms'], e:'Quelques centimètres par an, portées par la convection du manteau.'},
+      {s:'Un volcan sans éruption depuis très longtemps mais qui peut se réveiller est dit {mot attendu}.', a:['endormi','dormant'], e:'Un volcan endormi (ou dormant) n’est pas éteint : il peut se réveiller.'}
     ]},
     {type:'choice', title:'Séismes et tectonique', items:[
       {q:'Le point de départ d’un séisme, en profondeur, s’appelle :', opts:['l’épicentre','le foyer (hypocentre)','le cratère'], a:1, e:'Le foyer est en profondeur ; l’épicentre est à la surface au-dessus.'},
