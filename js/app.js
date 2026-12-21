@@ -2603,6 +2603,7 @@ window.refreshDrawer = function(){
     if(p){
       h += '<a href="#/lecture" onclick="lvlDrawerClose()"><img src="assets/logo-lecture.svg?v=1" alt="" style="width:22px;height:22px;border-radius:7px;vertical-align:-5px;margin-right:.35rem">Lecture adaptée</a>';
       h += '<a href="#/mesrevis" onclick="lvlDrawerClose()">📸 Mes Révis</a>';
+      h += '<a href="#/creatif" onclick="lvlDrawerClose()">🤖 Scanner un cours (Révi Créatif)</a>';
       h += '<button class="btn sec" style="width:100%;margin-top:.4rem" onclick="toggleQuiet();refreshDrawer()">' + (isQuiet() ? '🌙 Révi Calm : ON' : '🌙 Révi Calm : OFF') + '</button>';
     }
   }
