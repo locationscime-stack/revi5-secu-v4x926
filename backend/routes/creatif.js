@@ -57,11 +57,23 @@ function refuseDeontology(req, res, data) {
   return res.status(422).json({ error: '⛔ Contenu refusé : il ne respecte pas les règles de déontologie de Révi (contenu approprié aux mineurs de 15 ans, sans violence, sexualité, religion ni harcèlement).' });
 }
 
+// Parse JSON tolérant : échappe les caractères de contrôle bruts (retours à la ligne, tabulations) à l'intérieur des chaînes,
+// cause classique de « Bad control character in string literal » sur les réponses longues.
+function safeParseJson(s) {
+  const raw = String(s || '').slice(String(s || '').indexOf('{'), String(s || '').lastIndexOf('}') + 1);
+  try { return JSON.parse(raw); } catch (e) {}
+  const fixed = raw.replace(/"(?:[^"\\\u0000-\u001F]|\\.)*"/g, function(q) {
+    return q.replace(/[\u0000-\u001F]/g, function(c) {
+      return { '\n': '\\n', '\r': '\\r', '\t': '\\t' }[c] || ' ';
+    });
+  });
+  return JSON.parse(fixed);
+}
 async function callMistral(messages, maxTokens) {
   const r = await fetch('https://api.mistral.ai/v1/chat/completions', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + process.env.MISTRAL_API_KEY },
-    body: JSON.stringify({ model: process.env.MISTRAL_MODEL || 'mistral-medium-latest', messages, temperature: 0.3, max_tokens: maxTokens || 4000 })
+    body: JSON.stringify({ model: process.env.MISTRAL_MODEL || 'mistral-medium-latest', messages, temperature: 0.3, max_tokens: maxTokens || 4000, response_format: { type: 'json_object' } })
   });
   if (!r.ok) throw new Error('Mistral HTTP ' + r.status);
   return r.json();
@@ -100,7 +112,7 @@ router.post('/analyser', requireAuth, upload.fields([{ name: 'photos', maxCount:
     files.forEach(f => parts.push({ type: 'image_url', image_url: 'data:' + f.mimetype + ';base64,' + f.buffer.toString('base64') }));
     const j1 = await callMistral([{ role: 'user', content: parts }]);
     let txt = j1.choices[0].message.content;
-    let data = JSON.parse(txt.slice(txt.indexOf('{'), txt.lastIndexOf('}') + 1));
+    let data = safeParseJson(txt);
 
     // Déontologie : refus IA -> signalement + alerte développeurs
     if (data.refused) return refuseDeontology(req, res, data);
