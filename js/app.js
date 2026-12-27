@@ -474,7 +474,7 @@ function renderCertificate(){
           ? '<div class="cstat"><b>' + (g.pts / 10).toFixed(2) + ' €</b><span>Convertibles en crédit <b id="cert-monnaie">…</b></span></div>'
           : '') +
       '</div>' +
-      '<div class="cert-actions" style="text-align:center; margin:.8rem 0"><button class="btn" onclick="useMyTime()" style="width:100%">🎁 Mes Révi points (' + countPoints('') + ')</button>' +
+      '<div class="cert-actions" style="text-align:center; margin:.8rem 0">' + /* Bêta : bouton Mes Révi points retiré */
       '<button class="btn" onclick="receiveReward()" style="width:100%; margin-top:.5rem">' + '🎁 Recevoir ma récompense</button></div>' +
       '<p class="cert-sign">Signature de l’Académie — <i>Révi</i></p>' +
     '</section>';
