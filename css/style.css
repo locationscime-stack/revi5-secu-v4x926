@@ -373,3 +373,28 @@ body.quiet .dys-kw{background:#222 !important; color:#fff !important}
 /* ===== Fix 17/12/2026 : champs >= 16px — iOS ne zoome plus automatiquement à la sélection (écrans connexion/onboarding) ===== */
 input,select,textarea{font-size:16px !important; max-width:100%}
 input[type=checkbox],input[type=radio],input[type=file]{font-size:inherit !important}
+
+/* ===== Saison 2 — Modernisation fiches et cartes (style Duolingo : lavande, arrondis, ombres douces) — 27/12/2026 ===== */
+.lesson{border-radius:20px !important; border:1px solid #ede9fe !important; padding:1.25rem 1.35rem 1.6rem !important; box-shadow:0 8px 24px rgba(109,40,217,.10) !important}
+.lesson h2{color:#6d28d9 !important; font-size:1.3rem !important; margin:1.35rem 0 .5rem !important; padding:.15rem 0 .15rem .6rem; border-left:5px solid #a78bfa}
+.lesson h2:first-child{margin-top:0 !important}
+.lesson b{color:#5b21b6}
+.lesson p{line-height:1.65}
+.tip{background:#f5f3ff !important; border-left:5px solid #7c3aed !important; border-radius:0 14px 14px 0 !important; color:#3b0764 !important}
+.warn{border-left:5px solid #f59e0b !important; border-radius:0 14px 14px 0 !important}
+.lesson table{border-radius:12px; overflow:hidden}
+.lesson th{background:#ede9fe !important; color:#4c1d95 !important}
+.lesson td, .lesson th{border-color:#e9d5ff !important}
+.tabs{background:#ede9fe !important; border-radius:999px !important; padding:.28rem !important}
+.tabs button{border-radius:999px !important}
+.tabs button.act, .tabs .act{background:#7c3aed !important; color:#fff !important}
+.exo{border-radius:18px !important; border:1px solid #ede9fe !important; box-shadow:0 6px 18px rgba(109,40,217,.08) !important}
+.card, .mod, .hero{border-radius:18px !important}
+.card{border:1px solid #ede9fe !important; box-shadow:0 6px 18px rgba(109,40,217,.08) !important}
+.hero{border:1px solid #ede9fe !important; box-shadow:0 8px 24px rgba(109,40,217,.12) !important; border-radius:20px !important}
+.hero-tag{background:#7c3aed !important; border-radius:999px !important; padding:.25rem .7rem !important; letter-spacing:.5px}
+.badge.on{background:#7c3aed !important}
+.medal-next, .score{color:#6d28d9}
+.q{font-weight:700}
+/* Mode Calm : la version modernisée reste noir/blanc strict */
+body.quiet .lesson, body.quiet .exo, body.quiet .card, body.quiet .hero{box-shadow:none !important}
