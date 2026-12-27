@@ -398,3 +398,6 @@ input[type=checkbox],input[type=radio],input[type=file]{font-size:inherit !impor
 .q{font-weight:700}
 /* Mode Calm : la version modernisée reste noir/blanc strict */
 body.quiet .lesson, body.quiet .exo, body.quiet .card, body.quiet .hero{box-shadow:none !important}
+
+/* ===== Bêta (27/12/2026) : sections profil masquées — Premium, Révi points/récompenses, Partager ===== */
+#premium-box, #rewards-box, #share-box { display: none !important; }
