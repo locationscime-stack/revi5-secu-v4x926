@@ -3,19 +3,19 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Saison 1 — Révi</title>
+<title>Révi Bêta</title>
 <meta name="theme-color" content="#4f46e5">
 <!-- CSP : gérée uniquement par le header serveur (helmet, backend/server.js) — pas de meta pour éviter les conflits de politiques -->
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Saison 1 — Révi">
+<meta name="apple-mobile-web-app-title" content="Révi Bêta">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="apple-touch-icon" href="logo-robot.svg?v=2">
 <meta name="description" content="Application de révision niveau 5e : français, maths, anglais, espagnol, SVT, histoire-géo.">
 <link rel="icon" type="image/svg+xml" href="logo-robot.svg?v=2">
 <meta http-equiv="Cache-Control" content="no-cache">
-<link rel="stylesheet" href="css/style.css?v=65">
+<link rel="stylesheet" href="css/style.css?v=66">
 </head>
 <body>
 <header class="topbar">
@@ -31,8 +31,7 @@
     <div id="drawer-dyn"></div>
     <a href="#/profil" onclick="lvlDrawerClose()">👤 Profil</a>
     <button id="saison2-btn" class="s2" onclick="saison2()">Saison 2</button>
-    <a href="https://wa.me/33612345678?text=Bonjour%2C%20j%27ai%20besoin%20d%27aide%20avec%20R%C3%A9vi%20!" target="_blank" rel="noopener" onclick="lvlDrawerClose()">💬 Support</a>
-  </div>
+    </div>
 </nav>
 <nav class="bottombar">
   <a href="#/profil" id="prof-chip" class="prof-chip" aria-label="Profil"></a>
@@ -40,7 +39,7 @@
   <a href="#/" class="lvl-home" title="Accueil">🏠</a>
 </nav>
 <main id="app" class="container"></main>
-<footer class="footer" style="display:flex;flex-wrap:nowrap;justify-content:center;align-items:center;gap:.55rem;overflow:hidden"><p class="footer-tag"><span class="s">v174</span></p></footer>
+<footer class="footer" style="display:flex;flex-wrap:nowrap;justify-content:center;align-items:center;gap:.55rem;overflow:hidden"><p class="footer-tag"><span class="s">v175</span></p></footer>
 <script src="js/data.js?v=11"></script>
 <script src="js/data4.js?v=4"></script>
 <script src="js/data_daron.js"></script>
@@ -54,6 +53,6 @@
   <script src="js/lecture.js?v=12"></script>
   <script src="js/vendor/tesseract.min.js"></script>
   <script src="js/data_avent.js"></script>
-  <script src="js/app.js?v=164"></script>
+  <script src="js/app.js?v=165"></script>
 </body>
 </html>
