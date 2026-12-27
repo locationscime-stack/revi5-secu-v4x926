@@ -417,3 +417,6 @@ h1.banner{background: linear-gradient(120deg, color-mix(in srgb, var(--bc,#8b5cf
 /* Mode Calm : numéros noir/blanc stricts, mots clés sans surlignage violet */
 body.quiet .lesson h2::before{background: #000 !important; color: #fff !important; box-shadow: none !important}
 body.quiet .lesson b{background: transparent !important}
+
+/* ===== Bêta : section compte email (connexion/inscription) masquée sur l écran Connexion ===== */
+#acct-box { display: none !important; }
