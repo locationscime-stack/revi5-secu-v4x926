@@ -1760,9 +1760,10 @@ window.dailyPick = function(o){
 /* ---------- Mes Révis : page dédiée (plus une matière sur l'accueil) ---------- */
 function renderMesRevis(){
   var h = '<h1 class="banner" style="--bc:#ec4899">MES RÉVIS 📸</h1>';
+  h += '<p style="text-align:center; margin:.6rem 0"><a class="btn" href="#/creatif" style="display:inline-block; padding:.6rem 1.2rem; border-radius:999px">➕ Ajouter une révi (photographier un cours)</a></p>';
   var mods = window.DATA.modules.mesrevis || [];
   if(!mods.length){
-    h += '<section class="exo"><p>Aucune révi créée pour l’instant. Prends une page de cours en photo depuis <a href="#/creatif">Révi Créatif</a> : Révi génère la fiche et les exercices automatiquement.</p></section>';
+    h += '<section class="exo"><p>Aucune révi pour l’instant. Touche « Ajouter une révi » : Révi génère la fiche et les exercices automatiquement.</p></section>';
   } else {
     for(var i=0;i<mods.length;i++){
       var m = mods[i];
