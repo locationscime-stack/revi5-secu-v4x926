@@ -20,6 +20,7 @@ window.renderLecture = function () {
     '<label class="btn sec">📷 Prendre des photos (1 à 5)<input type="file" accept="image/*" capture="environment" multiple style="display:none" onchange="lecturePhoto(this)"></label>' +
     '</div>' +
     '<div id="lect-previews" style="display:flex;gap:.4rem;flex-wrap:wrap"></div>' +
+    '<p style="text-align:center; margin:.4rem 0"><button class="btn" id="lect-go" style="display:none" onclick="lectureGo()">📖 Lire mes photos</button></p>' +
     '<div class="fb" id="lect-status"></div>' +
     '<div id="lect-zone"></div>' +
     '<div id="lect-saved"></div>';
@@ -59,12 +60,23 @@ window.lecturePhoto = function (input) {
         cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height);
         LECT.imgs.push(cv.toDataURL('image/jpeg', 0.8));
         if (pv) { var im = document.createElement('img'); im.className = 'crea-preview'; im.style.width = '100px'; im.src = LECT.imgs[LECT.imgs.length - 1]; pv.appendChild(im); }
-        if (LECT.imgs.length >= expected) { while (LECT.imgs.length > 5) { LECT.imgs.shift(); if (pv && pv.firstChild) pv.removeChild(pv.firstChild); } try { input.value = ''; } catch (e) {} lectureUpload(st); }
+        if (LECT.imgs.length >= expected) {
+          while (LECT.imgs.length > 5) { LECT.imgs.shift(); if (pv && pv.firstChild) pv.removeChild(pv.firstChild); }
+          try { input.value = ''; } catch (e) {}
+          st.className = 'fb info show';
+          st.innerHTML = '📷 ' + LECT.imgs.length + ' photo(s) prête(s) — tu peux en reprendre ou lancer la lecture.';
+          var g = $('lect-go'); if (g) { g.style.display = 'inline-block'; g.innerHTML = '📖 Lire mes ' + LECT.imgs.length + ' photo(s)'; }
+        }
       };
       img.src = String(rd.result);
     };
     rd.readAsDataURL(f);
   });
+};
+window.lectureGo = function () {
+  var st = $('lect-status');
+  if (!LECT.imgs || !LECT.imgs.length) { st.className = 'fb bad show'; st.innerHTML = 'Prends d\'abord une photo de ton cours.'; return; }
+  lectureUpload(st);
 };
 function lectureUpload(st) {
   st.innerHTML = '⏳ Reconnaissance du texte en cours (' + LECT.imgs.length + ' photo(s), analyse IA)…';
@@ -79,6 +91,7 @@ function lectureUpload(st) {
     if (!r.ok) return r.json().catch(function () { return {}; }).then(function (j) { throw new Error(j.error || 'Erreur serveur'); });
     return r.json();
   }).then(function (d) {
+    LECT.imgs = []; var pv0 = $('lect-previews'); if (pv0) pv0.innerHTML = ''; var g0 = $('lect-go'); if (g0) g0.style.display = 'none';
     LECT.texte = String(d.texte || '').trim();
     LECT.lu = 0; LECT.ficheDebloquee = false; LECT.fiche = null;
     LECT.id = 'L' + Date.now().toString(36);
