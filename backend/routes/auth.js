@@ -20,7 +20,9 @@ router.post('/register', loginLimit, (req, res) => {
   if (!email || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return res.status(400).json({ error: 'Email invalide' });
   if (!password || password.length < 8) return res.status(400).json({ error: 'Mot de passe : 8 caractères min.' });
   const norm = String(parentCode || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
-  if (norm !== String(process.env.PARENT_CODE || 'R56667').replace(/[^A-Z0-9]/g, '')) {
+  const mainPin = String(process.env.PARENT_CODE || 'R56667').toUpperCase().replace(/[^A-Z0-9]/g, '');
+  const testerPins = String(process.env.TESTER_PINS || '').split(',').map(function(s){ return s.toUpperCase().replace(/[^A-Z0-9]/g, ''); }).filter(Boolean);
+  if (norm !== mainPin && testerPins.indexOf(norm) === -1) {
     return res.status(403).json({ error: 'Code parental incorrect' });
   }
   if (db.get('SELECT id FROM users WHERE email = ?', [email.toLowerCase()])) {
