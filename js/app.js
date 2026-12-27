@@ -470,12 +470,8 @@ function renderCertificate(){
         '<div class="cstat"><b>' + L.rank.e + ' ' + L.rank.t + '</b><span>Niveau ' + L.level + '</span></div>' +
         '<div class="cstat"><b>' + countPoints('') + '</b><span>Révi points</span></div>' +
         '<div class="cstat"><b>' + eg + ' 🥚</b><span>Easter Eggs trouvés</span></div>' +
-        (getActiveId() && getActiveId() !== 'invite'
-          ? '<div class="cstat"><b>' + (g.pts / 10).toFixed(2) + ' €</b><span>Convertibles en crédit <b id="cert-monnaie">…</b></span></div>'
-          : '') +
       '</div>' +
-      '<div class="cert-actions" style="text-align:center; margin:.8rem 0">' + /* Bêta : bouton Mes Révi points retiré */
-      '<button class="btn" onclick="receiveReward()" style="width:100%; margin-top:.5rem">' + '🎁 Recevoir ma récompense</button></div>' +
+      /* Bêta : mécanisme récompense/convertible en crédit retiré du certificat */
       '<p class="cert-sign">Signature de l’Académie — <i>Révi</i></p>' +
     '</section>';
   document.getElementById('app').innerHTML = h;
