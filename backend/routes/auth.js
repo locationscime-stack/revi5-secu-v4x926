@@ -14,6 +14,17 @@ const loginLimit = rateLimit({
   message: { error: 'Trop de tentatives, réessaie dans 15 min.' }
 });
 
+// ---- Bêta : suivi des codes testeurs (une ligne par inscription : code, email, profil, date) ----
+db.run('CREATE TABLE IF NOT EXISTS beta_pins (pin TEXT, email TEXT, profile TEXT, used_at TEXT)');
+// GET /api/auth/pins — rapport d'utilisation des codes (compteur par code + détail)
+router.get('/pins', requireAuth, (req, res) => {
+  try {
+    const rows = db.all('SELECT pin, email, profile, used_at FROM beta_pins ORDER BY used_at DESC');
+    const byPin = {};
+    rows.forEach(function(r){ byPin[r.pin] = (byPin[r.pin] || 0) + 1; });
+    res.json({ total: rows.length, by_pin: byPin, details: rows });
+  } catch (e) { res.status(500).json({ error: 'Erreur rapport codes' }); }
+});
 // POST /api/auth/register — code parental requis pour le premier compte famille
 router.post('/register', loginLimit, (req, res) => {
   const { email, password, parentCode, profileName } = req.body || {};
@@ -28,6 +39,9 @@ router.post('/register', loginLimit, (req, res) => {
   if (db.get('SELECT id FROM users WHERE email = ?', [email.toLowerCase()])) {
     return res.status(409).json({ error: 'Email déjà utilisé' });
   }
+  try {
+    db.run('INSERT INTO beta_pins (pin, email, profile, used_at) VALUES (?, ?, ?, ?)', [norm, String(email).toLowerCase(), String(profileName || ''), new Date().toISOString()]);
+  } catch (e) {}
   const userId = newId();
   db.run('INSERT INTO users(id, email, password_hash, created_at) VALUES (?,?,?,?)',
     [userId, email.toLowerCase(), hashPassword(password), new Date().toISOString()]);
