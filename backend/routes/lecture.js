@@ -27,7 +27,7 @@ function isPremium(req) {
   return p && p.status === 'active' && (!p.expires_at || new Date(p.expires_at) > new Date());
 }
 
-async function // Parse JSON tolérant : échappe les caractères de contrôle bruts dans les chaînes (fix « Bad control character »)
+// Parse JSON tolérant : échappe les caractères de contrôle bruts dans les chaînes (fix « Bad control character »)
 function safeParseJson(s) {
   const raw = String(s || '').slice(String(s || '').indexOf('{'), String(s || '').lastIndexOf('}') + 1);
   try { return JSON.parse(raw); } catch (e) {}
@@ -38,7 +38,7 @@ function safeParseJson(s) {
   });
   return JSON.parse(fixed);
 }
-callMistral(messages, maxTokens) {
+async function callMistral(messages, maxTokens) {
   const r = await fetch('https://api.mistral.ai/v1/chat/completions', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + process.env.MISTRAL_API_KEY },
