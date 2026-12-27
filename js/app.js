@@ -1882,7 +1882,6 @@ function home(){
   var _dItems = window.dailyItemsFor(getLevel());
   var advOk = _dItems.length && ((_now.getHours() * 60 + _now.getMinutes()) >= 420) && !_advPlayed;
   h += '<div class="home-banner">';
-  if (advOk) h += '<span class="adv-banner">🎁 Calendrier de l’Avent — fenêtre du jour <a href="#/" onclick="goAdvent(); return false">Y accéder</a></span>';
   if (eggAnyLeft()) h += '<span class="egg-banner">🐣 Easter Egg — question bonus surprise, points comptés double ! <a href="#/" onclick="openEgg(); return false">Tenter 🎯</a></span>';
   h += '</div>';
   if(_dItems.length){
@@ -1893,7 +1892,7 @@ function home(){
     var aw = window.adventWindow();
     var dLog = window.adventDone();
     var dDone = 0; for(var dkk in dLog){ if(dLog[dkk].ok) dDone++; }
-    if(!dAlready) h += '<section class="exo quest" id="daily-quest"><h2><span class="qnew">' + (aw ? 'AVENT !' : 'NOUVELLE QUÊTE !') + '</span>' + (aw ? 'Calendrier de l’Avent — fenêtre n°' + aw : 'Exercice du jour') + ' — ' + frenchDate(todayStr()) + ' — ' + dIt.mod + '</h2>' +
+    if(!dAlready) h += '<section class="exo quest" id="daily-quest"><h2><span class="qnew">' + 'NOUVELLE QUÊTE !' + '</span>' + 'Exercice du jour' + ' — ' + frenchDate(todayStr()) + ' — ' + dIt.mod + '</h2>' +
       '<p class="q">' + dIt.q + '</p><div class="choice" id="daily-choice">';
     for(var dq=0; dq<dIt.opts.length; dq++){
       h += '<button' + (dAlready ? ' disabled' : '') + ' onclick="dailyPick(' + dq + ')">' + dIt.opts[dq] + '</button>';
@@ -2484,7 +2483,7 @@ function route(){
     if(parts.length > 1){ renderEvalSubj(parts[1]); return; }
     renderEval(); return;
   }
-  if(parts[0] === 'avent'){ renderAdvent(); return; }
+
   if(parts[0] === 'monquizz'){
     if(!getActiveProfile()){ renderProfiles(); return; }
     renderMonQuizz(); return;
@@ -2603,7 +2602,6 @@ window.refreshDrawer = function(){
     if(p){
       h += '<a href="#/lecture" onclick="lvlDrawerClose()"><img src="assets/logo-lecture.svg?v=1" alt="" style="width:22px;height:22px;border-radius:7px;vertical-align:-5px;margin-right:.35rem">Lecture adaptée</a>';
       h += '<a href="#/mesrevis" onclick="lvlDrawerClose()">📸 Mes Révis</a>';
-      h += '<a href="#/creatif" onclick="lvlDrawerClose()">🤖 Scanner un cours (Révi Créatif)</a>';
       h += '<button class="btn sec" style="width:100%;margin-top:.4rem" onclick="toggleQuiet();refreshDrawer()">' + (isQuiet() ? '🌙 Révi Calm : ON' : '🌙 Révi Calm : OFF') + '</button>';
     }
   }
