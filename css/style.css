@@ -406,3 +406,14 @@ body.quiet .lesson, body.quiet .exo, body.quiet .card, body.quiet .hero{box-shad
 h1.banner{color:#fff !important; text-shadow:0 1px 3px rgba(0,0,0,.45); background:linear-gradient(120deg, color-mix(in srgb, var(--bc,#6366f1) 82%, #000) 0%, #1e293b 115%) !important}
 
 /* ===== Fix 27/12/2026 : pastilles badges en vert pastel olive, texte foncé lisible ===== */
+
+/* ===== Fiches v2 — violet doux (27/12/2026, d'après captures Nomad'IA) : bandeau lavande, sections numérotées en pilule violette, mots clés surlignés ===== */
+.lesson{counter-reset: fichesection}
+.lesson h2{counter-increment: fichesection}
+.lesson h2::before{content: counter(fichesection); display: inline-flex; align-items: center; justify-content: center; width: 1.55rem; height: 1.55rem; margin-right: .5rem; border-radius: 999px; background: linear-gradient(135deg, #a78bfa, #7c3aed); color: #fff; font-size: .82rem; font-weight: 900; vertical-align: middle; box-shadow: 0 2px 6px rgba(124,58,237,.35)}
+.lesson b{color: #6d28d9 !important; background: #f3efff; border-radius: 6px; padding: 0 .18em}
+h1.banner{background: linear-gradient(120deg, color-mix(in srgb, var(--bc,#8b5cf6) 70%, #fff) 0%, #a78bfa 130%) !important}
+.mod .ic{box-shadow: 0 4px 12px rgba(124,58,237,.28)}
+/* Mode Calm : numéros noir/blanc stricts, mots clés sans surlignage violet */
+body.quiet .lesson h2::before{background: #000 !important; color: #fff !important; box-shadow: none !important}
+body.quiet .lesson b{background: transparent !important}
