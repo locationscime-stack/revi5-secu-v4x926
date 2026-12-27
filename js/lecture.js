@@ -45,8 +45,9 @@ window.lecturePhoto = function (input) {
   var fs = input.files && input.files.length ? Array.prototype.slice.call(input.files, 0, 5) : [];
   if (!fs.length) return;
   var st = $('lect-status'); st.className = 'fb info show'; st.innerHTML = '⏳ Préparation de ' + fs.length + ' photo(s)…';
-  LECT.imgs = [];
-  var pv = $('lect-previews'); if (pv) pv.innerHTML = '';
+  if (!LECT.imgs) LECT.imgs = [];
+  var expected = LECT.imgs.length + fs.length;
+  var pv = $('lect-previews');
   fs.forEach(function (f) {
     var rd = new FileReader();
     rd.onload = function () {
@@ -58,7 +59,7 @@ window.lecturePhoto = function (input) {
         cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height);
         LECT.imgs.push(cv.toDataURL('image/jpeg', 0.8));
         if (pv) { var im = document.createElement('img'); im.className = 'crea-preview'; im.style.width = '100px'; im.src = LECT.imgs[LECT.imgs.length - 1]; pv.appendChild(im); }
-        if (LECT.imgs.length === fs.length) lectureUpload(st);
+        if (LECT.imgs.length >= expected) { while (LECT.imgs.length > 5) { LECT.imgs.shift(); if (pv && pv.firstChild) pv.removeChild(pv.firstChild); } try { input.value = ''; } catch (e) {} lectureUpload(st); }
       };
       img.src = String(rd.result);
     };
