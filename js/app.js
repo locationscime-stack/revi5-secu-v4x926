@@ -755,7 +755,7 @@ function renderProfiles(){
     h += '</section>';
   }
   if(!connected){
-    h += '<p style="text-align:center; margin:.8rem 0 .3rem"><button class="btn" onclick="startOnboarding()" style="width:100%">Créer un compte (email)</button></p>';
+    h += '<p style="text-align:center; margin:.8rem 0 .3rem"><button class="btn" onclick="startOnboarding()" style="width:100%">Créer un profil</button></p>';
   }
   // Pas de compte de paiement : uniquement l'abonnement et les Révi points (si profil actif)
   if(connected){
@@ -1164,8 +1164,8 @@ function renderOnboarding(){
   } else if(OB.step === 8){
     h += '<input type="email" id="ob-email" class="ob-field" placeholder="Email du parent" style="width:100%">' +
       '<input type="password" id="ob-pass" class="ob-field" placeholder="Mot de passe (8 caractères min.)" style="width:100%">' +
-      '<input type="password" id="ob-parent" class="ob-field" placeholder="Code parental (R5-6667)" style="width:100%">' +
-      '<p class="s">Un email = un enfant. Le compte parent sauvegarde la progression et gère les achats.</p>' +
+      '<input type="password" id="ob-parent" class="ob-field" placeholder="Code parental" style="width:100%">' +
+      '<p class="s">Un email = un enfant. Le code parental t\'a été communiqué pour la bêta : il est propre à chaque testeur.</p>' +
       '<p id="pf-msg" class="fb"></p>' +
       '<button class="btn ob-go" onclick="obFinish()">Créer mon compte</button>';
   } else {
