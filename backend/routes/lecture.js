@@ -27,11 +27,22 @@ function isPremium(req) {
   return p && p.status === 'active' && (!p.expires_at || new Date(p.expires_at) > new Date());
 }
 
-async function callMistral(messages, maxTokens) {
+async function // Parse JSON tolérant : échappe les caractères de contrôle bruts dans les chaînes (fix « Bad control character »)
+function safeParseJson(s) {
+  const raw = String(s || '').slice(String(s || '').indexOf('{'), String(s || '').lastIndexOf('}') + 1);
+  try { return JSON.parse(raw); } catch (e) {}
+  const fixed = raw.replace(/"(?:[^"\\\u0000-\u001F]|\\.)*"/g, function(q) {
+    return q.replace(/[\u0000-\u001F]/g, function(c) {
+      return { '\n': '\\n', '\r': '\\r', '\t': '\\t' }[c] || ' ';
+    });
+  });
+  return JSON.parse(fixed);
+}
+callMistral(messages, maxTokens) {
   const r = await fetch('https://api.mistral.ai/v1/chat/completions', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + process.env.MISTRAL_API_KEY },
-    body: JSON.stringify({ model: process.env.MISTRAL_MODEL || 'mistral-medium-latest', messages, temperature: 0.2, max_tokens: maxTokens || 2000 })
+    body: JSON.stringify({ model: process.env.MISTRAL_MODEL || 'mistral-medium-latest', messages, temperature: 0.2, max_tokens: maxTokens || 2000, response_format: { type: 'json_object' } })
   });
   if (!r.ok) throw new Error('Mistral HTTP ' + r.status);
   return r.json();
@@ -53,7 +64,7 @@ router.post('/ocr', requireAuth, upload.fields([{ name: 'photos', maxCount: 5 },
     files.forEach(f => parts.push({ type: 'image_url', image_url: 'data:' + f.mimetype + ';base64,' + f.buffer.toString('base64') }));
     const j = await callMistral([{ role: 'user', content: parts }], 4000);
     const txt = j.choices[0].message.content;
-    let data = JSON.parse(txt.slice(txt.indexOf('{'), txt.lastIndexOf('}') + 1));
+    let data = safeParseJson(txt);
     data = {
       texte: String(data.texte || '').slice(0, 20000),
       avertissements: Array.isArray(data.avertissements) ? data.avertissements.slice(0, 10).map(String) : []
@@ -80,7 +91,7 @@ router.post('/fiche', requireAuth, requireProfile, ficheLimit, async (req, res) 
     if (texte.length > 20000) return res.status(400).json({ error: 'texte trop long (20 000 car. max)' });
     const j = await callMistral([{ role: 'user', content: PROMPT_FICHE + texte.slice(0, 20000) }]);
     const txt = j.choices[0].message.content;
-    let data = JSON.parse(txt.slice(txt.indexOf('{'), txt.lastIndexOf('}') + 1));
+    let data = safeParseJson(txt);
     // nettoyage défensif
     data = {
       titre: String(data.titre || 'Fiche de révision').slice(0, 120),
