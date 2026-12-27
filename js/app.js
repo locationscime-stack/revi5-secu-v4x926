@@ -550,8 +550,8 @@ var API_BASE = (location.port === '8080') ? location.protocol + '//' + location.
 window.creaPhotoChange = function(input){
   var fs = input.files && input.files.length ? Array.prototype.slice.call(input.files, 0, 5) : [];
   if(!fs.length) return;
-  window.__creaImgs = [];
-  var pv = $('crea-previews'); if(pv) pv.innerHTML = '';
+  if(!window.__creaImgs) window.__creaImgs = [];
+  var pv = $('crea-previews');
   fs.forEach(function(f){
     var rd = new FileReader();
     rd.onload = function(){
@@ -568,6 +568,7 @@ window.creaPhotoChange = function(input){
     };
     rd.readAsDataURL(f);
   });
+  setTimeout(function(){ while(window.__creaImgs && window.__creaImgs.length > 5){ window.__creaImgs.shift(); if(pv && pv.firstChild) pv.removeChild(pv.firstChild); } try { input.value = ''; } catch(e){} }, 400);
 };
 window.analyzeCreatif = function(){
   // SÉCURITÉ : appel au proxy serveur (clé API jamais côté client), cookie JWT via credentials
