@@ -401,3 +401,6 @@ body.quiet .lesson, body.quiet .exo, body.quiet .card, body.quiet .hero{box-shad
 
 /* ===== Bêta (27/12/2026) : sections profil masquées — Premium, Révi points/récompenses, Partager ===== */
 #premium-box, #rewards-box, #share-box { display: none !important; }
+
+/* ===== Fix 27/12/2026 : titres de cours (bandeaux modules) toujours en blanc ===== */
+h1.banner{color:#fff !important; text-shadow:0 1px 3px rgba(0,0,0,.45); background:linear-gradient(120deg, color-mix(in srgb, var(--bc,#6366f1) 82%, #000) 0%, #1e293b 115%) !important}
