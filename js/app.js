@@ -1979,11 +1979,12 @@ function modulePage(subj, modId){
     '<button id="tab-exos" onclick="showTab(\'exos\')">Exercices</button></div>' +
     '<div id="view-cours"></div><div id="view-exos" style="display:none"></div>';
   app().innerHTML = h;
+  var _fiches = (window.DATA.fiches[modId] || []);
+  var _lessons = (window.DATA.lessons[modId] || []);
   $('view-cours').innerHTML = '<section class="lesson">' +
-    window.DATA.fiches[modId].join('') +
-    '<details class="big"><summary>📖 Cours détaillé</summary><div>' +
-    window.DATA.lessons[modId].join('') +
-    '</div></details></section>';
+    _fiches.join('') +
+    (_lessons.length ? '<details class="big"><summary>📖 Cours détaillé</summary><div>' + _lessons.join('') + '</div></details>' : '') +
+    '</section>';
   renderExos(subj, modId);
   if(window.__eval){ window.__eval = false; window.showTab('exos'); }
 }
