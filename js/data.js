@@ -1892,3 +1892,37 @@ generic: {
     ]});
   }
 })();
+
+/* ===== Ajout hebdomadaire Révi5 (28/12/2026) : 4 exercices, modules existants (synchro miroir CharlesEtduc) ===== */
+(function(){
+  var D = window.DATA;
+  D.generic = D.generic || {};
+  var addList = function(id, list){
+    if(!D.generic[id]) D.generic[id] = { lists: [] };
+    if(!D.generic[id].lists.some(function(l){ return l.title === list.title; })) D.generic[id].lists.push(list);
+  };
+  addList('relatifs5', { type: 'fill', title: 'Relatifs : additions et soustractions', items: [
+    {s:'(−7) + (+12) = {nombre relatif}', a:['5','+5'], e:'On garde le signe du plus grand : 12 − 7 = +5.'},
+    {s:'(+3) − (−9) = {nombre relatif}', a:['12','+12'], e:'Soustraire un négatif revient à additionner : 3 + 9 = +12.'},
+    {s:'L’opposé de −4,5 est {nombre relatif}.', a:['4,5','+4,5'], e:'L’opposé a le même éloignement à zéro et le signe contraire.'},
+    {s:'Sur une droite graduée, la distance entre les abscisses −3 et 5 est {en unités}.', a:['8'], e:'5 − (−3) = 5 + 3 = 8 unités.'}
+  ]});
+  addList('propor5', { type: 'fill', title: 'Pourcentages et proportionnalité', items: [
+    {s:'15 % de 240 = {nombre}', a:['36'], e:'240 × 15 ÷ 100 = 36.'},
+    {s:'Un article de 80 € avec 25 % de remise coûte {en €} €.', a:['60'], e:'80 × 0,75 = 60 €.'},
+    {s:'4 kg coûtent 12 €. Alors 7 kg coûtent {en €} €.', a:['21'], e:'12 ÷ 4 = 3 € par kg ; 3 × 7 = 21 €.'},
+    {s:'La moyenne de 12, 15 et 9 est {nombre}.', a:['12'], e:'(12 + 15 + 9) ÷ 3 = 12.'}
+  ]});
+  addList('calcul5', { type: 'choice', title: 'Priorités et fractions', items: [
+    {q:'3 + 4 × 2 = ?', opts:['14','11','24'], a:1, e:'La multiplication est prioritaire : 3 + 8 = 11.'},
+    {q:'20 ÷ (5 − 1) = ?', opts:['5','4','3'], a:0, e:'D’abord la parenthèse : 20 ÷ 4 = 5.'},
+    {q:'Quel nombre est un multiple de 6 ?', opts:['42','46','52'], a:0, e:'42 = 6 × 7.'},
+    {q:'La fraction 12/18 simplifiée est :', opts:['2/3','3/4','4/6'], a:0, e:'12 = 6 × 2 et 18 = 6 × 3.'}
+  ]});
+  addList('conjugaison', { type: 'choice', title: 'Passé simple ou imparfait ?', items: [
+    {q:'« Il neigeait quand la porte s’ouvrit. » Le verbe « neigeait » est :', opts:['au passé simple','à l’imparfait'], a:1, e:'L’imparfait décrit le décor ; le passé simple raconte l’action soudaine.'},
+    {q:'Le passé simple de « finir » à la 3e personne du singulier est :', opts:['il finissait','il finit','il finira'], a:1, e:'Passé simple : il finit ; imparfait : il finissait.'},
+    {q:'L’imparfait de « regarder » à la 1re personne du pluriel est :', opts:['nous regardâmes','nous regardions','nous regardons'], a:1, e:'Imparfait : nous regardions ; passé simple : nous regardâmes.'},
+    {q:'Dans un récit au passé, les actions ponctuelles sont plutôt au :', opts:['passé simple','imparfait'], a:0, e:'Le passé simple marque les actions qui font avancer le récit.'}
+  ]});
+})();
