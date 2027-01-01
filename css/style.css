@@ -418,5 +418,5 @@ h1.banner{background: linear-gradient(120deg, color-mix(in srgb, var(--bc,#8b5cf
 body.quiet .lesson h2::before{background: #000 !important; color: #fff !important; box-shadow: none !important}
 body.quiet .lesson b{background: transparent !important}
 
-/* ===== Bêta : section compte email (connexion/inscription) masquée sur l écran Connexion ===== */
-#acct-box { display: none !important; }
+/* ===== Bêta : la section compte (connexion email) reste visible — nécessaire aux fonctions IA (Révi Créatif, Lecture adaptée) ===== */
+/* (masquage retiré le 01/01/2027 : il empêchait de se reconnecter après expiration de session, d où les 401 « compte requis ») */
