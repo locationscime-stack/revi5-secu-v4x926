@@ -420,3 +420,50 @@ body.quiet .lesson b{background: transparent !important}
 
 /* ===== Bêta : la section compte (connexion email) reste visible — nécessaire aux fonctions IA (Révi Créatif, Lecture adaptée) ===== */
 /* (masquage retiré le 01/01/2027 : il empêchait de se reconnecter après expiration de session, d où les 401 « compte requis ») */
+
+/* =====================================================================
+   V2 — Booking (02/01/2027) : refonte visuelle de Révi inspirée de l'exemple 1.
+   Direction : flat, bleu profond #003580, actions claires, cartes à bordure fine,
+   onglets pilules, barre de navigation basse sobre. Neutralise le thème violet.
+   ===================================================================== */
+:root{
+  --primary:#006ce4 !important;
+  --primary-dark:#003580 !important;
+  --cyan:#006ce4 !important;
+  --grad:linear-gradient(135deg,#003580,#006ce4) !important;
+  --btn-shadow:0 4px 12px rgba(0,108,228,.28) !important;
+  --bg:#ffffff !important;
+  --border:#e7e7e7 !important;
+  --radius:12px !important;
+  --shadow:0 1px 3px rgba(0,0,0,.08) !important;
+}
+.topbar{background:#003580 !important; color:#fff !important; border:none !important; box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.topbar .t, .topbar a, .topbar b, .topbar span{color:#fff !important}
+h1.banner{background:linear-gradient(120deg,#003580,#006ce4 140%) !important; color:#fff !important; border-radius:10px !important; text-shadow:none}
+.hero{background:#fff !important; border:1px solid #e7e7e7 !important; box-shadow:var(--shadow) !important; border-radius:12px !important}
+.hero-tag{background:#006ce4 !important}
+.btn{background:#006ce4 !important; border-radius:8px !important; box-shadow:var(--btn-shadow) !important; color:#fff !important}
+.btn.sec{background:#fff !important; color:#003580 !important; border:1px solid #c9d7ea !important; box-shadow:none !important}
+.tabs{background:#fff !important; border:1px solid #e7e7e7 !important; padding:.25rem !important}
+.tabs button{border-radius:999px !important; color:#003580 !important; font-weight:700}
+.tabs button.act, .tabs .act{background:#e6f0ff !important; color:#003580 !important; border:1px solid #006ce4}
+.card, .exo, .mod{border-radius:10px !important; border:1px solid #e7e7e7 !important; box-shadow:0 1px 3px rgba(0,0,0,.06) !important}
+.lesson{border-radius:12px !important; border:1px solid #e7e7e7 !important; box-shadow:0 1px 3px rgba(0,0,0,.06) !important}
+.lesson h2{color:#003580 !important; border-left-color:#006ce4 !important}
+.lesson h2::before{background:linear-gradient(135deg,#006ce4,#003580) !important; box-shadow:0 2px 6px rgba(0,108,228,.3) !important}
+.lesson b{color:#003580 !important; background:#e6f0ff !important}
+.tip{background:#e6f0ff !important; border-left-color:#006ce4 !important; color:#00224e !important}
+.tip b{color:#003580 !important}
+.badge.on{background:#e6f0ff !important; color:#003580 !important; border:1px solid #006ce4 !important}
+.badge{border-radius:999px !important}
+.qnew{background:linear-gradient(120deg,#006ce4,#003580) !important}
+.score{color:#003580}
+input, select{border-radius:8px !important; border:1px solid #c9d7ea !important}
+.choice button, .trainer-row input{border-radius:8px !important}
+.mod .ic{box-shadow:0 2px 6px rgba(0,53,128,.22) !important}
+.bottombar{background:#fff !important; border-top:1px solid #e7e7e7 !important; box-shadow:none !important}
+.bottombar .on, .bottombar button.on, .bottombar .act{background:#e6f0ff !important; color:#003580 !important; border-radius:10px}
+/* Mode Calm : déclinaison noir/blanc strict, ombres coupées — V2 conserve l accessibilité */
+body.quiet .btn, body.quiet .btn.sec{background:#fff !important; color:#000 !important; border:2px solid #000 !important; box-shadow:none !important}
+body.quiet .lesson b{background:transparent !important; color:#000 !important}
+body.quiet .lesson h2::before{background:#000 !important; color:#fff !important}
