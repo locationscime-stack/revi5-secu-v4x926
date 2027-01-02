@@ -467,3 +467,53 @@ input, select{border-radius:8px !important; border:1px solid #c9d7ea !important}
 body.quiet .btn, body.quiet .btn.sec{background:#fff !important; color:#000 !important; border:2px solid #000 !important; box-shadow:none !important}
 body.quiet .lesson b{background:transparent !important; color:#000 !important}
 body.quiet .lesson h2::before{background:#000 !important; color:#fff !important}
+
+/* =====================================================================
+   V2b — Facebook (02/01/2027) : refonte visuelle de Révi sur le design 2.
+   Direction : bleu #1877F2, topbar blanche à wordmark, fond #F0F2F5,
+   cartes blanches arrondies sans ombres fortes, items ronds, badges rouges.
+   Neutralise V2-Booking.
+   ===================================================================== */
+:root{
+  --primary:#1877f2 !important;
+  --primary-dark:#0d65d4 !important;
+  --cyan:#1877f2 !important;
+  --grad:linear-gradient(135deg,#1877f2,#0d65d4) !important;
+  --btn-shadow:none !important;
+  --bg:#f0f2f5 !important;
+  --border:#e4e6eb !important;
+  --radius:14px !important;
+  --shadow:0 1px 2px rgba(0,0,0,.05) !important;
+}
+body{background:#f0f2f5 !important}
+.topbar{background:#fff !important; border-bottom:1px solid #e4e6eb !important; box-shadow:none !important}
+.topbar .brand-name{color:#1877f2 !important; font-weight:800; font-size:1.25rem; letter-spacing:-.5px}
+.topbar a, .topbar span{color:#1877f2 !important}
+.brand-logo{border-radius:10px !important; box-shadow:none !important}
+h1.banner{background:linear-gradient(120deg,#1877f2,#0d65d4 130%) !important; color:#fff !important; border-radius:12px !important; box-shadow:none !important; text-shadow:none}
+.hero{background:#fff !important; border:none !important; box-shadow:0 1px 2px rgba(0,0,0,.05) !important; border-radius:14px !important}
+.hero-tag{background:#1877f2 !important; border-radius:8px !important}
+.btn{background:#1877f2 !important; border-radius:8px !important; box-shadow:none !important; color:#fff !important}
+.btn.sec{background:#f0f2f5 !important; color:#1877f2 !important; border:none !important}
+.tabs{background:#fff !important; border:none !important; border-radius:999px !important; box-shadow:none !important}
+.tabs button{border-radius:999px !important; color:#65676b !important; font-weight:600}
+.tabs button.act, .tabs .act{background:#1877f2 !important; color:#fff !important}
+.card, .exo, .mod{border-radius:14px !important; border:none !important; box-shadow:0 1px 2px rgba(0,0,0,.05) !important; background:#fff}
+.lesson{border-radius:14px !important; border:none !important; box-shadow:0 1px 2px rgba(0,0,0,.05) !important; background:#fff}
+.lesson h2{color:#0d65d4 !important; border-left-color:#1877f2 !important}
+.lesson h2::before{background:#1877f2 !important; box-shadow:none !important}
+.lesson b{color:#0d65d4 !important; background:#e7f3ff !important}
+.tip{background:#e7f3ff !important; border-left-color:#1877f2 !important; color:#0a2540 !important}
+.tip b{color:#0d65d4 !important}
+.badge.on{background:#1877f2 !important; color:#fff !important; border:none !important}
+.qnew{background:#1877f2 !important}
+.score{color:#0d65d4}
+input, select{border-radius:8px !important; border:1px solid #e4e6eb !important; background:#fff}
+.mod .ic{box-shadow:none !important; border-radius:10px}
+.bottombar{background:#fff !important; border-top:1px solid #e4e6eb !important; box-shadow:none !important}
+.bottombar .on, .bottombar button.on{background:transparent !important; color:#1877f2 !important}
+.adv-banner, .egg-banner{background:#1877f2 !important}
+.rw-banner{background:#e7f3ff !important; color:#0d65d4 !important}
+body.quiet .btn, body.quiet .btn.sec{background:#fff !important; color:#000 !important; border:2px solid #000 !important}
+body.quiet .lesson b{background:transparent !important; color:#000 !important}
+body.quiet .lesson h2::before{background:#000 !important; color:#fff !important}
